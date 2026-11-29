@@ -13,15 +13,24 @@
 
           {% for item in page.items %}
           <div class="work-item">
+            {% if item.image %}
             <img
               src="{{ item.image.src | absolute_url }}"
               alt="{{ item.image.alt }}"
               class="work-bubble"
             />
+            {% endif %}
             <span class="work-text">
               <strong>{{ item.title }}</strong>
+              {% if item.status %}<em>({{ item.status }})</em>{% endif %}
               &mdash;
               {{ item.description }}
+              {% if item.links %}
+              <br />
+              {% for link in item.links %}
+              <a href="{{ link.url | relative_url }}">{{ link.name }}</a>{% unless forloop.last %} · {% endunless %}
+              {% endfor %}
+              {% endif %}
             </span>
           </div>
           {% endfor %}
