@@ -14,6 +14,15 @@ items:
         url: https://github.com/SungjaeJung1031/cpp-thread-pool
       - name: Blog post
         url: /blog/cpp20-thread-pool
+  - title: hmm-lib
+    status: Python
+    description: >-
+      A Hidden Markov Model library for time-inhomogeneous processes, where the states and transition
+      matrix can change at every step. Implements Viterbi decoding, forward-backward smoothing, and
+      Baum-Welch training, computed in a numerically stable way.
+    links:
+      - name: Code
+        url: https://github.com/SungjaeJung1031/hmm-lib
   - title: sparse-solver
     status: Planned
     description: >-
