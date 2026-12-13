@@ -12,7 +12,7 @@ items:
     links:
       - name: Code
         url: https://github.com/SungjaeJung1031/cpp-thread-pool
-      - name: Blog post
+      - name: Blog series
         url: /blog/cpp20-thread-pool
   - title: hmm-lib
     status: Python
@@ -23,6 +23,8 @@ items:
     links:
       - name: Code
         url: https://github.com/SungjaeJung1031/hmm-lib
+      - name: Blog post
+        url: /blog/hmm-lib
   - title: sparse-solver
     status: Planned
     description: >-
