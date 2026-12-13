@@ -17,9 +17,9 @@ items:
   - title: hmm-lib
     status: Python
     description: >-
-      A Hidden Markov Model library for time-inhomogeneous processes, where the states and transition
-      matrix can change at every step. Implements Viterbi decoding, forward-backward smoothing, and
-      Baum-Welch training, computed in a numerically stable way.
+      A small Hidden Markov Model library. Implements the forward, backward, and forward-backward
+      (smoothing) algorithms in log space for numerical stability, plus the expectation step of
+      Baum-Welch. Viterbi decoding and the full Baum-Welch update are next.
     links:
       - name: Code
         url: https://github.com/SungjaeJung1031/hmm-lib
