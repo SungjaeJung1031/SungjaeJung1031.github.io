@@ -3,8 +3,10 @@ layout: post
 title: "C++20 thread pool"
 date: 2026-11-29 09:00:00 +0900
 blurb: "A thread pool built step by step, from a mutex-based baseline to a lock-free, work-stealing, NUMA-aware scheduler."
-permalink: /cpp-topics/thread-pool/
-redirect_from: /blog/cpp20-thread-pool
+permalink: /blog/cpp-topics/thread-pool/
+redirect_from:
+  - /blog/cpp20-thread-pool
+  - /cpp-topics/thread-pool/
 ---
 
 Thread pools are one of those components every performance-minded C++ codebase ends up needing,
@@ -18,7 +20,7 @@ Each step of the project gets its own page that walks through the important code
 
 ## Parts
 
-1. [**The baseline**](/cpp-topics/thread-pool/baseline): one shared queue, a mutex, and
+1. [**The baseline**](/blog/cpp-topics/thread-pool/baseline): one shared queue, a mutex, and
    `std::jthread`. The design, the code, and the first benchmark numbers.
 2. **A lock-free MPMC queue** (coming next)
 3. **`std::memory_order_relaxed` in practice**

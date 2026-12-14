@@ -1,7 +1,8 @@
 ---
 layout: default
 title: Scientific Computing
-permalink: /scientific-computing/
+permalink: /blog/scientific-computing/
+redirect_from: /scientific-computing/
 ---
 
 <h1 class="page-heading">Scientific Computing</h1>
@@ -16,7 +17,7 @@ step (memory layout, SIMD, multithreading) with before/after measurements for ea
 
 ## Probabilistic models & estimation
 
-- [**Hidden Markov Models in log space**](/scientific-computing/hmm-lib): the forward-backward
+- [**Hidden Markov Models in log space**](/blog/scientific-computing/hmm-lib): the forward-backward
   algorithm, why naive probabilities underflow, and the log-sum-exp trick.
   ([code](https://github.com/SungjaeJung1031/hmm-lib))
 - **Sensor fusion with Kalman filters** (planned): an Extended Kalman Filter fusing synthetic radar

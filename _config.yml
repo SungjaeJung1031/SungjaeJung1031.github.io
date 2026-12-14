@@ -13,10 +13,6 @@ header:
     - name: Home
       slug: /
     - name: Projects
-    - name: C++ Topics
-      slug: /cpp-topics/
-    - name: Scientific Computing
-      slug: /scientific-computing/
     - name: Blog
     - name: About
 

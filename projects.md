@@ -3,17 +3,18 @@ layout: work
 title: Projects
 slug: /projects
 items:
-  - title: cpp-thread-pool
+  - title: C++ Topics
     status: In progress
     description: >-
-      A C++20 work-stealing, NUMA-aware thread pool and lock-free MPMC queue, with GoogleTest tests,
-      ThreadSanitizer CI, and Google Benchmark comparisons against std::async and a mutex-based queue.
-      Includes a deep dive on std::memory_order choices.
+      Hands-on write-ups on modern C++, each backed by code, tests, and measurements. It starts with
+      a C++20 thread pool built step by step (mutex baseline, lock-free MPMC queue, work stealing,
+      NUMA-aware scheduling), and continues with standard features (std::views, &lt;bit&gt;) and
+      techniques and traps (X-Macros, smart pointers, template metaprogramming, keywords).
     links:
-      - name: Code
-        url: https://github.com/SungjaeJung1031/cpp-thread-pool
       - name: Blog series
-        url: /cpp-topics/thread-pool/
+        url: /blog/cpp-topics/
+      - name: Thread pool code
+        url: https://github.com/SungjaeJung1031/cpp-thread-pool
   - title: hmm-lib
     status: Python
     description: >-
@@ -24,18 +25,13 @@ items:
       - name: Code
         url: https://github.com/SungjaeJung1031/hmm-lib
       - name: Blog post
-        url: /scientific-computing/hmm-lib
-  - title: sparse-solver
+        url: /blog/scientific-computing/hmm-lib
+  - title: Kalman filter / sensor fusion
     status: Planned
     description: >-
-      A CSR sparse matrix and Conjugate Gradient solver, optimized step by step
-      (memory layout, SIMD, multithreading) with before/after measurements for each change.
-  - title: sensor-fusion-demo
-    status: Planned
-    description: >-
-      An Extended Kalman Filter that fuses synthetic radar and lidar measurements to track multiple targets,
-      with visualizations of estimation error.
+      An Extended Kalman Filter that fuses synthetic radar and lidar measurements to track multiple
+      targets, with visualizations of estimation error.
 ---
 
-Small, well-tested projects around performance, numerical computing, and sensor fusion.
-Each one comes with a README, tests, CMake build, and a blog post on the design decisions.
+Projects around modern C++, performance, and state estimation.
+Each one comes with tests, a reproducible build, and a write-up on the design decisions.

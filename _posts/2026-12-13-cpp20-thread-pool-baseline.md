@@ -3,14 +3,16 @@ layout: post
 title: "C++20 thread pool, part 1: the baseline"
 date: 2026-12-13 10:30:00 +0900
 blurb: "A mutex-based thread pool with std::jthread and std::stop_token: the key code, the tests, and the first benchmark numbers."
-permalink: /cpp-topics/thread-pool/baseline
-redirect_from: /blog/cpp20-thread-pool/baseline
+permalink: /blog/cpp-topics/thread-pool/baseline
+redirect_from:
+  - /blog/cpp20-thread-pool/baseline
+  - /cpp-topics/thread-pool/baseline
 ---
 
 The first version of [cpp-thread-pool](https://github.com/SungjaeJung1031/cpp-thread-pool) is
 deliberately simple: one shared FIFO queue protected by a mutex. Every later optimization will be
 measured against it, so it has to be correct and easy to reason about. This page walks through the
-parts of the code that matter. (Series overview: [C++20 thread pool](/cpp-topics/thread-pool/).)
+parts of the code that matter. (Series overview: [C++20 thread pool](/blog/cpp-topics/thread-pool/).)
 
 ## The shape of the class
 
