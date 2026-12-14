@@ -13,6 +13,8 @@ header:
     - name: Home
       slug: /
     - name: Projects
+    - name: C++ Topics
+      slug: /cpp-topics/
     - name: Blog
     - name: About
 
@@ -52,6 +54,7 @@ sass:
     style: :compressed
 plugins:
   - jekyll-feed
+  - jekyll-redirect-from
 
 # Excluded items
 exclude:

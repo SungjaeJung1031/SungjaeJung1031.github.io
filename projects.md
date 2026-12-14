@@ -13,7 +13,7 @@ items:
       - name: Code
         url: https://github.com/SungjaeJung1031/cpp-thread-pool
       - name: Blog series
-        url: /blog/cpp20-thread-pool
+        url: /cpp-topics/thread-pool/
   - title: hmm-lib
     status: Python
     description: >-

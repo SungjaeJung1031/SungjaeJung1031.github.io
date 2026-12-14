@@ -3,13 +3,14 @@ layout: post
 title: "C++20 thread pool, part 1: the baseline"
 date: 2026-12-13 10:30:00 +0900
 blurb: "A mutex-based thread pool with std::jthread and std::stop_token: the key code, the tests, and the first benchmark numbers."
-permalink: /blog/cpp20-thread-pool/baseline
+permalink: /cpp-topics/thread-pool/baseline
+redirect_from: /blog/cpp20-thread-pool/baseline
 ---
 
 The first version of [cpp-thread-pool](https://github.com/SungjaeJung1031/cpp-thread-pool) is
 deliberately simple: one shared FIFO queue protected by a mutex. Every later optimization will be
 measured against it, so it has to be correct and easy to reason about. This page walks through the
-parts of the code that matter. (Series overview: [C++20 thread pool](/blog/cpp20-thread-pool).)
+parts of the code that matter. (Series overview: [C++20 thread pool](/cpp-topics/thread-pool/).)
 
 ## The shape of the class
 
@@ -128,8 +129,10 @@ Two takeaways:
 
 1. **Reusing threads already pays off.** `std::async` with `std::launch::async` starts a thread
    per task and is 2 to 6 times slower across the board.
-2. **For small tasks, the queue is the bottleneck.** About 13 to 15 µs per task is far more than
-   the work itself. Every submit and every pop fights over one mutex and one cache line.
+2. **For small tasks, scheduling costs far more than the work.** About 13 to 15 µs per task goes
+   into allocating the task, taking the mutex, and above all waking sleeping workers (and the
+   waiting caller) through the kernel. When tasks are large, workers stay busy and never sleep,
+   which is why that cost disappears at `N = 10,000`.
 
-That second point is what part 2 is about: replacing the mutex-protected queue with a lock-free
-one.
+Part 2 replaces the mutex-protected queue with a
+lock-free one and measures which of these costs actually matters.
