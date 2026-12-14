@@ -24,7 +24,7 @@ items:
       - name: Code
         url: https://github.com/SungjaeJung1031/hmm-lib
       - name: Blog post
-        url: /blog/hmm-lib
+        url: /scientific-computing/hmm-lib
   - title: sparse-solver
     status: Planned
     description: >-
