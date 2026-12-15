@@ -25,6 +25,6 @@ Each step of the project gets its own page that walks through the important code
 2. [**A lock-free MPMC queue**](/blog/cpp-topics/thread-pool/lock-free-queue): a ring buffer with
    sequence numbers, sleeping on `std::atomic::wait` without losing wake-ups, and why lock-free
    isn't automatically faster.
-3. **`std::memory_order_relaxed` in practice** (coming next)
+3. **C++ atomic memory ordering options** (coming next)
 4. **Work stealing**
 5. **NUMA-aware scheduling**

@@ -19,7 +19,7 @@ work-stealing, NUMA-aware scheduler.
 1. [The baseline](/blog/cpp-topics/thread-pool/baseline): one shared queue, a mutex, and `std::jthread`
 2. [A lock-free MPMC queue](/blog/cpp-topics/thread-pool/lock-free-queue): sequence-numbered ring
    buffer, sleeping on `std::atomic::wait`, and why lock-free isn't automatically faster
-3. `std::memory_order_relaxed` in practice (coming next)
+3. C++ atomic memory ordering options (coming next)
 4. Work stealing
 5. NUMA-aware scheduling
 

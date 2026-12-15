@@ -204,6 +204,8 @@ return true;
 The memory orderings matter. The CAS in step 2 is `relaxed` because it only decides *who* owns a
 position; it doesn't publish data. The `release` store in step 6 pairs with the consumer's
 `acquire` load, and that pair is what guarantees a consumer never sees a half-written element.
+(What each ordering option means is covered in part 3, *C++ atomic memory ordering options*,
+coming next.)
 
 ### `try_pop`
 
@@ -423,6 +425,6 @@ known as [false sharing](/blog/cpp-topics/alignas-false-sharing).
 ## What's next
 
 Both results point the same way: the remaining cost is many threads sharing **one** queue.
-Per-worker queues with work stealing (part 4) attack that directly. Before that, part 3 looks at
-memory ordering itself, starting with where `std::memory_order_relaxed` is safe in this code and
-where it would silently break it.
+Per-worker queues with work stealing (part 4) attack that directly. Before that, part 3, *C++ atomic memory ordering options*, looks at
+memory ordering itself: what `relaxed`, `acquire`, `release` and `seq_cst` each guarantee, where
+`relaxed` is safe in this code, and where it would silently break it.
