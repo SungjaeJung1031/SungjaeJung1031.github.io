@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 640" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="640" fill="#fff"/>
+<text x="20" y="26" font-size="15" text-anchor="start" font-weight="bold" fill="#222">What compare_exchange(expected, desired) does, in one atomic step</text>
+<rect x="270" y="45" width="220" height="44" rx="6" fill="#f6f8fa" stroke="#888" stroke-width="1.5"/>
+<text x="380" y="72" font-size="14" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">counter == expected ?</text>
+<line x1="330" y1="89" x2="200" y2="125" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="430" y1="89" x2="560" y2="125" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="245" y="112" font-size="12" text-anchor="middle" font-weight="bold" fill="#2b8a3e">yes</text>
+<text x="515" y="112" font-size="12" text-anchor="middle" font-weight="bold" fill="#c92a2a">no</text>
+<rect x="60" y="128" width="280" height="56" rx="6" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="200" y="152" font-size="13" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">counter = desired</text>
+<text x="200" y="172" font-size="12" text-anchor="middle" font-weight="normal" fill="#2b8a3e">return true</text>
+<rect x="420" y="128" width="280" height="56" rx="6" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5"/>
+<text x="560" y="152" font-size="13" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">expected = counter</text>
+<text x="560" y="172" font-size="12" text-anchor="middle" font-weight="normal" fill="#c92a2a">return false (counter unchanged)</text>
+<rect x="40" y="38" width="680" height="160" rx="10" fill="none" stroke="#bbb" stroke-dasharray="6 4"/>
+<text x="380" y="214" font-size="12" text-anchor="middle" font-weight="normal" fill="#555">No other thread can change counter between the compare and the write.</text>
+<text x="20" y="250" font-size="15" text-anchor="start" font-weight="bold" fill="#222">Two threads race to increment counter (it starts at 5)</text>
+<rect x="50" y="264" width="180" height="30" rx="6" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="140" y="284" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">Thread A</text>
+<rect x="310" y="264" width="140" height="30" rx="6" fill="#fff3bf" stroke="#b08900" stroke-width="1.5"/>
+<text x="380" y="284" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">counter</text>
+<rect x="530" y="264" width="180" height="30" rx="6" fill="#f3e8fb" stroke="#8a4fb5" stroke-width="1.5"/>
+<text x="620" y="284" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">Thread B</text>
+<line x1="140" y1="294" x2="140" y2="552" stroke="#ddd" stroke-width="2"/>
+<line x1="380" y1="294" x2="380" y2="552" stroke="#ddd" stroke-width="2"/>
+<line x1="620" y1="294" x2="620" y2="552" stroke="#ddd" stroke-width="2"/>
+<text x="30" y="342" font-size="13" text-anchor="middle" font-weight="bold" fill="#888">1</text>
+<rect x="40" y="320" width="200" height="40" rx="6" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="140" y="337" font-size="13" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">load</text>
+<text x="140" y="353" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">expected = 5</text>
+<line x1="348" y1="340" x2="240" y2="340" stroke="#4a7ab5" stroke-width="1.5" marker-end="url(#a)" stroke-dasharray="4 3"/>
+<rect x="510" y="320" width="220" height="40" rx="6" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="620" y="337" font-size="13" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">load</text>
+<text x="620" y="353" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">expected = 5</text>
+<line x1="412" y1="340" x2="510" y2="340" stroke="#8a4fb5" stroke-width="1.5" marker-end="url(#a)" stroke-dasharray="4 3"/>
+<rect x="350" y="324" width="60" height="32" rx="6" fill="#fff3bf" stroke="#b08900" stroke-width="1.5"/>
+<text x="380" y="346" font-size="16" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">5</text>
+<text x="30" y="404" font-size="13" text-anchor="middle" font-weight="bold" fill="#888">2</text>
+<rect x="40" y="382" width="200" height="40" rx="6" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="140" y="399" font-size="13" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">CAS(5, 6)</text>
+<text x="140" y="415" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">5 == 5: write 6</text>
+<line x1="240" y1="402" x2="348" y2="402" stroke="#4a7ab5" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="350" y="386" width="60" height="32" rx="6" fill="#fff3bf" stroke="#b08900" stroke-width="1.5"/>
+<text x="380" y="408" font-size="16" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">6</text>
+<text x="30" y="466" font-size="13" text-anchor="middle" font-weight="bold" fill="#888">3</text>
+<rect x="510" y="444" width="220" height="40" rx="6" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5"/>
+<text x="620" y="461" font-size="13" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">CAS(5, 6)</text>
+<text x="620" y="477" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">6 != 5: fail, expected = 6</text>
+<line x1="510" y1="464" x2="412" y2="464" stroke="#8a4fb5" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="350" y="448" width="60" height="32" rx="6" fill="#fff3bf" stroke="#b08900" stroke-width="1.5"/>
+<text x="380" y="470" font-size="16" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">6</text>
+<text x="30" y="528" font-size="13" text-anchor="middle" font-weight="bold" fill="#888">4</text>
+<rect x="510" y="506" width="220" height="40" rx="6" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="620" y="523" font-size="13" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">CAS(6, 7)</text>
+<text x="620" y="539" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">6 == 6: write 7</text>
+<line x1="510" y1="526" x2="412" y2="526" stroke="#8a4fb5" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="350" y="510" width="60" height="32" rx="6" fill="#fff3bf" stroke="#b08900" stroke-width="1.5"/>
+<text x="380" y="532" font-size="16" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">7</text>
+<text x="380" y="592" font-size="12" text-anchor="middle" font-weight="normal" fill="#555">Exactly one CAS wins each round. The loser is not blocked: it gets the current value and retries.</text>
+<text x="380" y="612" font-size="12" text-anchor="middle" font-weight="normal" fill="#555">Dashed arrow = plain load (read). Green = CAS succeeded. Red = CAS failed, nothing written.</text>
+</svg>

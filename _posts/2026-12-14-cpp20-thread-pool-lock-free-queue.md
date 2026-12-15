@@ -48,6 +48,8 @@ while (!counter.compare_exchange_weak(expected, expected + 1)) {
 }
 ```
 
+<img src="{{ '/assets/img/content/mpmc/cas.svg' | relative_url }}" alt="Top: CAS compares counter with expected; if equal it writes desired and returns true, otherwise it copies counter into expected and returns false. Bottom: threads A and B both load 5, A's CAS writes 6, B's CAS fails and gets 6, B retries and writes 7." style="width:100%; max-width:760px;" />
+
 When two threads race, exactly one CAS succeeds and the other retries. Nobody waits on a lock. On
 x86 this is a single `lock cmpxchg` instruction. `compare_exchange_weak` may fail spuriously on
 some CPUs, which is harmless inside a retry loop, so loops use `weak`.
