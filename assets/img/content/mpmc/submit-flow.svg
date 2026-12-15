@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="420" fill="#fff"/>
+<text x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">submit(): push the task, then wake a worker only if one is asleep</text>
+<rect x="120.0" y="42" width="360" height="40" rx="6" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="300" y="59.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">wrap f(args) in a packaged_task</text>
+<text x="300" y="75.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">keep its future to return</text>
+<path d="M300,82 L300,106" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="180.0" y="108" width="240" height="36" rx="6" fill="#fff3bf" stroke="#b08900" stroke-width="1.5"/>
+<text x="300" y="130.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">queue_.try_push(task)</text>
+<path d="M420,126 L560,126" fill="none" stroke="#c92a2a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="490" y="118" font-size="11" text-anchor="middle" font-weight="normal" fill="#c92a2a">false: full</text>
+<rect x="560.0" y="108" width="140" height="36" rx="6" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5"/>
+<text x="630" y="130.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">yield()</text>
+<path d="M630,144 L630,170 L300,170 L300,146" fill="none" stroke="#c92a2a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="470" y="164" font-size="11" text-anchor="middle" font-weight="normal" fill="#c92a2a">retry</text>
+<path d="M240,144 L240,196" fill="none" stroke="#2b8a3e" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="232" y="180" font-size="11" text-anchor="end" font-weight="normal" fill="#2b8a3e">true</text>
+<rect x="150.0" y="198" width="300" height="40" rx="6" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="300" y="215.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">epoch_.fetch_add(1)  (seq_cst)</text>
+<text x="300" y="231.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">"something changed"</text>
+<path d="M300,238 L300,262" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="180.0" y="264" width="240" height="36" rx="6" fill="#fff3bf" stroke="#b08900" stroke-width="1.5"/>
+<text x="300" y="286.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">sleepers_ &gt; 0 ?  (seq_cst)</text>
+<path d="M420,282 L510,282" fill="none" stroke="#4a7ab5" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="455" y="274" font-size="11" text-anchor="middle" font-weight="normal" fill="#4a7ab5">yes</text>
+<rect x="510.0" y="262" width="230" height="40" rx="6" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="625" y="279.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">epoch_.notify_one()</text>
+<text x="625" y="295.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">wake one sleeper (a syscall)</text>
+<path d="M625,302 L625,370 L372,370" fill="none" stroke="#4a7ab5" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M300,300 L300,352" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="308" y="330" font-size="11" text-anchor="start" font-weight="normal" fill="#555">no: skip the syscall</text>
+<rect x="230.0" y="354" width="140" height="32" rx="16" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="300" y="374.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">return future</text>
+</svg>

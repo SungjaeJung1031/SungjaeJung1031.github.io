@@ -192,6 +192,8 @@ cell->seq.store(pos + 1, std::memory_order_release);                  // (6)
 return true;
 ```
 
+<img src="{{ '/assets/img/content/mpmc/try-push-flow.svg' | relative_url }}" alt="Flowchart of try_push: load seq, compare with pos; full returns false, free cell is claimed with CAS, too late reloads pos; the winner constructs the element and publishes seq = pos + 1" style="width:100%; max-width:760px;" />
+
 1. Read the cell's sequence number for our candidate position.
 2. If the cell is free (`diff == 0`), try to **claim the position** with CAS. If another producer
    claimed it first, the CAS fails, reloads `pos`, and we loop.
@@ -230,6 +232,8 @@ std::destroy_at(cell->ptr());
 cell->seq.store(pos + mask_ + 1, std::memory_order_release);          // (5)
 return true;
 ```
+
+<img src="{{ '/assets/img/content/mpmc/try-pop-flow.svg' | relative_url }}" alt="Flowchart of try_pop: load seq, compare with pos + 1; empty returns false, ready cell is claimed with CAS, too late reloads pos; the winner moves the element out and sets seq = pos + capacity" style="width:100%; max-width:760px;" />
 
 It's the mirror image of push:
 
@@ -278,6 +282,8 @@ if (sleepers_.load(std::memory_order_seq_cst) > 0) {
 return result;
 ```
 
+<img src="{{ '/assets/img/content/mpmc/submit-flow.svg' | relative_url }}" alt="Flowchart of submit: try_push with yield on full, then epoch_++, then notify_one only if sleepers_ > 0" style="width:100%; max-width:760px;" />
+
 Wrapping the callable in a `packaged_task` is unchanged from part 1. What's new:
 
 - If the queue is full, `submit()` **yields and retries**. That's the backpressure policy: a fast
@@ -311,6 +317,8 @@ while (true) {
 }
 ```
 
+<img src="{{ '/assets/img/content/mpmc/worker-loop.svg' | relative_url }}" alt="worker_loop in three stages: fast-path try_pop, spin with yield, then sleepers_++, read epoch, re-check, epoch_.wait, sleepers_--" style="width:100%; max-width:760px;" />
+
 A worker goes through three stages, from cheapest to most expensive:
 
 1. **Fast path**: pop and run. When the pool is busy, workers never leave this line.
@@ -327,11 +335,13 @@ worker:    sleepers++   ->  e = epoch    ->  try_pop  ->  wait(e)
 producer:  push         ->  epoch++      ->  if (sleepers > 0) notify
 ```
 
+<img src="{{ '/assets/img/content/mpmc/handshake.svg' | relative_url }}" alt="Two possible global orders: either the producer sees the sleeper and notifies, or the worker sees the new epoch and finds the task on its re-check" style="width:100%; max-width:760px;" />
+
 With `seq_cst`, all of these operations fall into one global order, so one of two things must be
 true. Either the producer's `sleepers` load sees the worker, and it notifies. Or the worker's
 `epoch` load sees the producer's increment, which happened after the push, so the re-check finds
 the task (or `wait(e)` returns immediately because the value already changed). There's no
-interleaving where the worker sleeps next to a full queue. This is the classic Dekker pattern, and
+interleaving where the worker sleeps next to a non-empty queue. This is the classic Dekker pattern, and
 one of the few places where `seq_cst` is genuinely required.
 
 ### Shutdown: the destructor

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 650" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="650" fill="#fff"/>
+<text x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">try_push: claim a position, then fill and publish the cell</text>
+<rect x="230" y="40" width="300" height="34" rx="6" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="380" y="62" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">pos = enqueue_pos_.load(relaxed)</text>
+<path d="M380,74 L380,116" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="20" y="92" width="720" height="326" rx="10" fill="none" stroke="#aaa" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="34" y="110" font-size="12" text-anchor="start" font-weight="bold" fill="#777" font-family="Menlo, Consolas, monospace">while (true)</text>
+<rect x="190" y="118" width="380" height="46" rx="6" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="380" y="137" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">(1) cell = &amp;cells_[pos &amp; mask_]</text>
+<text x="380" y="155" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">seq = cell-&gt;seq.load(acquire)</text>
+<path d="M380,164 L380,184" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="250" y="186" width="260" height="34" rx="6" fill="#fff3bf" stroke="#b08900" stroke-width="1.5"/>
+<text x="380" y="208" font-size="13" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">diff = seq - pos</text>
+<path d="M330,220 L145,256" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M380,220 L380,256" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M430,220 L615,256" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="200" y="230" font-size="11" text-anchor="end" font-weight="bold" fill="#c92a2a" font-family="Menlo, Consolas, monospace">diff &lt; 0</text>
+<text x="408" y="244" font-size="11" text-anchor="start" font-weight="bold" fill="#2b8a3e" font-family="Menlo, Consolas, monospace">diff == 0</text>
+<text x="560" y="230" font-size="11" text-anchor="start" font-weight="bold" fill="#666" font-family="Menlo, Consolas, monospace">diff &gt; 0</text>
+<rect x="40" y="258" width="210" height="66" rx="6" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5"/>
+<text x="145" y="278" font-size="12" text-anchor="middle" font-weight="bold" fill="#c92a2a">(3) FULL</text>
+<text x="145" y="296" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">last lap's item is</text>
+<text x="145" y="313" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">not read yet</text>
+<rect x="275" y="258" width="210" height="66" rx="6" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="380" y="278" font-size="12" text-anchor="middle" font-weight="bold" fill="#2b8a3e">(2) cell is free</text>
+<text x="380" y="296" font-size="11" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">CAS enqueue_pos_</text>
+<text x="380" y="313" font-size="11" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">pos -&gt; pos + 1</text>
+<rect x="510" y="258" width="210" height="66" rx="6" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="615" y="278" font-size="12" text-anchor="middle" font-weight="bold" fill="#555">(4) too late</text>
+<text x="615" y="296" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">another producer took pos</text>
+<text x="615" y="313" font-size="11" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">pos = enqueue_pos_.load()</text>
+<path d="M615,324 L615,392 L728,392 L728,141 L572,141" fill="none" stroke="#666" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M440,324 L440,392 L612,392" fill="none" stroke="#666" stroke-width="1.6" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="452" y="350" font-size="11" text-anchor="start" font-weight="normal" fill="#666">CAS failed:</text>
+<text x="452" y="365" font-size="11" text-anchor="start" font-weight="normal" fill="#666">pos = current value,</text>
+<text x="452" y="380" font-size="11" text-anchor="start" font-weight="normal" fill="#666">retry</text>
+<text x="722" y="205" font-size="11" text-anchor="end" font-weight="normal" fill="#666">retry</text>
+<path d="M145,324 L145,456" fill="none" stroke="#c92a2a" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="60" y="458" width="170" height="32" rx="16" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5"/>
+<text x="145" y="479" font-size="12" text-anchor="middle" font-weight="bold" fill="#c92a2a" font-family="Menlo, Consolas, monospace">return false</text>
+<path d="M330,324 L330,456" fill="none" stroke="#2b8a3e" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="322" y="350" font-size="11" text-anchor="end" font-weight="normal" fill="#2b8a3e">CAS succeeded:</text>
+<text x="322" y="365" font-size="11" text-anchor="end" font-weight="normal" fill="#2b8a3e">this thread owns</text>
+<text x="322" y="380" font-size="11" text-anchor="end" font-weight="normal" fill="#2b8a3e">the cell</text>
+<rect x="255" y="458" width="250" height="46" rx="6" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="380" y="477" font-size="12" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">(5) construct element</text>
+<text x="380" y="495" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">write the value into the cell</text>
+<path d="M380,504 L380,524" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="255" y="526" width="250" height="46" rx="6" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="380" y="545" font-size="12" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">(6) seq = pos + 1 (release)</text>
+<text x="380" y="563" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">publish: consumers may read it</text>
+<path d="M380,572 L380,592" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="310" y="594" width="140" height="32" rx="16" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="380" y="615" font-size="12" text-anchor="middle" font-weight="bold" fill="#2b8a3e" font-family="Menlo, Consolas, monospace">return true</text>
+<text x="525" y="478" font-size="11" text-anchor="start" font-weight="normal" fill="#555">Only the CAS winner reaches here,</text>
+<text x="525" y="494" font-size="11" text-anchor="start" font-weight="normal" fill="#555">so no other thread touches this</text>
+<text x="525" y="510" font-size="11" text-anchor="start" font-weight="normal" fill="#555">cell until the release store (6).</text>
+</svg>
