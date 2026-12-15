@@ -101,3 +101,31 @@ div.footnotes {
     color: #330000;
   }
 }
+
+// Right-side table of contents, shown only on wide screens
+.post-toc {
+  display: none;
+}
+
+@media screen and (min-width: 1240px) {
+  .post-toc {
+    display: block;
+    position: fixed;
+    top: 120px;
+    left: calc(50% + 420px);
+    width: 220px;
+    max-height: calc(100vh - 160px);
+    overflow-y: auto;
+    padding-left: 14px;
+    border-left: 2px solid #e5e5e5;
+    font-size: 13px;
+    line-height: 1.5;
+
+    ul { list-style: none; margin: 0; padding: 0; }
+    li { margin: 6px 0; }
+    li.toc-h3 { padding-left: 14px; }
+    a { color: #828282; text-decoration: none; }
+    a:hover { color: #111; }
+    a.active { color: #111; font-weight: 600; }
+  }
+}

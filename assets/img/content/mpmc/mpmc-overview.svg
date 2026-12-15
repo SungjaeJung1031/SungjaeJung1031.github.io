@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
+    </marker>
+  </defs>
+  <rect width="720" height="300" fill="#fff"/>
+  <!-- producers -->
+  <g fill="#eef3e2" stroke="#7a8c55">
+    <rect x="30" y="50" width="150" height="44" rx="6"/>
+    <rect x="30" y="128" width="150" height="44" rx="6"/>
+    <rect x="30" y="206" width="150" height="44" rx="6"/>
+  </g>
+  <g text-anchor="middle" fill="#333">
+    <text x="105" y="77">Producer 1</text>
+    <text x="105" y="155">Producer 2</text>
+    <text x="105" y="233">Producer n</text>
+    <text x="105" y="30" font-weight="bold">Producers</text>
+  </g>
+  <!-- queue -->
+  <g fill="#ece7f3" stroke="#7d6b99">
+    <rect x="290" y="60" width="140" height="36"/>
+    <rect x="290" y="96" width="140" height="36"/>
+    <rect x="290" y="132" width="140" height="36"/>
+    <rect x="290" y="168" width="140" height="36"/>
+    <rect x="290" y="204" width="140" height="36"/>
+  </g>
+  <g text-anchor="middle" fill="#333">
+    <text x="360" y="83">task</text>
+    <text x="360" y="119">task</text>
+    <text x="360" y="155">task</text>
+    <text x="360" y="191">(free)</text>
+    <text x="360" y="227">(free)</text>
+    <text x="360" y="30" font-weight="bold">Bounded queue</text>
+    <text x="360" y="268" font-size="12" fill="#666">fixed capacity: full = backpressure</text>
+  </g>
+  <!-- consumers -->
+  <g fill="#e1eef5" stroke="#5b8aa6">
+    <rect x="540" y="50" width="150" height="44" rx="6"/>
+    <rect x="540" y="128" width="150" height="44" rx="6"/>
+    <rect x="540" y="206" width="150" height="44" rx="6"/>
+  </g>
+  <g text-anchor="middle" fill="#333">
+    <text x="615" y="77">Consumer 1</text>
+    <text x="615" y="155">Consumer 2</text>
+    <text x="615" y="233">Consumer k</text>
+    <text x="615" y="30" font-weight="bold">Consumers</text>
+  </g>
+  <!-- arrows -->
+  <g stroke="#555" stroke-width="2" marker-end="url(#arrow)">
+    <line x1="182" y1="72" x2="286" y2="120"/>
+    <line x1="182" y1="150" x2="286" y2="150"/>
+    <line x1="182" y1="228" x2="286" y2="180"/>
+    <line x1="434" y1="120" x2="536" y2="72"/>
+    <line x1="434" y1="150" x2="536" y2="150"/>
+    <line x1="434" y1="180" x2="536" y2="228"/>
+  </g>
+  <g text-anchor="middle" font-size="12" fill="#555">
+    <text x="234" y="140">push</text>
+    <text x="486" y="140">pop</text>
+  </g>
+</svg>

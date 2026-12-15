@@ -32,6 +32,8 @@
             {{ content }}
           </article>
 
+          {% unless page.toc == false %}{% include toc.html %}{% endunless %}
+
           {% if page.draft %}
               {% include draft-banner.html %}
           {% endif %}

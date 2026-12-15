@@ -136,5 +136,5 @@ Two takeaways:
    waiting caller) through the kernel. When tasks are large, workers stay busy and never sleep,
    which is why that cost disappears at `N = 10,000`.
 
-Part 2 replaces the mutex-protected queue with a
+[Part 2](/blog/cpp-topics/thread-pool/lock-free-queue) replaces the mutex-protected queue with a
 lock-free one and measures which of these costs actually matters.

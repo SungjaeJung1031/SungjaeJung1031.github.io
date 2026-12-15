@@ -1,0 +1,36 @@
+<nav class="post-toc" id="post-toc" aria-label="Table of contents"></nav>
+<script>
+(function () {
+  var toc = document.getElementById('post-toc');
+  var article = document.querySelector('.post-content');
+  if (!toc || !article) return;
+  var heads = article.querySelectorAll('h2, h3');
+  if (heads.length < 2) { toc.remove(); return; }
+
+  var list = document.createElement('ul');
+  var links = [];
+  heads.forEach(function (h, i) {
+    if (!h.id) h.id = 'section-' + i;
+    var li = document.createElement('li');
+    li.className = 'toc-' + h.tagName.toLowerCase();
+    var a = document.createElement('a');
+    a.href = '#' + h.id;
+    a.textContent = h.textContent;
+    li.appendChild(a);
+    list.appendChild(li);
+    links.push({ head: h, link: a });
+  });
+  toc.appendChild(list);
+
+  // Highlight the section currently being read.
+  function update() {
+    var current = links[0];
+    links.forEach(function (x) {
+      if (x.head.getBoundingClientRect().top < 120) current = x;
+    });
+    links.forEach(function (x) { x.link.classList.toggle('active', x === current); });
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
+</script>

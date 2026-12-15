@@ -17,8 +17,9 @@ work-stealing, NUMA-aware scheduler.
 ([code](https://github.com/SungjaeJung1031/cpp-thread-pool))
 
 1. [The baseline](/blog/cpp-topics/thread-pool/baseline): one shared queue, a mutex, and `std::jthread`
-2. A lock-free MPMC queue (coming next)
-3. `std::memory_order_relaxed` in practice
+2. [A lock-free MPMC queue](/blog/cpp-topics/thread-pool/lock-free-queue): sequence-numbered ring
+   buffer, sleeping on `std::atomic::wait`, and why lock-free isn't automatically faster
+3. `std::memory_order_relaxed` in practice (coming next)
 4. Work stealing
 5. NUMA-aware scheduling
 
@@ -42,6 +43,11 @@ Patterns and pitfalls from real codebases, each with a self-checking example.
 - **Template metaprogramming**: traits, SFINAE vs `if constexpr` vs concepts, type lists, CRTP
 - **Keywords that are easy to get wrong**: `constexpr`/`consteval`/`constinit`, `inline`,
   `static`, `noexcept`, `volatile`, and more
+
+## Performance fundamentals
+
+- [**alignas and false sharing**](/blog/cpp-topics/alignas-false-sharing): two threads, two
+  independent counters, and a 5x slowdown. Cache lines, `alignas`, and when padding is worth it.
 
 ## Memory allocation
 
