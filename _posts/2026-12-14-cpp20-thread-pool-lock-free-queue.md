@@ -89,6 +89,66 @@ Here is the object in memory, in the middle of a run (two items pushed, none pop
   two counters sit on different cache lines. Why that matters is covered in
   [alignas and false sharing](/blog/cpp-topics/alignas-false-sharing).
 
+#### Why `p & mask_` is the same as `p % capacity`
+
+The constructor rounds the capacity up to a power of two and stores `capacity - 1` as the mask:
+
+```cpp
+explicit MpmcQueue(std::size_t capacity)
+    : mask_(std::bit_ceil(capacity < 2 ? std::size_t{2} : capacity) - 1),
+      cells_(std::make_unique<Cell[]>(mask_ + 1)) {
+  for (std::size_t i = 0; i <= mask_; ++i)
+    cells_[i].seq.store(i, std::memory_order_relaxed);
+}
+```
+
+`std::bit_ceil` (C++20, `<bit>`) returns the smallest power of two that is `>=` its argument, so
+asking for 1000 slots gives 1024. A power of two has exactly one bit set, and subtracting 1 turns
+every bit below it on. For capacity 8:
+
+| | binary | decimal |
+|---|---|---:|
+| capacity | `1000` | 8 |
+| `mask_ = capacity - 1` | `0111` | 7 |
+| position `p` | `1101` | 13 |
+| `p & mask_` | `0101` | 5 |
+| `p % 8` | | 5 |
+
+`p % 8` is the remainder after removing all multiples of 8, and the multiples of 8 are exactly the
+bits at position 3 and above. `& 0111` clears those bits and keeps the low three, so it computes the
+same remainder. The difference is cost: an AND is a single cycle, while an integer division is
+tens of cycles on x86, and this runs on every push and pop. That is also why the positions can grow
+forever: the mask folds any `p` back into `[0, capacity)`, and after wraparound at 2<sup>64</sup>
+the low bits still line up because 2<sup>64</sup> is a multiple of the capacity.
+
+#### The `Index` wrapper
+
+```cpp
+inline constexpr std::size_t kCacheLine = 64;
+
+struct alignas(PadIndices ? kCacheLine : alignof(std::atomic<std::size_t>)) Index {
+  std::atomic<std::size_t> value{0};
+};
+```
+
+`Index` is just one atomic counter, but `alignas(64)` changes its layout: the struct must start on a
+64-byte boundary, and its size is rounded up to 64 so the next member starts on a new boundary too.
+So `enqueue_pos_` and `dequeue_pos_` each get a whole cache line:
+
+| Member | Offset (padded) | Offset (`PadIndices = false`) |
+|---|---:|---:|
+| `mask_`, `cells_` | 0, 8 | 0, 8 |
+| `enqueue_pos_` | 64 | 16 |
+| `dequeue_pos_` | 128 | 24 |
+| `sizeof(MpmcQueue<int>)` | 192 | 32 |
+
+Without padding the two counters share one 64-byte line. Every producer CAS on `enqueue_pos_` then
+invalidates that line in the consumers' caches, even though they only touch `dequeue_pos_`. With
+padding, producers and consumers contend only among themselves. The `PadIndices` template
+parameter exists only so the benchmark can measure both layouts; in the queue microbenchmark below,
+padding is worth 15 to 25%. The full story, with a measurement, is in
+[alignas and false sharing](/blog/cpp-topics/alignas-false-sharing).
+
 ### What the sequence number means
 
 At construction, cell `i` gets `seq = i`. Then, for a thread working at position `pos`:
