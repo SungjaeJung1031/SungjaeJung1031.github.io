@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 662">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="662" fill="#fff"/>
+<text x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#333" font-family="Helvetica, Arial, sans-serif">Capacity 4: how the sequence numbers move</text>
+<text x="20" y="58" font-size="13" text-anchor="start" font-weight="bold" fill="#333" font-family="Helvetica, Arial, sans-serif">Start</text>
+<text x="20" y="102" font-size="11" text-anchor="start" font-weight="normal" fill="#556b2f" font-family="Menlo, Consolas, monospace">enqueue_pos = 0</text>
+<text x="20" y="118" font-size="11" text-anchor="start" font-weight="normal" fill="#2f5f7a" font-family="Menlo, Consolas, monospace">dequeue_pos = 0</text>
+<rect x="420" y="48" width="72" height="62" rx="6" fill="#ece7f3" stroke="#7d6b99" stroke-width="1.5"/>
+<text x="456" y="70" font-size="13" text-anchor="middle" font-weight="bold" fill="#333" font-family="Menlo, Consolas, monospace">seq=0</text>
+<text x="456" y="92" font-size="11" text-anchor="middle" font-weight="normal" fill="#999" font-family="Helvetica, Arial, sans-serif">empty</text>
+<text x="456" y="46" font-size="1" text-anchor="middle" font-weight="normal" fill="#333" font-family="Helvetica, Arial, sans-serif"></text>
+<rect x="502" y="48" width="72" height="62" rx="6" fill="#ece7f3" stroke="#7d6b99" stroke-width="1.5"/>
+<text x="538" y="70" font-size="13" text-anchor="middle" font-weight="bold" fill="#333" font-family="Menlo, Consolas, monospace">seq=1</text>
+<text x="538" y="92" font-size="11" text-anchor="middle" font-weight="normal" fill="#999" font-family="Helvetica, Arial, sans-serif">empty</text>
+<text x="538" y="46" font-size="1" text-anchor="middle" font-weight="normal" fill="#333" font-family="Helvetica, Arial, sans-serif"></text>
+<rect x="584" y="48" width="72" height="62" rx="6" fill="#ece7f3" stroke="#7d6b99" stroke-width="1.5"/>
+<text x="620" y="70" font-size="13" text-anchor="middle" font-weight="bold" fill="#333" font-family="Menlo, Consolas, monospace">seq=2</text>
+<text x="620" y="92" font-size="11" text-anchor="middle" font-weight="normal" fill="#999" font-family="Helvetica, Arial, sans-serif">empty</text>
+<text x="620" y="46" font-size="1" text-anchor="middle" font-weight="normal" fill="#333" font-family="Helvetica, Arial, sans-serif"></text>
+<rect x="666" y="48" width="72" height="62" rx="6" fill="#ece7f3" stroke="#7d6b99" stroke-width="1.5"/>
+<text x="702" y="70" font-size="13" text-anchor="middle" font-weight="bold" fill="#333" font-family="Menlo, Consolas, monospace">seq=3</text>
+<text x="702" y="92" font-size="11" text-anchor="middle" font-weight="normal" fill="#999" font-family="Helvetica, Arial, sans-serif">empty</text>
+<text x="702" y="46" font-size="1" text-anchor="middle" font-weight="normal" fill="#333" font-family="Helvetica, Arial, sans-serif"></text>
+<text x="456" y="42" font-size="11" text-anchor="middle" font-weight="normal" fill="#777" font-family="Helvetica, Arial, sans-serif">cell 0</text>
+<text x="538" y="42" font-size="11" text-anchor="middle" font-weight="normal" fill="#777" font-family="Helvetica, Arial, sans-serif">cell 1</text>
+<text x="620" y="42" font-size="11" text-anchor="middle" font-weight="normal" fill="#777" font-family="Helvetica, Arial, sans-serif">cell 2</text>
+<text x="702" y="42" font-size="11" text-anchor="middle" font-weight="normal" fill="#777" font-family="Helvetica, Arial, sans-serif">cell 3</text>
+<line x1="20" y1="128" x2="740" y2="128" stroke="#eee"/>
+<text x="20" y="150" font-size="13" text-anchor="start" font-weight="bold" fill="#333" font-family="Helvetica, Arial, sans-serif">1. Producer A pushes at position 0</text>
+<text x="20" y="168" font-size="11" text-anchor="start" font-weight="normal" fill="#555" font-family="Helvetica, Arial, sans-serif">seq 0 == pos 0: free. Write, then seq = pos + 1 = 1</text>
+<text x="20" y="194" font-size="11" text-anchor="start" font-weight="normal" fill="#556b2f" font-family="Menlo, Consolas, monospace">enqueue_pos = 1</text>
+<text x="20" y="210" font-size="11" text-anchor="start" font-weight="normal" fill="#2f5f7a" font-family="Menlo, Consolas, monospace">dequeue_pos = 0</text>
+<rect x="420" y="140" width="72" height="62" rx="6" fill="#f6e3b4" stroke="#b8892a" stroke-width="1.5"/>
+<rect x="417" y="137" width="78" height="68" rx="8" fill="none" stroke="#d9480f" stroke-width="2.5"/>
+<text x="456" y="162" font-size="13" text-anchor="middle" font-weight="bold" fill="#333" font-family="Menlo, Consolas, monospace">seq=1</text>
+<text x="456" y="184" font-size="11" text-anchor="middle" font-weight="normal" fill="#333" font-family="Helvetica, Arial, sans-serif">task</text>
+<rect x="502" y="140" width="72" height="62" rx="6" fill="#ece7f3" stroke="#7d6b99" stroke-width="1.5"/>
+<text x="538" y="162" font-size="13" text-anchor="middle" font-weight="bold" fill="#333" font-family="Menlo, Consolas, monospace">seq=1</text>
+<text x="538" y="184" font-size="11" text-anchor="middle" font-weight="normal" fill="#999" font-family="Helvetica, Arial, sans-serif">empty</text>
+<rect x="584" y="140" width="72" height="62" rx="6" fill="#ece7f3" stroke="#7d6b99" stroke-width="1.5"/>
+<text x="620" y="162" font-size="13" text-anchor="middle" font-weight="bold" fill="#333" font-family="Menlo, Consolas, monospace">seq=2</text>
+<text x="620" y="184" font-size="11" text-anchor="middle" font-weight="normal" fill="#999" font-family="Helvetica, Arial, sans-serif">empty</text>
+<rect x="666" y="140" width="72" height="62" rx="6" fill="#ece7f3" stroke="#7d6b99" stroke-width="1.5"/>
+<text x="702" y="162" font-size="13" text-anchor="middle" font-weight="bold" fill="#333" font-family="Menlo, Consolas, monospace">seq=3</text>
+<text x="702" y="184" font-size="11" text-anchor="middle" font-weight="normal" fill="#999" font-family="Helvetica, Arial, sans-serif">empty</text>
+<line x1="20" y1="220" x2="740" y2="220" stroke="#eee"/>
+<text x="20" y="242" font-size="13" text-anchor="start" font-weight="bold" fill="#333" font-family="Helvetica, Arial, sans-serif">2. Producer B pushes at position 1</text>
+<text x="20" y="260" font-size="11" text-anchor="start" font-weight="normal" fill="#555" font-family="Helvetica, Arial, sans-serif">seq 1 == pos 1: free. Write, then seq = 2</text>
+<text x="20" y="286" font-size="11" text-anchor="start" font-weight="normal" fill="#556b2f" font-family="Menlo, Consolas, monospace">enqueue_pos = 2</text>
+<text x="20" y="302" font-size="11" text-anchor="start" font-weight="normal" fill="#2f5f7a" font-family="Menlo, Consolas, monospace">dequeue_pos = 0</text>
+<rect x="420" y="232" width="72" height="62" rx="6" fill="#f6e3b4" stroke="#b8892a" stroke-width="1.5"/>
+<text x="456" y="254" font-size="13" text-anchor="middle" font-weight="bold" fill="#333" font-family="Menlo, Consolas, monospace">seq=1</text>
+<text x="456" y="276" font-size="11" text-anchor="middle" font-weight="normal" fill="#333" font-family="Helvetica, Arial, sans-serif">task</text>
+<rect x="502" y="232" width="72" height="62" rx="6" fill="#f6e3b4" stroke="#b8892a" stroke-width="1.5"/>
+<rect x="499" y="229" width="78" height="68" rx="8" fill="none" stroke="#d9480f" stroke-width="2.5"/>
+<text x="538" y="254" font-size="13" text-anchor="middle" font-weight="bold" fill="#333" font-family="Menlo, Consolas, monospace">seq=2</text>
+<text x="538" y="276" font-size="11" text-anchor="middle" font-weight="normal" fill="#333" font-family="Helvetica, Arial, sans-serif">task</text>
+<rect x="584" y="232" width="72" height="62" rx="6" fill="#ece7f3" stroke="#7d6b99" stroke-width="1.5"/>
+<text x="620" y="254" font-size="13" text-anchor="middle" font-weight="bold" fill="#333" font-family="Menlo, Consolas, monospace">seq=2</text>
+<text x="620" y="276" font-size="11" text-anchor="middle" font-weight="normal" fill="#999" font-family="Helvetica, Arial, sans-serif">empty</text>
+<rect x="666" y="232" width="72" height="62" rx="6" fill="#ece7f3" stroke="#7d6b99" stroke-width="1.5"/>
+<text x="702" y="254" font-size="13" text-anchor="middle" font-weight="bold" fill="#333" font-family="Menlo, Consolas, monospace">seq=3</text>
+<text x="702" y="276" font-size="11" text-anchor="middle" font-weight="normal" fill="#999" font-family="Helvetica, Arial, sans-serif">empty</text>
+<line x1="20" y1="312" x2="740" y2="312" stroke="#eee"/>
+<text x="20" y="334" font-size="13" text-anchor="start" font-weight="bold" fill="#333" font-family="Helvetica, Arial, sans-serif">3. Consumer X pops at position 0</text>
+<text x="20" y="352" font-size="11" text-anchor="start" font-weight="normal" fill="#555" font-family="Helvetica, Arial, sans-serif">seq 1 == pos + 1: written. Read, then seq = pos + 4 = 4</text>
+<text x="20" y="378" font-size="11" text-anchor="start" font-weight="normal" fill="#556b2f" font-family="Menlo, Consolas, monospace">enqueue_pos = 2</text>
+<text x="20" y="394" font-size="11" text-anchor="start" font-weight="normal" fill="#2f5f7a" font-family="Menlo, Consolas, monospace">dequeue_pos = 1</text>
+<rect x="420" y="324" width="72" height="62" rx="6" fill="#ece7f3" stroke="#7d6b99" stroke-width="1.5"/>
+<rect x="417" y="321" width="78" height="68" rx="8" fill="none" stroke="#d9480f" stroke-width="2.5"/>
+<text x="456" y="346" font-size="13" text-anchor="middle" font-weight="bold" fill="#333" font-family="Menlo, Consolas, monospace">seq=4</text>
+<text x="456" y="368" font-size="11" text-anchor="middle" font-weight="normal" fill="#999" font-family="Helvetica, Arial, sans-serif">empty</text>
+<rect x="502" y="324" width="72" height="62" rx="6" fill="#f6e3b4" stroke="#b8892a" stroke-width="1.5"/>
+<text x="538" y="346" font-size="13" text-anchor="middle" font-weight="bold" fill="#333" font-family="Menlo, Consolas, monospace">seq=2</text>
+<text x="538" y="368" font-size="11" text-anchor="middle" font-weight="normal" fill="#333" font-family="Helvetica, Arial, sans-serif">task</text>
+<rect x="584" y="324" width="72" height="62" rx="6" fill="#ece7f3" stroke="#7d6b99" stroke-width="1.5"/>
+<text x="620" y="346" font-size="13" text-anchor="middle" font-weight="bold" fill="#333" font-family="Menlo, Consolas, monospace">seq=2</text>
+<text x="620" y="368" font-size="11" text-anchor="middle" font-weight="normal" fill="#999" font-family="Helvetica, Arial, sans-serif">empty</text>
+<rect x="666" y="324" width="72" height="62" rx="6" fill="#ece7f3" stroke="#7d6b99" stroke-width="1.5"/>
+<text x="702" y="346" font-size="13" text-anchor="middle" font-weight="bold" fill="#333" font-family="Menlo, Consolas, monospace">seq=3</text>
+<text x="702" y="368" font-size="11" text-anchor="middle" font-weight="normal" fill="#999" font-family="Helvetica, Arial, sans-serif">empty</text>
+<line x1="20" y1="404" x2="740" y2="404" stroke="#eee"/>
+<text x="20" y="426" font-size="13" text-anchor="start" font-weight="bold" fill="#333" font-family="Helvetica, Arial, sans-serif">4. Consumer Y pops at position 1</text>
+<text x="20" y="444" font-size="11" text-anchor="start" font-weight="normal" fill="#555" font-family="Helvetica, Arial, sans-serif">seq 2 == pos + 1: written. Read, then seq = 1 + 4 = 5</text>
+<text x="20" y="470" font-size="11" text-anchor="start" font-weight="normal" fill="#556b2f" font-family="Menlo, Consolas, monospace">enqueue_pos = 2</text>
+<text x="20" y="486" font-size="11" text-anchor="start" font-weight="normal" fill="#2f5f7a" font-family="Menlo, Consolas, monospace">dequeue_pos = 2</text>
+<rect x="420" y="416" width="72" height="62" rx="6" fill="#ece7f3" stroke="#7d6b99" stroke-width="1.5"/>
+<text x="456" y="438" font-size="13" text-anchor="middle" font-weight="bold" fill="#333" font-family="Menlo, Consolas, monospace">seq=4</text>
+<text x="456" y="460" font-size="11" text-anchor="middle" font-weight="normal" fill="#999" font-family="Helvetica, Arial, sans-serif">empty</text>
+<rect x="502" y="416" width="72" height="62" rx="6" fill="#ece7f3" stroke="#7d6b99" stroke-width="1.5"/>
+<rect x="499" y="413" width="78" height="68" rx="8" fill="none" stroke="#d9480f" stroke-width="2.5"/>
+<text x="538" y="438" font-size="13" text-anchor="middle" font-weight="bold" fill="#333" font-family="Menlo, Consolas, monospace">seq=5</text>
+<text x="538" y="460" font-size="11" text-anchor="middle" font-weight="normal" fill="#999" font-family="Helvetica, Arial, sans-serif">empty</text>
+<rect x="584" y="416" width="72" height="62" rx="6" fill="#ece7f3" stroke="#7d6b99" stroke-width="1.5"/>
+<text x="620" y="438" font-size="13" text-anchor="middle" font-weight="bold" fill="#333" font-family="Menlo, Consolas, monospace">seq=2</text>
+<text x="620" y="460" font-size="11" text-anchor="middle" font-weight="normal" fill="#999" font-family="Helvetica, Arial, sans-serif">empty</text>
+<rect x="666" y="416" width="72" height="62" rx="6" fill="#ece7f3" stroke="#7d6b99" stroke-width="1.5"/>
+<text x="702" y="438" font-size="13" text-anchor="middle" font-weight="bold" fill="#333" font-family="Menlo, Consolas, monospace">seq=3</text>
+<text x="702" y="460" font-size="11" text-anchor="middle" font-weight="normal" fill="#999" font-family="Helvetica, Arial, sans-serif">empty</text>
+<line x1="20" y1="496" x2="740" y2="496" stroke="#eee"/>
+<text x="20" y="518" font-size="13" text-anchor="start" font-weight="bold" fill="#333" font-family="Helvetica, Arial, sans-serif">5. Consumer Y tries position 2</text>
+<text x="20" y="536" font-size="11" text-anchor="start" font-weight="normal" fill="#555" font-family="Helvetica, Arial, sans-serif">seq 2 &lt; pos + 1 = 3: not written yet, so the queue is empty</text>
+<text x="20" y="562" font-size="11" text-anchor="start" font-weight="normal" fill="#556b2f" font-family="Menlo, Consolas, monospace">enqueue_pos = 2</text>
+<text x="20" y="578" font-size="11" text-anchor="start" font-weight="normal" fill="#2f5f7a" font-family="Menlo, Consolas, monospace">dequeue_pos = 2</text>
+<rect x="420" y="508" width="72" height="62" rx="6" fill="#ece7f3" stroke="#7d6b99" stroke-width="1.5"/>
+<text x="456" y="530" font-size="13" text-anchor="middle" font-weight="bold" fill="#333" font-family="Menlo, Consolas, monospace">seq=4</text>
+<text x="456" y="552" font-size="11" text-anchor="middle" font-weight="normal" fill="#999" font-family="Helvetica, Arial, sans-serif">empty</text>
+<rect x="502" y="508" width="72" height="62" rx="6" fill="#ece7f3" stroke="#7d6b99" stroke-width="1.5"/>
+<text x="538" y="530" font-size="13" text-anchor="middle" font-weight="bold" fill="#333" font-family="Menlo, Consolas, monospace">seq=5</text>
+<text x="538" y="552" font-size="11" text-anchor="middle" font-weight="normal" fill="#999" font-family="Helvetica, Arial, sans-serif">empty</text>
+<rect x="584" y="508" width="72" height="62" rx="6" fill="#ece7f3" stroke="#7d6b99" stroke-width="1.5"/>
+<rect x="581" y="505" width="78" height="68" rx="8" fill="none" stroke="#d9480f" stroke-width="2.5"/>
+<text x="620" y="530" font-size="13" text-anchor="middle" font-weight="bold" fill="#333" font-family="Menlo, Consolas, monospace">seq=2</text>
+<text x="620" y="552" font-size="11" text-anchor="middle" font-weight="normal" fill="#999" font-family="Helvetica, Arial, sans-serif">empty</text>
+<rect x="666" y="508" width="72" height="62" rx="6" fill="#ece7f3" stroke="#7d6b99" stroke-width="1.5"/>
+<text x="702" y="530" font-size="13" text-anchor="middle" font-weight="bold" fill="#333" font-family="Menlo, Consolas, monospace">seq=3</text>
+<text x="702" y="552" font-size="11" text-anchor="middle" font-weight="normal" fill="#999" font-family="Helvetica, Arial, sans-serif">empty</text>
+<rect x="20" y="600" width="18" height="14" rx="2" fill="#f6e3b4" stroke="#b8892a" stroke-width="1.5"/>
+<text x="45" y="612" font-size="12" text-anchor="start" font-weight="normal" fill="#333" font-family="Helvetica, Arial, sans-serif">holds an item</text>
+<rect x="160" y="600" width="18" height="14" rx="2" fill="#ece7f3" stroke="#7d6b99" stroke-width="1.5"/>
+<text x="185" y="612" font-size="12" text-anchor="start" font-weight="normal" fill="#333" font-family="Helvetica, Arial, sans-serif">free</text>
+<rect x="250" y="600" width="18" height="14" rx="3" fill="none" stroke="#d9480f" stroke-width="2.5"/>
+<text x="275" y="612" font-size="12" text-anchor="start" font-weight="normal" fill="#333" font-family="Helvetica, Arial, sans-serif">cell used in this step</text>
+<text x="20" y="640" font-size="12" text-anchor="start" font-weight="normal" fill="#333" font-family="Helvetica, Arial, sans-serif">Producer at pos may write when seq == pos.  Consumer at pos may read when seq == pos + 1.</text>
+<text x="20" y="658" font-size="12" text-anchor="start" font-weight="normal" fill="#333" font-family="Helvetica, Arial, sans-serif">After a read, seq = pos + capacity: exactly what the producer one lap later is waiting for.</text>
+</svg>

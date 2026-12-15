@@ -74,6 +74,10 @@ class MpmcQueue {
 };
 ```
 
+Here is the object in memory, in the middle of a run (two items pushed, none popped yet):
+
+<img src="{{ '/assets/img/content/mpmc/mpmc-members.svg' | relative_url }}" alt="MpmcQueue members: mask_, cells_ pointer, enqueue_pos_ and dequeue_pos_ on separate cache lines, pointing into a ring of 4 cells" style="width:100%; max-width:760px;" />
+
 - `cells_`: the ring. Position `p` lives in cell `p & mask_`, which is `p % capacity` without a
   division, because the capacity is rounded up to a power of two.
 - `Cell::seq`: the heart of the design. It says whether the cell is ready to be written or read,
@@ -89,20 +93,15 @@ class MpmcQueue {
 
 At construction, cell `i` gets `seq = i`. Then, for a thread working at position `pos`:
 
-| Cell's `seq` | For a producer | For a consumer |
-|---|---|---|
-| `== pos` | Free for this lap: write here | Not written yet: **empty** |
-| `== pos + 1` | Still holds last lap's item: **full** | Written: read here |
+| Who | Ready when | Too early (`seq` smaller) | Too late (`seq` bigger) |
+|---|---|---|---|
+| Producer | `seq == pos`: free for this lap, write here | last lap's item not read yet: **full** | another producer took `pos`: reload and retry |
+| Consumer | `seq == pos + 1`: written, read here | not written yet: **empty** | another consumer took `pos`: reload and retry |
 
-Here's a short run with capacity 4. Start: `seq = [0, 1, 2, 3]`.
+Here's a short run with capacity 4. Each row shows the four cells after that step; the red
+outline marks the cell the step touched.
 
-| Step | Who | Position | Check | Action | `seq` after |
-|---|---|---:|---|---|---|
-| 1 | Producer A | 0 | `seq 0 == 0`: free | claim, write, set `seq = 1` | `[1, 1, 2, 3]` |
-| 2 | Producer B | 1 | `seq 1 == 1`: free | claim, write, set `seq = 2` | `[1, 2, 2, 3]` |
-| 3 | Consumer X | 0 | `seq 1 == 0 + 1`: written | claim, read, set `seq = 0 + 4` | `[4, 2, 2, 3]` |
-| 4 | Consumer Y | 1 | `seq 2 == 1 + 1`: written | claim, read, set `seq = 1 + 4` | `[4, 5, 2, 3]` |
-| 5 | Consumer Y | 2 | `seq 2 < 2 + 1` | **empty**, return false | unchanged |
+<img src="{{ '/assets/img/content/mpmc/mpmc-sequence.svg' | relative_url }}" alt="Five steps on a capacity-4 queue: two pushes, two pops, then a pop that finds the queue empty, with each cell's seq value" style="width:100%; max-width:760px;" />
 
 After step 3, cell 0 has `seq = 4`: it now waits for the producer on the **next lap** (position 4).
 If that producer arrived while cell 0 still held an unread item, it would see `seq = 1 < 4` and
