@@ -1,0 +1,65 @@
+<script>
+// Adds semantic colors on top of Rouge's C++ tokens: function names, types, and parameters.
+// Rouge marks most identifiers as plain names (.n); this pass looks at neighboring tokens
+// to tell a function name, a type, and a parameter apart.
+(function () {
+  var blocks = document.querySelectorAll('.language-cpp pre code, .language-c pre code');
+  var BUILTIN_TYPE = 'kt';
+  blocks.forEach(function (code) {
+    var toks = Array.prototype.filter.call(code.childNodes, function (n) {
+      return n.nodeType === 1 || (n.nodeType === 3 && n.textContent.trim() !== '');
+    });
+    function cls(t) { return t && t.nodeType === 1 ? t.className : ''; }
+    function txt(t) { return t ? t.textContent : ''; }
+    function isName(t) { return !!(t && t.classList && (t.classList.contains('n') || t.classList.contains('nf') || t.classList.contains('nc'))); }
+    function isTypeTok(t) { return cls(t) === BUILTIN_TYPE || (t && t.classList && t.classList.contains('tok-type')); }
+
+    // Pass 1: namespaces, types, functions
+    for (var i = 0; i < toks.length; i++) {
+      var t = toks[i], next = toks[i + 1], prev = toks[i - 1];
+      if (!isName(t)) continue;
+      var nt = txt(next);
+      if (nt === '::') { t.classList.add('tok-ns'); continue; }
+      if (cls(t) === 'nf' || nt.charAt(0) === '(') {
+        // a name followed by "(" is a function, unless it's a constructor-style declaration like Foo x(...)
+        if (!(isName(prev) && !prev.classList.contains('nf') && !prev.classList.contains('tok-ns'))) { t.classList.add('tok-fn'); continue; }
+      }
+      if ((nt === '<' || nt === '&lt;') && !/[;=(,]$/.test(txt(prev)) && txt(prev) !== '<') { t.classList.add('tok-type'); continue; }
+      // "Type name", "Type& name", "Type* name", "Type&& name", "Type... name"
+      var j = i + 1;
+      while (toks[j] && /^(&|&&|\*|\.\.\.|&amp;|&amp;&amp;)$/.test(txt(toks[j]))) j++;
+      if (isName(toks[j]) && j !== i) { t.classList.add('tok-type'); continue; }
+      // closing ">" of a template followed by a name: std::vector<int> v
+    }
+    // Pass 2: parameters = names right after a type, inside a parameter list, followed by , ) or =
+    for (var k = 0; k < toks.length; k++) {
+      var p = toks[k];
+      if (!isName(p) || p.classList.contains('tok-fn') || p.classList.contains('tok-type') || p.classList.contains('tok-ns')) continue;
+      var after = txt(toks[k + 1]).charAt(0);
+      if (!/[,)=]/.test(after)) continue;
+      var b = k - 1;
+      while (toks[b] && /^(&|&&|\*|\.\.\.|const)$/.test(txt(toks[b]))) b--;
+      var before = toks[b];
+      var typeBefore = isTypeTok(before) || txt(before) === '>' || txt(before) === 'auto';
+      if (!typeBefore) continue;
+      // must be inside parentheses
+      // must be inside the parentheses of a function or lambda parameter list
+      var depth = 0, opener = -1;
+      for (var m = k - 1; m >= 0 && opener < 0; m--) {
+        var s = txt(toks[m]);
+        for (var c = s.length - 1; c >= 0; c--) {
+          if (s[c] === ')') depth++;
+          else if (s[c] === '(') { if (depth === 0) { opener = m; break; } depth--; }
+        }
+        if (opener < 0 && (s.indexOf(';') >= 0 || s.indexOf('{') >= 0)) break;
+      }
+      if (opener < 0) continue;
+      var ot = toks[opener];
+      var head = txt(ot).charAt(0) === '(' && txt(ot).length > 1 ? null : toks[opener - 1];
+      var isParamList = (head && head.classList && (head.classList.contains('tok-fn') || head.classList.contains('nf')))
+                     || txt(ot).indexOf('](') >= 0 || txt(head) === ']' || txt(head).slice(-1) === ']';
+      if (isParamList) p.classList.add('tok-param');
+    }
+  });
+})();
+</script>

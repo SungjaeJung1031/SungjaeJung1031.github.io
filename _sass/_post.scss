@@ -156,3 +156,20 @@ div.footnotes {
 @media screen and (max-width: 800px) {
   .post-content table { display: block; overflow-x: auto; }
 }
+
+// Syntax colors (light, VS Code-like). Rouge token classes + semantic classes from code-highlight.html
+.highlight {
+  color: #24292e;
+  .c, .c1, .cm, .cs, .ch { color: #008000; font-style: italic; }   // comments
+  .cp, .cpf { color: #af00db; }                                     // #include, #pragma
+  .k, .kd, .kn, .kr, .kc, .kp { color: #0000ff; }                    // keywords
+  .kt { color: #267f99; }                                           // built-in types
+  .s, .s1, .s2, .sc, .se, .sb, .sd, .sh, .si, .sx { color: #a31515; } // strings, chars
+  .m, .mi, .mf, .mh, .mo, .il { color: #098658; }                   // numbers
+  .nb, .bp { color: #267f99; }
+  .nc, .tok-type { color: #267f99; }                                // types
+  .tok-ns { color: #267f99; opacity: 0.8; }                          // namespaces (std::)
+  .nf, .tok-fn { color: #795e26; font-weight: 600; }                // function names
+  .tok-param { color: #c2185b; font-style: italic; }                // parameters
+  .o, .p { color: #24292e; }
+}

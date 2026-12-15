@@ -33,6 +33,7 @@
           </article>
 
           {% unless page.toc == false %}{% include toc.html %}{% endunless %}
+          {% include code-highlight.html %}
 
           {% if page.draft %}
               {% include draft-banner.html %}
