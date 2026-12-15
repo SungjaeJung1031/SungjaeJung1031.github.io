@@ -129,3 +129,30 @@ div.footnotes {
     a.active { color: #111; font-weight: 600; }
   }
 }
+
+// Tables in posts: full width, comfortable padding, light borders
+.post-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 15px 0 25px;
+  font-size: 14px;
+
+  th, td {
+    padding: 8px 14px;
+    border-bottom: 1px solid #e5e5e5;
+    white-space: nowrap;
+  }
+  th {
+    background: #f5f5f5;
+    border-bottom: 2px solid #d5d5d5;
+    font-weight: 600;
+  }
+  // Let descriptive (text-heavy) cells wrap; numeric tables stay on one line
+  td:not([style*="right"]) { white-space: normal; }
+  tr:hover td { background: #fafafa; }
+}
+
+// Wide tables scroll horizontally on small screens instead of squeezing
+@media screen and (max-width: 800px) {
+  .post-content table { display: block; overflow-x: auto; }
+}

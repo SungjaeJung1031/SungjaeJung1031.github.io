@@ -11,7 +11,7 @@ redirect_from:
 
 <img src="{{ '/assets/img/content/mpmc/mpmc-overview.svg' | relative_url }}" alt="Producers push tasks into a bounded queue, consumers pop them" style="width:100%; max-width:720px;" />
 
-In [part 1](/blog/cpp-topics/thread-pool/baseline), the baseline pool spent about 15 µs per task
+In [part 1](/blog/cpp-topics/thread-pool/baseline), the baseline pool spent about 16 µs per task
 on scheduling when the tasks themselves did nothing. This part replaces its mutex-protected queue
 with a lock-free one, walks through the code one piece at a time, and measures what actually
 changed. (Series overview: [C++20 thread pool](/blog/cpp-topics/thread-pool/).)
@@ -319,7 +319,7 @@ Pool benchmark, 1,000 tasks per batch on a 4-vCPU VM (median of 3):
 | 10,000 | 6,627 µs | 6,422 µs | 6,294 µs |
 
 The third column is the honest one. With spinning turned off, the lock-free pool is about
-**2.4x** faster than the mutex pool. Spinning brings it to about **20x**. So most of the 15 µs per
+**2.4x** faster than the mutex pool. Spinning brings it to about **20x**. So most of the 16 µs per
 task in part 1 wasn't the lock, it was **workers falling asleep and being woken through the
 kernel**. Spinning trades CPU time for latency, which is the right call for a throughput pool and
 the wrong one on a laptop battery. For large tasks the designs are equal, because busy workers never
