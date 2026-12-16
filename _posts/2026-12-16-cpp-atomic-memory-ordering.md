@@ -9,9 +9,10 @@ permalink: /blog/cpp-topics/thread-pool/memory-ordering
 ---
 
 [Part 2](/blog/cpp-topics/thread-pool/lock-free-queue) used four different memory orders and
-promised to explain them later. This is that post. It covers what each option guarantees, two
-small experiments that show the difference on a real machine, and then a walk through every
-atomic operation in the part 2 pool to show why it uses the order it does.
+promised to explain them later. This is that post. Each option gets the same treatment: what it
+guarantees, a **small standalone example**, and then **where part 2 uses it** and why. Two of the
+examples are experiments you can run, and they show the difference on a real machine. A summary
+table at the end lists every atomic operation in the pool.
 
 The code is in the [cpp-thread-pool](https://github.com/SungjaeJung1031/cpp-thread-pool)
 repository under `examples/memory_order/`.
@@ -56,6 +57,8 @@ post.
 
 ## `relaxed`: atomic, but nothing else
 
+### Small example: a counter
+
 ```cpp
 std::atomic<long> hits{0};
 
@@ -65,9 +68,11 @@ void on_request() {
 ```
 
 A statistics counter is the classic correct use of `relaxed`. Each increment is atomic, so no
-increment is ever lost, and at the end the total is exact. What you give up is any promise about
-*other* memory: seeing `hits == 100` tells you nothing about what else the incrementing threads
-wrote. For a counter nobody reads until later, that's fine.
+increment is ever lost: four threads doing 100,000 increments each always end at exactly 400,000.
+What you give up is any promise about *other* memory: seeing `hits == 100` tells you nothing about
+what else the incrementing threads wrote. For a counter nobody reads until later, that's fine.
+
+### The trap: a relaxed "ready" flag
 
 The trap is using a relaxed atomic as a **signal** that other data is ready:
 
@@ -106,7 +111,34 @@ payload = 42
 
 It prints 42 *and* reports the race. Believe the warning, not the output.
 
+### In part 2
+
+```cpp
+// queue constructor, before any other thread exists
+cells_[i].seq.store(i, std::memory_order_relaxed);
+
+// try_push / try_pop: find and claim a position
+std::size_t pos = enqueue_pos_.value.load(std::memory_order_relaxed);   // (a)
+enqueue_pos_.value.compare_exchange_weak(pos, pos + 1,
+                                         std::memory_order_relaxed);    // (c)
+
+// worker_loop: after waking up
+sleepers_.fetch_sub(1, std::memory_order_relaxed);                       // (k)
+```
+
+All of these are counters or ownership decisions, never "data is ready" signals:
+
+- **(a)** is just a guess at a free position. If it's stale, the CAS fails and the loop retries.
+- **(c)** decides *who* owns a position. It publishes no data, so atomicity is all it needs. Two
+  producers can never both win position 7, whatever the memory order.
+- The **constructor** store runs before the queue is shared. Starting the worker threads later
+  already orders it before anything they do.
+- **(k)** only keeps a hint up to date. If a producer sees the old, higher count, the worst case is
+  one unnecessary `notify_one()`.
+
 ## `release` / `acquire`: publishing data
+
+### Small example: fixing the flag
 
 Fixing the example takes two words:
 
@@ -140,11 +172,76 @@ Two details matter in practice:
 - It's one-way. Code *after* a release store may still move *before* it, and code *before* an
   acquire load may still move *after* it. That's what makes these orders cheaper than `seq_cst`.
 
-**`acq_rel`** is the same idea for a read-modify-write such as `fetch_add` or
-`compare_exchange`: the read half acts as an acquire and the write half as a release. Use it when
-one operation both takes ownership of something and hands something off.
+### In part 2
+
+```cpp
+// try_push: the producer fills the cell, then publishes it
+std::construct_at(cell->ptr(), std::forward<U>(value));
+cell->seq.store(pos + 1, std::memory_order_release);                // (d)
+
+// try_pop: the consumer checks the cell, then reads it
+const std::size_t seq = cell->seq.load(std::memory_order_acquire);  // (e)
+out = std::move(*cell->ptr());
+std::destroy_at(cell->ptr());
+cell->seq.store(pos + mask_ + 1, std::memory_order_release);        // (f)
+
+// try_push, one lap later: is the cell free again?
+const std::size_t seq = cell->seq.load(std::memory_order_acquire);  // (b)
+```
+
+This is the flag example twice over, with `seq` playing the role of `ready`:
+
+- **(d) → (e)** carries an **element** from producer to consumer. The release store comes after
+  `construct_at`, so a consumer whose acquire load sees `seq == pos + 1` also sees the whole,
+  constructed element. That's `payload` and `ready` again.
+- **(f) → (b)** carries the **empty cell** back. The consumer's move and destructor come before
+  its release store, so a producer whose acquire load sees the next lap's value knows nobody is
+  still reading the old element when it constructs a new one in the same storage.
+
+Each cell's `seq` is the only variable used for publishing, and every pair is on that same
+variable, which is exactly the rule from the small example.
+
+## `acq_rel`: both halves in one operation
+
+### Small example: a reference count
+
+```cpp
+struct Node {
+  std::atomic<int> refs{1};
+  int value = 0;
+};
+
+void release_ref(Node* n) {
+  if (n->refs.fetch_sub(1, std::memory_order_acq_rel) == 1)  // last owner?
+    delete n;
+}
+```
+
+Several threads share a `Node`. Each one may write to it, then drops its reference. Whoever drops
+the last reference deletes it. The `fetch_sub` needs both halves:
+
+- **release**: my writes to the node must be visible before my decrement, so they can't still be
+  in flight when another thread deletes the node.
+- **acquire**: if I'm the last owner, I must see every other owner's writes (and their
+  decrements) before I run the destructor.
+
+A read-modify-write like `fetch_sub` reads and writes in one step, so `acq_rel` gives both. Change
+it to `relaxed` and ThreadSanitizer reports a data race between one thread's write to `value` and
+the other thread's `delete`, in 5 runs out of 5. This is the pattern `std::shared_ptr` uses
+internally.
+
+### In part 2
+
+Part 2 doesn't use `acq_rel`, and it's worth seeing why. The obvious candidate is the CAS that
+claims a position, (c). But that CAS doesn't hand over any data: the element is published by the
+release store on `seq` *after* the CAS, and read only after the matching acquire load. Making the
+CAS `acq_rel` would cost nothing on x86 (every `lock cmpxchg` is a full barrier there) but would
+add ordering the algorithm never relies on, and it would hide which operation actually does the
+publishing.
 
 ## `seq_cst`: one order for everyone
+
+### Small example: store buffering
 
 Release/acquire is enough whenever information flows one way, from a writer to a reader. It is
 **not** enough when two threads each write one variable and then read the other's. This is the
@@ -185,71 +282,45 @@ about 6.5 ns. Read-modify-write operations like `fetch_add` were about 6.5 ns in
 because on x86 they always use a `lock` prefix. On ARM the gaps are different, but `seq_cst` is
 never cheaper.
 
-## Every atomic in the part 2 pool
-
-With that vocabulary, here's why each operation in [part 2](/blog/cpp-topics/thread-pool/lock-free-queue)
-uses the order it does.
-
-### The queue
-
-```cpp
-// try_push
-std::size_t pos = enqueue_pos_.value.load(std::memory_order_relaxed);         // (a)
-const std::size_t seq = cell->seq.load(std::memory_order_acquire);            // (b)
-enqueue_pos_.value.compare_exchange_weak(pos, pos + 1,
-                                         std::memory_order_relaxed);          // (c)
-std::construct_at(cell->ptr(), std::forward<U>(value));
-cell->seq.store(pos + 1, std::memory_order_release);                          // (d)
-
-// try_pop
-const std::size_t seq = cell->seq.load(std::memory_order_acquire);            // (e)
-out = std::move(*cell->ptr());
-cell->seq.store(pos + mask_ + 1, std::memory_order_release);                  // (f)
-```
-
-| Op | Order | Why |
-|---|---|---|
-| (a) read `enqueue_pos_` | `relaxed` | Just a guess at a free position. If it's stale, the CAS fails and we retry. |
-| (c) CAS on `enqueue_pos_` | `relaxed` | Decides **who** owns a position. It publishes no data, so it needs atomicity only. |
-| (d) producer's `seq` store | `release` | **Publishes** the element. The construction above it must be visible before `seq` says "ready". |
-| (e) consumer's `seq` load | `acquire` | Pairs with (d). Seeing `seq == pos + 1` guarantees seeing the whole element. |
-| (f) consumer's `seq` store | `release` | **Hands the empty cell back.** The move-out and destructor must finish before a producer reuses the storage. |
-| (b) producer's `seq` load | `acquire` | Pairs with (f). Seeing the next lap's value guarantees the consumer is done with the old element. |
-
-So the queue has two release/acquire pairs per cell, one in each direction: (d)→(e) carries an
-element from producer to consumer, and (f)→(b) carries the empty slot back. The position counters
-only arbitrate between threads of the same kind, so they can be relaxed.
-
-The constructor's `cells_[i].seq.store(i, relaxed)` is relaxed for a different reason: it runs
-before the queue is shared with any other thread, and starting the worker threads already orders
-it before anything they do.
-
-### The pool
+### In part 2
 
 ```cpp
 // submit()
-epoch_.fetch_add(1, std::memory_order_seq_cst);                // (g)
-if (sleepers_.load(std::memory_order_seq_cst) > 0)             // (h)
+epoch_.fetch_add(1, std::memory_order_seq_cst);       // (g) write epoch_
+if (sleepers_.load(std::memory_order_seq_cst) > 0)    // (h) read sleepers_
   epoch_.notify_one();
 
 // worker_loop()
-sleepers_.fetch_add(1, std::memory_order_seq_cst);             // (i)
-const auto e = epoch_.load(std::memory_order_seq_cst);         // (j)
+sleepers_.fetch_add(1, std::memory_order_seq_cst);    // (i) write sleepers_
+const auto e = epoch_.load(std::memory_order_seq_cst);  // (j) read epoch_
 if (queue_.try_pop(task)) { /* ... */ }
 epoch_.wait(e, std::memory_order_seq_cst);
-sleepers_.fetch_sub(1, std::memory_order_relaxed);             // (k)
 ```
 
 Look at the shape of (g)–(j): the producer **writes `epoch_`, then reads `sleepers_`**; the worker
-**writes `sleepers_`, then reads `epoch_`**. That's the store buffering pattern from the
-experiment above, with the variables renamed. With release/acquire, both reads could see the old
-values: the producer skips the notify because it sees no sleepers, and the worker goes to sleep
-because it sees the old epoch. That's a lost wake-up, and a task sitting in the queue with every
-worker asleep. That's why these four operations, and only these, are `seq_cst`.
+**writes `sleepers_`, then reads `epoch_`**. That's the store buffering example with the
+variables renamed: `epoch_` is `x`, `sleepers_` is `y`.
 
-(k) is relaxed because `sleepers_` is only a hint for skipping a system call. Decrementing it is
-never what makes a task visible. If a producer sees the old, higher count, the worst case is one
-unnecessary `notify_one()`.
+With release/acquire, both reads could see the old values, just as both loads read 0 in the
+experiment. The producer would skip the notify because it sees no sleepers, and the worker would
+go to sleep because it sees the old epoch. That's a lost wake-up: a task sitting in the queue with
+every worker asleep. With `seq_cst`, at least one of the two reads must see the other side's
+write, so either the producer notifies or the worker's re-check finds the task. These four
+operations, and only these, need `seq_cst`.
+
+## Summary: every atomic in the part 2 pool
+
+| Operation | Order | Section |
+|---|---|---|
+| `seq` init in the constructor | `relaxed` | relaxed: before sharing |
+| (a) read `enqueue_pos_` / `dequeue_pos_` | `relaxed` | relaxed: a guess |
+| (c) CAS on the position | `relaxed` | relaxed: ownership only |
+| (d) producer stores `seq = pos + 1` | `release` | release/acquire: publish element |
+| (e) consumer loads `seq` | `acquire` | release/acquire: pairs with (d) |
+| (f) consumer stores `seq = pos + capacity` | `release` | release/acquire: hand cell back |
+| (b) producer loads `seq` | `acquire` | release/acquire: pairs with (f) |
+| (g)–(j) `epoch_` / `sleepers_` handshake | `seq_cst` | seq_cst: store buffering |
+| (k) `sleepers_.fetch_sub` | `relaxed` | relaxed: a hint |
 
 ## Using it
 
