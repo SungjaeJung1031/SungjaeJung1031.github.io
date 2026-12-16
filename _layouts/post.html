@@ -25,7 +25,7 @@
 
             {% if page.subtitle %}<h1 class="post-subtitle">{{ page.subtitle }}</h1>{% endif %}
             <p class="post-meta"><span class="post-date">{{ page.date | date: "%B %-d, %Y" }}
-            </span>{% if page.author %} • {{ page.author }}{% endif %}{% if page.meta %} • {{ page.meta }}{% endif %}</p>
+            </span>{% if page.topic %}{% assign t = site.data.topics[page.topic] %} • <span class="post-topic">Topic: <a href="{{ t.url | relative_url }}">{{ t.name }}</a></span>{% endif %}{% if page.author %} • {{ page.author }}{% endif %}{% if page.meta %} • {{ page.meta }}{% endif %}</p>
           </header>
 
           <article class="post-content">
@@ -33,6 +33,7 @@
           </article>
 
           {% unless page.toc == false %}{% include toc.html %}{% endunless %}
+          {% include topic-nav.html %}
           {% include code-highlight.html %}
 
           {% if page.draft %}

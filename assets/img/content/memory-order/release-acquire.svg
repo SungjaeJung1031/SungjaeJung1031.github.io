@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="430" fill="#fff"/>
+<text x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">release / acquire: a one-way handoff on one atomic variable</text>
+<rect x="80" y="44" width="240" height="30" rx="6" fill="#f3e8fb" stroke="#8a4fb5" stroke-width="1.5"/>
+<text x="200" y="64" font-size="13" text-anchor="middle" font-weight="bold" fill="#8a4fb5">producer thread</text>
+<rect x="440" y="44" width="240" height="30" rx="6" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="560" y="64" font-size="13" text-anchor="middle" font-weight="bold" fill="#4a7ab5">consumer thread</text>
+<line x1="200" y1="74" x2="200" y2="380" stroke="#ddd" stroke-width="2"/>
+<line x1="560" y1="74" x2="560" y2="380" stroke="#ddd" stroke-width="2"/>
+<rect x="95.0" y="96" width="210" height="34" rx="6" fill="#fff" stroke="#8a4fb5" stroke-width="1.5"/>
+<text x="200" y="117.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">payload = 42</text>
+<rect x="95.0" y="140" width="210" height="34" rx="6" fill="#fff" stroke="#8a4fb5" stroke-width="1.5"/>
+<text x="200" y="161.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">other writes ...</text>
+<line x1="70" y1="196" x2="330" y2="196" stroke="#2b8a3e" stroke-width="3"/>
+<text x="70" y="190" font-size="11" text-anchor="start" font-weight="bold" fill="#2b8a3e">release barrier</text>
+<text x="200" y="214" font-size="10" text-anchor="middle" font-weight="normal" fill="#2b8a3e">writes above cannot sink below</text>
+<rect x="80.0" y="222" width="240" height="36" rx="6" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="200" y="244.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">ready.store(true, release)</text>
+<rect x="440.0" y="222" width="240" height="36" rx="6" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="560" y="244.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">ready.load(acquire) == true</text>
+<path d="M320,240 L438,240" fill="none" stroke="#2b8a3e" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="380" y="232" font-size="12" text-anchor="middle" font-weight="bold" fill="#2b8a3e">synchronizes-with</text>
+<line x1="430" y1="272" x2="690" y2="272" stroke="#2b8a3e" stroke-width="3"/>
+<text x="430" y="288" font-size="11" text-anchor="start" font-weight="bold" fill="#2b8a3e">acquire barrier</text>
+<text x="560" y="300" font-size="10" text-anchor="middle" font-weight="normal" fill="#2b8a3e">reads below cannot rise above</text>
+<rect x="455.0" y="310" width="210" height="34" rx="6" fill="#fff" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="560" y="331.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">read payload: 42</text>
+<rect x="455.0" y="352" width="210" height="34" rx="6" fill="#fff" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="560" y="373.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">other reads ...</text>
+<rect x="40" y="268" width="240" height="92" rx="8" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="52" y="288" font-size="11" text-anchor="start" font-weight="bold" fill="#222">Only one way:</text>
+<text x="52" y="306" font-size="11" text-anchor="start" font-weight="normal" fill="#222">code after a release store may</text>
+<text x="52" y="322" font-size="11" text-anchor="start" font-weight="normal" fill="#222">still move before it, and code</text>
+<text x="52" y="338" font-size="11" text-anchor="start" font-weight="normal" fill="#222">before an acquire load may move</text>
+<text x="52" y="354" font-size="11" text-anchor="start" font-weight="normal" fill="#222">after it.</text>
+<text x="380" y="412" font-size="12" text-anchor="middle" font-weight="normal" fill="#444">Everything the producer wrote before the release is visible after the acquire that reads its value.</text>
+</svg>

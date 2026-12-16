@@ -1,0 +1,12 @@
+concurrency:
+  name: Concurrency
+  url: /blog/topics/concurrency/
+  description: "Threads, atomics, lock-free data structures and the C++20 thread pool series."
+performance:
+  name: Performance
+  url: /blog/topics/performance/
+  description: "How hardware details such as caches and memory layout show up in run time."
+probabilistic-models:
+  name: Probabilistic models
+  url: /blog/topics/probabilistic-models/
+  description: "Hidden Markov Models, Kalman filters and other estimation methods."

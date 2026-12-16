@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="400" fill="#fff"/>
+<text x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">Why "store, then load" can look reordered: the store buffer</text>
+<rect x="40" y="44" width="300" height="190" rx="10" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="190" y="66" font-size="13" text-anchor="middle" font-weight="bold" fill="#4a7ab5">Core A</text>
+<rect x="55.0" y="80" width="150" height="32" rx="6" fill="#fff" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="130" y="100.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">1. store x = 1</text>
+<rect x="55.0" y="124" width="150" height="32" rx="6" fill="#fff" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="130" y="144.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">2. load  r1 = y</text>
+<rect x="220" y="80" width="110" height="76" rx="6" fill="#fff" stroke="#777" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="275" y="98" font-size="11" text-anchor="middle" font-weight="normal" fill="#555">store buffer</text>
+<rect x="235.0" y="110" width="80" height="28" rx="6" fill="#fff3bf" stroke="#b08900" stroke-width="1.5"/>
+<text x="275" y="128.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">x = 1</text>
+<path d="M205,96 L233,112" fill="none" stroke="#777" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="275" y="180" font-size="11" text-anchor="middle" font-weight="normal" fill="#555">store waits here...</text>
+<text x="275" y="196" font-size="11" text-anchor="middle" font-weight="normal" fill="#555">...while the load runs</text>
+<rect x="420" y="44" width="300" height="190" rx="10" fill="#f3e8fb" stroke="#8a4fb5" stroke-width="1.5"/>
+<text x="570" y="66" font-size="13" text-anchor="middle" font-weight="bold" fill="#8a4fb5">Core B</text>
+<rect x="435.0" y="80" width="150" height="32" rx="6" fill="#fff" stroke="#8a4fb5" stroke-width="1.5"/>
+<text x="510" y="100.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">1. store y = 1</text>
+<rect x="435.0" y="124" width="150" height="32" rx="6" fill="#fff" stroke="#8a4fb5" stroke-width="1.5"/>
+<text x="510" y="144.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">2. load  r2 = x</text>
+<rect x="600" y="80" width="110" height="76" rx="6" fill="#fff" stroke="#777" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="655" y="98" font-size="11" text-anchor="middle" font-weight="normal" fill="#555">store buffer</text>
+<rect x="615.0" y="110" width="80" height="28" rx="6" fill="#fff3bf" stroke="#b08900" stroke-width="1.5"/>
+<text x="655" y="128.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">y = 1</text>
+<path d="M585,96 L613,112" fill="none" stroke="#777" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="655" y="180" font-size="11" text-anchor="middle" font-weight="normal" fill="#555">store waits here...</text>
+<text x="655" y="196" font-size="11" text-anchor="middle" font-weight="normal" fill="#555">...while the load runs</text>
+<rect x="40" y="262" width="680" height="64" rx="10" fill="#f6f8fa" stroke="#555" stroke-width="1.5"/>
+<text x="380" y="284" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">shared cache / memory (what other cores see)</text>
+<text x="330" y="310" font-size="14" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">x = 0</text>
+<text x="430" y="310" font-size="14" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">y = 0</text>
+<path d="M130,156 L130,260" fill="none" stroke="#4a7ab5" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="138" y="252" font-size="11" text-anchor="start" font-weight="normal" fill="#4a7ab5">load reads y = 0</text>
+<path d="M510,156 L510,260" fill="none" stroke="#8a4fb5" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="518" y="252" font-size="11" text-anchor="start" font-weight="normal" fill="#8a4fb5">load reads x = 0</text>
+<text x="380" y="352" font-size="12" text-anchor="middle" font-weight="bold" fill="#c92a2a">Both loads read 0 even though both stores "happened first" in program order.</text>
+<text x="380" y="372" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">release/acquire allows this. seq_cst forbids it (on x86 the seq_cst store drains the buffer).</text>
+</svg>

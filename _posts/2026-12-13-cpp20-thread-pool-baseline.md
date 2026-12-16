@@ -1,6 +1,8 @@
 ---
 layout: post
+topic: concurrency
 title: "C++20 thread pool, part 1: the baseline"
+nav_title: "Part 1: the baseline"
 date: 2026-12-13 10:30:00 +0900
 blurb: "A mutex-based thread pool with std::jthread and std::stop_token, piece by piece: the members, submit, the worker loop, shutdown, the tests, and the first benchmark numbers."
 permalink: /blog/cpp-topics/thread-pool/baseline

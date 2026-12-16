@@ -1,6 +1,8 @@
 ---
 layout: post
+topic: concurrency
 title: "C++20 thread pool"
+nav_title: "C++20 thread pool: overview"
 date: 2026-11-29 09:00:00 +0900
 blurb: "A thread pool built step by step, from a mutex-based baseline to a lock-free, work-stealing, NUMA-aware scheduler."
 permalink: /blog/cpp-topics/thread-pool/
@@ -25,6 +27,6 @@ Each step of the project gets its own page that walks through the important code
 2. [**A lock-free MPMC queue**](/blog/cpp-topics/thread-pool/lock-free-queue): a ring buffer with
    sequence numbers, sleeping on `std::atomic::wait` without losing wake-ups, and why lock-free
    isn't automatically faster.
-3. **C++ atomic memory ordering options** (coming next)
-4. **Work stealing**
+3. [**C++ atomic memory ordering options**](/blog/cpp-topics/thread-pool/memory-ordering): what each `std::memory_order` guarantees, two experiments that show the difference, and why each atomic in the pool uses the order it does.
+4. **Work stealing** (coming next)
 5. **NUMA-aware scheduling**

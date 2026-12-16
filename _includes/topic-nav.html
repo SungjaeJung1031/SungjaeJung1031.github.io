@@ -1,0 +1,12 @@
+{% if page.topic %}
+{% assign t = site.data.topics[page.topic] %}
+{% assign topic_posts = site.posts | where: "topic", page.topic | reverse %}
+<nav class="topic-nav" aria-label="{{ t.name }} posts">
+  <div class="topic-nav-title"><a href="{{ t.url | relative_url }}">{{ t.name }}</a></div>
+  <ul>
+    {% for p in topic_posts %}{% if p.draft != true %}
+    <li><a href="{{ p.url | relative_url }}"{% if p.url == page.url %} class="active" aria-current="page"{% endif %}>{{ p.nav_title | default: p.title }}</a></li>
+    {% endif %}{% endfor %}
+  </ul>
+</nav>
+{% endif %}

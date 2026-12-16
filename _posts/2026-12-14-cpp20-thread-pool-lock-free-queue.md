@@ -1,6 +1,8 @@
 ---
 layout: post
+topic: concurrency
 title: "C++20 thread pool, part 2: a lock-free MPMC queue"
+nav_title: "Part 2: a lock-free MPMC queue"
 date: 2026-12-14 20:00:00 +0900
 blurb: "Replacing the mutex-protected queue with a lock-free ring buffer, piece by piece: the queue, push and pop, the producer and consumer sides of the pool, shutdown, and what the benchmarks say."
 permalink: /blog/cpp-topics/thread-pool/lock-free-queue
@@ -206,8 +208,8 @@ return true;
 The memory orderings matter. The CAS in step 2 is `relaxed` because it only decides *who* owns a
 position; it doesn't publish data. The `release` store in step 6 pairs with the consumer's
 `acquire` load, and that pair is what guarantees a consumer never sees a half-written element.
-(What each ordering option means is covered in part 3, *C++ atomic memory ordering options*,
-coming next.)
+(What each ordering option means is covered in part 3,
+[C++ atomic memory ordering options](/blog/cpp-topics/thread-pool/memory-ordering).)
 
 ### `try_pop`
 
@@ -490,6 +492,6 @@ known as [false sharing](/blog/cpp-topics/alignas-false-sharing).
 ## What's next
 
 Both results point the same way: the remaining cost is many threads sharing **one** queue.
-Per-worker queues with work stealing (part 4) attack that directly. Before that, part 3, *C++ atomic memory ordering options*, looks at
+Per-worker queues with work stealing (part 4) attack that directly. Before that, part 3, [C++ atomic memory ordering options](/blog/cpp-topics/thread-pool/memory-ordering), looks at
 memory ordering itself: what `relaxed`, `acquire`, `release` and `seq_cst` each guarantee, where
 `relaxed` is safe in this code, and where it would silently break it.
