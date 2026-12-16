@@ -1,3 +1,6 @@
 GUIDE.md
 Gemfile.lock
-_site/
+_site/_site/
+.jekyll-cache/
+.sass-cache/
+.jekyll-metadata
