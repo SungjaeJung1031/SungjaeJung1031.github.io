@@ -16,7 +16,7 @@ redirect_from:
 In [part 1](/blog/cpp-topics/thread-pool/baseline), the baseline pool spent about 16 µs per task
 on scheduling when the tasks themselves did nothing. This part replaces its mutex-protected queue
 with a lock-free one, walks through the code one piece at a time, and measures what actually
-changed. (Series overview: [C++20 thread pool](/blog/cpp-topics/thread-pool/).)
+changed.
 
 Full code: [`mpmc_queue.hpp`](https://github.com/SungjaeJung1031/cpp-thread-pool/blob/main/include/tp/mpmc_queue.hpp)
 and [`lock_free_thread_pool.hpp`](https://github.com/SungjaeJung1031/cpp-thread-pool/blob/main/include/tp/lock_free_thread_pool.hpp).

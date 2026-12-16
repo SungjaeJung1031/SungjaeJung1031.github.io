@@ -1,6 +1,6 @@
 {{ include.h | default: '##' }} [Concurrency](/blog/topics/concurrency/)
 
-**[C++20 thread pool](/blog/cpp-topics/thread-pool/)**: from a mutex-based baseline to a lock-free,
+**C++20 thread pool**: from a mutex-based baseline to a lock-free,
 work-stealing, NUMA-aware scheduler.
 ([code](https://github.com/SungjaeJung1031/cpp-thread-pool))
 

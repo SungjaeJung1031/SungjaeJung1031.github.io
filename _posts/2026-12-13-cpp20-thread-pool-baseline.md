@@ -16,7 +16,7 @@ redirect_from:
 The first version of [cpp-thread-pool](https://github.com/SungjaeJung1031/cpp-thread-pool) is
 deliberately simple: one shared queue protected by one mutex. Every later optimization is measured
 against it, so it has to be correct and easy to reason about. This page walks through the code one
-piece at a time. (Series overview: [C++20 thread pool](/blog/cpp-topics/thread-pool/).)
+piece at a time.
 
 Full code: [`thread_pool.hpp`](https://github.com/SungjaeJung1031/cpp-thread-pool/blob/main/include/tp/thread_pool.hpp).
 
