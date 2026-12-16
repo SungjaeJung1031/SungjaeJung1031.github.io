@@ -287,7 +287,11 @@ empty". So the pool keeps a separate counter, `epoch_`, purely to wait on. It do
 Every successful `submit()` bumps it by one, and the only question that matters is *has it changed
 since I last read it?*
 
-An analogy helps. The queue is a mailbox with a number board above it and a doorbell beside it:
+An analogy helps. The queue is a mailbox with a number board above it and a doorbell beside it.
+The producer and the worker are separate threads, so both columns run **at the same time**. The
+usual order is that the worker finds the mailbox empty and goes through (a) to (d) first, then the
+producer does (1) to (3) and the bell wakes the sleeping worker. The bell doesn't start step (a).
+Other interleavings are possible, and the box at the bottom shows why none of them loses a task:
 
 <img src="{{ '/assets/img/content/mpmc/mailbox.svg' | relative_url }}" alt="Mailbox analogy: the producer drops a letter, turns the number up and rings the bell only if the sleeping sign is out; the worker hangs the sign, remembers the number, checks the mailbox once more, then sleeps until the number changes" style="width:100%; max-width:760px;" />
 
