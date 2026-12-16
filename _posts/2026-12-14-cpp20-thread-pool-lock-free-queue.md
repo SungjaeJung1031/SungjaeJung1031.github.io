@@ -31,7 +31,7 @@ A thread pool is the producer-consumer pattern:
 
 The queue in the middle must deliver every task **exactly once**, never let a consumer see a
 **half-written** task, let consumers **wait** when there's nothing to do, **shut down** cleanly,
-and keep memory **bounded**. Part 1 met all of these with one mutex. This part keeps the same
+and keep memory **bounded**. [Part 1](/blog/cpp-topics/thread-pool/baseline) met all of these with one mutex. This part keeps the same
 guarantees without a lock.
 
 ## Compare-and-swap in one minute
@@ -260,10 +260,10 @@ class LockFreeThreadPool {
 
 - `queue_`: the lock-free queue from above, holding `std::function<void()>` tasks.
 - `epoch_`: a counter that producers bump on every submit. Sleeping workers wait on it with
-  C++20 `std::atomic::wait`, which replaces the condition variable from part 1.
+  C++20 `std::atomic::wait`, which replaces the condition variable from [part 1](/blog/cpp-topics/thread-pool/baseline#members).
 - `sleepers_`: how many workers are asleep, so producers can skip the wake-up call when nobody
   needs it.
-- `workers_`: the consumer threads, declared last for the same reason as in part 1.
+- `workers_`: the consumer threads, declared last for the same reason as in [part 1](/blog/cpp-topics/thread-pool/baseline#members).
 
 ### `submit()`: the producer side
 
@@ -289,7 +289,7 @@ Wrapping the callable in a `packaged_task` is unchanged from [part 1](/blog/cpp-
 - If the queue is full, `submit()` **yields and retries**. That's the backpressure policy: a fast
   producer slows down instead of growing memory without bound.
 - `notify_one()` is a system call when a thread is actually waiting, so it's **skipped when no
-  worker is asleep**. Part 1 paid for a notify on every submit.
+  worker is asleep**. [Part 1](/blog/cpp-topics/thread-pool/baseline#submit-the-producer-side) paid for a notify on every submit.
 
 ### `worker_loop()`: the consumer side
 
@@ -356,7 +356,7 @@ one of the few places where `seq_cst` is genuinely required.
 
 Stop is requested first, then every sleeper is woken. A worker exits only when stop was requested
 **and** its last `try_pop` failed, so queued tasks are still drained, the same guarantee as in
-part 1.
+[part 1](/blog/cpp-topics/thread-pool/baseline#shutdown-the-destructor).
 
 ## Using it
 
@@ -371,7 +371,7 @@ for (int i = 0; i < 1000; ++i) {
 for (auto& r : results) std::cout << r.get() << '\n';
 ```
 
-The interface is identical to the part 1 pool, so the two are drop-in replacements for each other.
+The interface is identical to the [part 1](/blog/cpp-topics/thread-pool/baseline#using-it) pool, so the two are drop-in replacements for each other.
 
 ## Testing it
 
@@ -393,7 +393,7 @@ Pool benchmark, 1,000 tasks per batch on a 4-vCPU VM (median of 3):
 
 The third column is the honest one. With spinning turned off, the lock-free pool is about
 **2.4x** faster than the mutex pool. Spinning brings it to about **20x**. So most of the 16 µs per
-task in part 1 wasn't the lock, it was **workers falling asleep and being woken through the
+task in [part 1](/blog/cpp-topics/thread-pool/baseline#results) wasn't the lock, it was **workers falling asleep and being woken through the
 kernel**. Spinning trades CPU time for latency, which is the right call for a throughput pool and
 the wrong one on a laptop battery. For large tasks the designs are equal, because busy workers never
 sleep.
