@@ -265,6 +265,54 @@ class LockFreeThreadPool {
   needs it.
 - `workers_`: the consumer threads, declared last for the same reason as in [part 1](/blog/cpp-topics/thread-pool/baseline#members).
 
+### `std::atomic::wait` and the epoch counter
+
+Before reading `submit()` and `worker_loop()`, two pieces need explaining: the C++20 waiting API
+and the `epoch_` counter it waits on.
+
+```cpp
+std::atomic<std::uint32_t> x{0};
+x.wait(0);        // sleep while x == 0; returns at once if x != 0
+x.notify_one();   // wake one thread sleeping on x
+```
+
+`x.wait(old)` first compares the current value with `old`. If they already differ, it returns
+immediately without sleeping. If they are equal, the thread sleeps in the kernel until another
+thread calls `notify_one()` or `notify_all()`. After waking it compares again and goes back to
+sleep if the value still equals `old`. It does the job of part 1's `condition_variable` and mutex
+with a single atomic; on Linux it is built on a futex.
+
+`wait` can only watch one atomic variable, and the queue has no single variable that means "not
+empty". So the pool keeps a separate counter, `epoch_`, purely to wait on. It doesn't count tasks.
+Every successful `submit()` bumps it by one, and the only question that matters is *has it changed
+since I last read it?*
+
+An analogy helps. The queue is a mailbox with a number board above it and a doorbell beside it:
+
+<img src="{{ '/assets/img/content/mpmc/mailbox.svg' | relative_url }}" alt="Mailbox analogy: the producer drops a letter, turns the number up and rings the bell only if the sleeping sign is out; the worker hangs the sign, remembers the number, checks the mailbox once more, then sleeps until the number changes" style="width:100%; max-width:760px;" />
+
+| Analogy | Code |
+|---|---|
+| mailbox | the queue (`try_push` / `try_pop`) |
+| number board | `epoch_` |
+| "sleeping" sign | `sleepers_` |
+| doorbell | `epoch_.notify_one()` |
+| "sleep until the number changes from 7" | `epoch_.wait(7)` |
+
+A full run, starting with `epoch_ = 7` and an empty queue:
+
+1. The worker's fast path and its 64 spins all find the queue empty.
+2. The worker sets `sleepers_` to 1, reads `e = 7`, checks the queue once more (still empty) and
+   calls `epoch_.wait(7)`, which puts it to sleep.
+3. The producer pushes a task, sets `epoch_` to 8, sees `sleepers_ == 1`, and calls `notify_one()`.
+4. The worker wakes, sees 8 != 7, and returns from `wait`. It sets `sleepers_` back to 0, loops
+   around, and `try_pop` gets the task.
+
+If the task had arrived between step 2's read of `epoch_` and the call to `wait`, `epoch_` would
+already be 8, so `wait(7)` would return at once: the wake-up can't be lost. When the pool is busy,
+none of this runs. Workers take tasks on the fast path and never touch `epoch_`, `sleepers_` or the
+kernel.
+
 ### `submit()`: the producer side
 
 ```cpp
@@ -383,7 +431,10 @@ ThreadSanitizer, which understands `std::atomic` orderings and flags missing syn
 
 ## Results
 
-Pool benchmark, 1,000 tasks per batch on a 4-vCPU VM (median of 3):
+Pool benchmark, 1,000 tasks per batch on a 4-vCPU VM (median of 3). `N` is how much work each
+task does: `N` iterations of a small xorshift loop, the same as in
+[part 1](/blog/cpp-topics/thread-pool/baseline#results). `N = 0` is an empty task, so the time is
+pure scheduling overhead; `N = 100` is about 0.2 µs of work; `N = 10,000` is about 21 µs:
 
 | Work per task (N) | Mutex pool | Lock-free pool | Lock-free, no spinning |
 |---:|---:|---:|---:|
