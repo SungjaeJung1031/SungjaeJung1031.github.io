@@ -8,13 +8,14 @@
     <div class="page-content">
       <div class="wrapper">
         <div class="blog">
-          <p class="post-meta"><a href="{{ '/blog/' | relative_url }}">Blog</a> / Topic</p>
+          <p class="post-meta"><a href="{{ '/blog/' | relative_url }}">Blog</a> / <a href="{{ t.series_url | relative_url }}">{{ t.series }}</a> / {{ t.name }}</p>
           <h1 class="page-heading">{{ t.name }}</h1>
           <p>{{ t.description }}</p>
           {{ content }}
 
+          {% assign posts = site.posts | where: "topic", page.topic | reverse %}
+          {% if posts.size == 0 %}<p><em>No posts yet. Planned topics are listed on the <a href="{{ t.series_url | relative_url }}">{{ t.series }}</a> page.</em></p>{% endif %}
           <p class="blog-post-list">
-            {% assign posts = site.posts | where: "topic", page.topic | reverse %}
             {% for post in posts %}
               {% if post.draft != true %}
                 <span class="blog-post-date">{{ post.date | date: "%-m/%-d/%y" }}</span>

@@ -1,20 +1,19 @@
 ---
 layout: blog
 title: Blog
-slug: /blog
+permalink: /blog/
+redirect_from: /blog.html
 ---
 
-Notes on performance engineering, modern C++, and scientific computing.
+Notes on performance engineering, modern C++, and scientific computing. Click a group name to see
+every post in it.
 
-<h2>Series</h2>
+## [C++ Topics](/blog/cpp-topics/)
 
-<p>
-  <a href="{{ '/blog/cpp-topics/' | relative_url }}"><strong>C++ Topics</strong></a>:
-  concurrency (the C++20 thread pool series), modern standard features, and C++ techniques and traps.
-</p>
-<p>
-  <a href="{{ '/blog/scientific-computing/' | relative_url }}"><strong>Scientific Computing</strong></a>:
-  sparse linear algebra, Hidden Markov Models, and Kalman filters.
-</p>
+{% include series/cpp-topics.md h="###" %}
+
+## [Scientific Computing](/blog/scientific-computing/)
+
+{% include series/scientific-computing.md h="###" %}
 
 <h2>All posts</h2>

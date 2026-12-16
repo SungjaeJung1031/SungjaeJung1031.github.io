@@ -1,12 +1,42 @@
 concurrency:
   name: Concurrency
+  series: C++ Topics
+  series_url: /blog/cpp-topics/
   url: /blog/topics/concurrency/
   description: "Threads, atomics, lock-free data structures and the C++20 thread pool series."
+modern-cpp:
+  name: Modern C++ features
+  series: C++ Topics
+  series_url: /blog/cpp-topics/
+  url: /blog/topics/modern-cpp/
+  description: "Short, runnable notes on standard library and language features, grouped by standard."
+cpp-techniques:
+  name: C++ techniques and traps
+  series: C++ Topics
+  series_url: /blog/cpp-topics/
+  url: /blog/topics/cpp-techniques/
+  description: "Patterns and pitfalls from real codebases, each with a self-checking example."
 performance:
-  name: Performance
+  name: Performance fundamentals
+  series: C++ Topics
+  series_url: /blog/cpp-topics/
   url: /blog/topics/performance/
   description: "How hardware details such as caches and memory layout show up in run time."
+memory-allocation:
+  name: Memory allocation
+  series: C++ Topics
+  series_url: /blog/cpp-topics/
+  url: /blog/topics/memory-allocation/
+  description: "Allocators such as tcmalloc: per-thread caches, size classes, and what they do to real workloads."
+linear-algebra:
+  name: Linear algebra
+  series: Scientific Computing
+  series_url: /blog/scientific-computing/
+  url: /blog/topics/linear-algebra/
+  description: "Sparse matrices and iterative solvers, optimized step by step with measurements."
 probabilistic-models:
-  name: Probabilistic models
+  name: Probabilistic models & estimation
+  series: Scientific Computing
+  series_url: /blog/scientific-computing/
   url: /blog/topics/probabilistic-models/
   description: "Hidden Markov Models, Kalman filters and other estimation methods."

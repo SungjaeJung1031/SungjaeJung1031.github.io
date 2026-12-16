@@ -14,6 +14,7 @@ header:
       slug: /
     - name: Projects
     - name: Blog
+      slug: /blog/
     - name: About
 
 footer:
