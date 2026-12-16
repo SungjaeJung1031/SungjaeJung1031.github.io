@@ -284,7 +284,7 @@ return result;
 
 <img src="{{ '/assets/img/content/mpmc/submit-flow.svg' | relative_url }}" alt="Flowchart of submit: try_push with yield on full, then epoch_++, then notify_one only if sleepers_ > 0" style="width:100%; max-width:760px;" />
 
-Wrapping the callable in a `packaged_task` is unchanged from part 1. What's new:
+Wrapping the callable in a `packaged_task` is unchanged from [part 1](/blog/cpp-topics/thread-pool/baseline#submit-the-producer-side). What's new:
 
 - If the queue is full, `submit()` **yields and retries**. That's the backpressure policy: a fast
   producer slows down instead of growing memory without bound.
