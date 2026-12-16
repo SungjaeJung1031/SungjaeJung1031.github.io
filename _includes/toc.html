@@ -2,7 +2,7 @@
 <script>
 (function () {
   var toc = document.getElementById('post-toc');
-  var article = document.querySelector('.post-content');
+  var article = document.querySelector('.post-content') || document.querySelector('.blog');
   if (!toc || !article) return;
   var heads = article.querySelectorAll('h2, h3');
   if (heads.length < 2) { toc.remove(); return; }

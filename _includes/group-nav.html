@@ -1,0 +1,13 @@
+<nav class="post-toc" aria-label="Blog groups">
+  <ul>
+    {% assign last_series = "" %}
+    {% for entry in site.data.topics %}
+      {% assign key = entry[0] %}{% assign t = entry[1] %}
+      {% if t.series != last_series %}
+        <li class="toc-h2"><a href="{{ t.series_url | relative_url }}">{{ t.series }}</a></li>
+        {% assign last_series = t.series %}
+      {% endif %}
+      <li class="toc-h3"><a href="{{ t.url | relative_url }}"{% if key == page.topic %} class="active" aria-current="page"{% endif %}>{{ t.name }}</a></li>
+    {% endfor %}
+  </ul>
+</nav>
