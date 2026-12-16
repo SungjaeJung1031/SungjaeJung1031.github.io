@@ -49,13 +49,15 @@ afford.
 | `acquire` | loads (and RMW) | Nothing after it, in this thread, can move before it. |
 | `acq_rel` | read-modify-write | Both of the above, for an operation that reads and writes. |
 | `seq_cst` | any operation | Acquire/release, plus **one global order** of all `seq_cst` operations that every thread agrees on. The default. |
-| `consume` | loads | Meant as a cheaper acquire for pointer chains. Compilers treat it as `acquire`, and C++26 deprecates it. Don't use it. |
+| `consume` | loads | Meant as a cheaper acquire for pointer chains. Compilers treat it as `acquire`, and C++26 deprecates it. See below. |
 
 The one-line summaries hide the important part: `release` and `acquire` do nothing on their own.
 They work **in pairs**, on the same atomic variable, and that pair is the topic of most of this
 post.
 
 ## `relaxed`: atomic, but nothing else
+
+<img src="{{ '/assets/img/content/memory-order/relaxed.svg' | relative_url }}" alt="relaxed: code before and after a relaxed atomic may move across it in either direction; only the operation itself is indivisible" style="width:100%; max-width:760px;" />
 
 ### Small example: a counter
 
@@ -162,6 +164,15 @@ std::printf("payload = %d\n", payload);           // (4) always 42
    **synchronize**: everything the producer did before (2) *happens before* everything the
    consumer does after (3). Reading `payload` here is safe, and ThreadSanitizer is silent.
 
+Each half on its own is a one-way barrier. The release store stops earlier writes from moving
+down past it; the acquire load stops later reads from moving up past it:
+
+<img src="{{ '/assets/img/content/memory-order/release.svg' | relative_url }}" alt="release: code before the store cannot move below it, code after it may move above it" style="width:100%; max-width:760px;" />
+
+<img src="{{ '/assets/img/content/memory-order/acquire.svg' | relative_url }}" alt="acquire: code after the load cannot move above it, code before it may move below it" style="width:100%; max-width:760px;" />
+
+Put them on the same variable and you get a handoff between two threads:
+
 <img src="{{ '/assets/img/content/memory-order/release-acquire.svg' | relative_url }}" alt="Producer timeline: payload = 42 above a release store of ready; consumer timeline: an acquire load of ready above the read of payload. An arrow from the store to the load is labelled synchronizes-with; writes can't sink below the release and reads can't rise above the acquire" style="width:100%; max-width:760px;" />
 
 Two details matter in practice:
@@ -203,6 +214,8 @@ variable, which is exactly the rule from the small example.
 
 ## `acq_rel`: both halves in one operation
 
+<img src="{{ '/assets/img/content/memory-order/acq-rel.svg' | relative_url }}" alt="acq_rel: nothing may cross a read-modify-write in either direction" style="width:100%; max-width:760px;" />
+
 ### Small example: a reference count
 
 ```cpp
@@ -239,6 +252,24 @@ CAS `acq_rel` would cost nothing on x86 (every `lock cmpxchg` is a full barrier 
 add ordering the algorithm never relies on, and it would hide which operation actually does the
 publishing.
 
+## `consume`: don't use it
+
+<img src="{{ '/assets/img/content/memory-order/consume.svg' | relative_url }}" alt="consume: only reads that depend on the loaded pointer are kept after the load; independent reads may still move above it" style="width:100%; max-width:760px;" />
+
+```cpp
+Node* p = head.load(std::memory_order_consume);
+int x = p->data;     // depends on p: ordered after the load
+int y = counter;     // doesn't depend on p: not ordered
+```
+
+`consume` was meant to be a cheaper `acquire` for linked data structures. Only reads that
+**depend** on the loaded value, like `p->data`, are ordered after the load. On ARM and POWER the
+hardware already orders a dependent read, so no fence instruction is needed. The idea was sound,
+but tracking dependencies through an optimizing compiler turned out to be impractical. Every major
+compiler simply treats `consume` as `acquire`, and C++26 deprecates it. Write `acquire`.
+
+Part 2 doesn't use it.
+
 ## `seq_cst`: one order for everyone
 
 ### Small example: store buffering
@@ -269,6 +300,8 @@ rounds and counts how often both loads return 0. On a 4-vCPU Intel Xeon cloud VM
 |---|---|
 | `release` stores, `acquire` loads | 19,153 / 32,320 / 37,009 |
 | `seq_cst` everywhere | 0 / 0 / 0 |
+
+<img src="{{ '/assets/img/content/memory-order/seq-cst.svg' | relative_url }}" alt="seq_cst: the operations of threads A and B are interleaved into one global order that both threads agree on" style="width:100%; max-width:760px;" />
 
 With `seq_cst`, all four operations fall into one total order that both threads agree on. One of
 the two stores is first in that order, so the load in the other thread, which comes after its own
