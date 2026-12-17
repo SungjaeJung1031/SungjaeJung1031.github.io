@@ -49,12 +49,12 @@ C++20, in reading order. Each group builds on the one before.
 
 **Coroutines**
 
-11. Coroutines and a hand-written generator (coming next)
+11. [Coroutines](/blog/cpp-topics/modern-cpp/coroutines): building a lazy `Generator<T>` by hand
 {: start="11"}
 
 **Wrap-up**
 
-12. Small C++20 improvements
+12. Small C++20 improvements (coming next)
 13. Modules
 {: start="12"}
 

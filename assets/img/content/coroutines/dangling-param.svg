@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="300" fill="#fff"/>
+<text x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">Reference parameters outlive their arguments only in a normal function</text>
+<text xml:space="preserve" x="20" y="56" font-size="11" text-anchor="start" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">Generator&lt;char&gt; letters(const std::string&amp; word) { for (char c : word) co_yield c; }</text>
+<text xml:space="preserve" x="20" y="76" font-size="11" text-anchor="start" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">auto g = letters(std::string(40, 'x'));   // then: for (char c : g) ...</text>
+<rect x="20" y="100" width="170" height="64" rx="6" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="105" y="124" font-size="11" text-anchor="middle" font-weight="bold" fill="#4a7ab5">letters() is called</text>
+<text x="105" y="146" font-size="10" text-anchor="middle" font-weight="normal" fill="#222">frame stores: word = &amp;temp</text>
+<path d="M192,132 L204,132" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="206" y="100" width="170" height="64" rx="6" fill="#f3e8fb" stroke="#8a4fb5" stroke-width="1.5"/>
+<text x="291" y="124" font-size="11" text-anchor="middle" font-weight="bold" fill="#8a4fb5">initial_suspend</text>
+<text x="291" y="146" font-size="10" text-anchor="middle" font-weight="normal" fill="#222">body has not run yet</text>
+<path d="M378,132 L390,132" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="392" y="100" width="170" height="64" rx="6" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5"/>
+<text x="477" y="124" font-size="11" text-anchor="middle" font-weight="bold" fill="#c92a2a">end of statement</text>
+<text x="477" y="146" font-size="10" text-anchor="middle" font-weight="normal" fill="#222">the temporary string is destroyed</text>
+<path d="M564,132 L576,132" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="578" y="100" width="170" height="64" rx="6" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5"/>
+<text x="663" y="124" font-size="11" text-anchor="middle" font-weight="bold" fill="#c92a2a">for (c : g)</text>
+<text x="663" y="146" font-size="10" text-anchor="middle" font-weight="normal" fill="#222">body runs, reads word: dangling</text>
+<text x="20" y="200" font-size="12" text-anchor="start" font-weight="normal" fill="#c92a2a">AddressSanitizer: stack-use-after-scope.  In a normal function the temporary would outlive the call,</text>
+<text x="20" y="218" font-size="12" text-anchor="start" font-weight="normal" fill="#c92a2a">but a lazy coroutine runs its body after the call has already returned.</text>
+<text x="20" y="252" font-size="12" text-anchor="start" font-weight="bold" fill="#2b8a3e">Fix: take parameters by value (std::string word). The frame then owns a copy.</text>
+<text x="20" y="272" font-size="11" text-anchor="start" font-weight="normal" fill="#555">Same family as dangling views and spans: the coroutine is a view of its arguments until you copy them.</text>
+</svg>
