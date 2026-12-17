@@ -172,8 +172,13 @@ code {
   padding: 1px 5px;
 }
 
+// Inline code in dark text instead of Bootstrap's red ("body" outranks Bootstrap's own rule).
+body code {
+  color: #24292e;
+}
+
 // A link whose title is code keeps the link colour, so every link in a list looks the same.
-a code {
+body a code {
   color: inherit;
 }
 
