@@ -189,6 +189,65 @@ Two more traps: calling `shared_from_this()` **in the constructor** throws too, 
 `shared_ptr` hasn't been created yet. And never write `std::shared_ptr<T>(this)`: that creates a
 second, independent control block, and the object is deleted twice.
 
+## Pitfalls when using `shared_ptr`
+
+Cycles are the best-known trap, but not the only one. Where it says so, an item is checked in the
+test or shown in a trap file.
+
+**1. Two owners from one raw pointer.** Each `shared_ptr` constructed from a raw pointer creates
+its own control block with a count of 1, so both delete the object:
+
+```cpp
+Widget* raw = new Widget;
+std::shared_ptr<Widget> a(raw);
+std::shared_ptr<Widget> b(raw);   // second control block: double delete
+```
+
+`traps/double_owner.cpp` does exactly this, and AddressSanitizer reports *attempting
+double-free*. The same bug is `std::shared_ptr<T>(this)` inside a member function. Copy an
+existing `shared_ptr` instead, use `make_shared` so a raw pointer never exists, and use
+`shared_from_this()` for `this`.
+
+**2. Passing `shared_ptr` by value everywhere.** Every copy is an atomic increment and decrement:
+16 ns instead of 0.35 ns for a reference, and hundreds of nanoseconds when threads share it (the
+table above). Pass `T&` or `const T&` when the function only uses the object, and take a
+`shared_ptr` by value only when the function keeps a copy.
+
+**3. Thinking the object is thread-safe.** Only the counts are atomic. Two threads modifying
+`*p` need their own lock, and two threads assigning to the *same* `shared_ptr` variable is a data
+race; use `std::atomic<std::shared_ptr<T>>` (C++20) for that.
+
+**4. The destructor runs wherever the last owner lets go.** That may be a different thread from
+the one that created the object, inside a callback, or while a lock is held. The test checks it:
+the last `reset()` happens on a worker thread, and the destructor runs there. Destructors that
+take locks, touch thread-local state or take a long time (closing files, joining threads) can
+deadlock or stall an unexpected thread.
+
+**5. Hidden lifetime extension.** A `shared_ptr` captured in a lambda, stored in a cache or a
+global, or held by a queued task keeps the object alive long after you expected it to die. If
+something only needs to *observe* the object, give it a `weak_ptr` or a reference.
+
+**6. Holding a raw pointer from `get()` after the owners are gone.** `p.get()` doesn't extend the
+lifetime. If the last `shared_ptr` is released, the raw pointer dangles. Don't store it; don't
+`delete` it.
+
+**7. Arrays.** `std::shared_ptr<T>(new T[n])` deletes with `delete`, not `delete[]`: undefined
+behavior. Use `std::shared_ptr<T[]>` (C++17), which the test checks destroys every element, or
+better, a `std::vector`.
+
+**8. Deep chains destroyed recursively.** In a linked list of `shared_ptr`s, destroying the head
+destroys the next node from inside its destructor, and so on: one stack frame per node, so a
+long enough list overflows the stack. Unlink iteratively in the destructor:
+
+```cpp
+while (head) head = std::move(head->next);   // each node dies with an empty next
+```
+
+**9. Using `shared_ptr` when ownership isn't shared.** Most objects have one owner. `unique_ptr`
+says so, costs nothing, and converts to `shared_ptr` later if sharing becomes real. A design where
+everything is a `shared_ptr` usually means nobody decided who owns what, which is also how cycles
+appear.
+
 ## Quick review
 
 **What's the overhead of `unique_ptr`?** None in size or speed with a stateless deleter. It's a
@@ -224,6 +283,14 @@ test the `shared_ptr` it returns.
 With `make_shared` the object and the control block are one allocation, so the object's *memory*
 (not the object, which is already destroyed) stays until the last `weak_ptr` is gone.
 
+**What happens if you create two `shared_ptr`s from the same raw pointer?** Two control blocks,
+each with count 1, so the object is deleted twice. Copy the first `shared_ptr` instead, or use
+`make_shared` and `shared_from_this()`.
+
+**Which thread runs the destructor of a shared object?** The one that drops the last owner, which
+can be any thread. Keep such destructors short and lock-free, or hand the cleanup to a known
+thread.
+
 **How do you find `shared_ptr` cycles?** LeakSanitizer reports them as indirect leaks at exit (the
 test's ASan build did exactly that until it cleaned up). In design, give every relationship one
 owning direction.
@@ -235,6 +302,7 @@ owning direction.
   when four threads copy the same one.
 - `make_shared`: one allocation, but memory is held until the last `weak_ptr` is gone.
 - Pass `T&` unless you need ownership; pass `shared_ptr` by value only to store it.
+- Never make two owners from one raw pointer. The last owner's thread runs the destructor.
 - Circular references leak: counts never reach zero. Give every relationship one owning
   direction and make the back edge `weak_ptr` (or raw, if the owner outlives it), including in
   lambda captures.
