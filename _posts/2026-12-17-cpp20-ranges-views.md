@@ -13,9 +13,29 @@ This is the second post in the **non-owning views** group. The
 [`std::span` post](/blog/cpp-topics/modern-cpp/span) covered a view as a window over memory. A
 range view goes one step further: it's a lazy computation over a range.
 
-C++20's `<ranges>` lets you write `v | filter(...) | transform(...)` and loop over the result. It
-reads like a shell pipeline, and it's **lazy**: nothing is copied and nothing runs until the loop
-asks for the next element. This post shows how that works, then covers the part that bites people:
+C++20's `<ranges>` lets you build a pipeline over a container and loop over the result:
+
+```cpp
+#include <ranges>
+#include <vector>
+
+namespace views = std::views;
+
+std::vector<int> v{1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+
+auto even_squares = v | views::filter([](int x) { return x % 2 == 0; })  // 2 4 6 8 10
+                      | views::transform([](int x) { return x * x; });   // squares
+
+for (int y : even_squares) { /* 4, 16, 36, 64, 100 */ }
+```
+
+`filter` and `transform` are **range adaptors**, and `|` is an overloaded operator that applies an
+adaptor to the range on its left (nothing to do with bitwise OR). So `v | filter(f) | transform(g)`
+means `transform(filter(v, f), g)`, written left to right in the order the steps happen, like a
+shell pipeline (`cat log | grep error | wc -l`). It's also **lazy**: nothing is copied and nothing
+runs until the loop asks for the next element.
+
+This post shows how that works, then covers the part that bites people:
 a view **refers to** data and never owns it, so it's easy to keep a view alive longer than the
 thing it points at.
 
@@ -26,7 +46,7 @@ them with GCC and Clang, with and without AddressSanitizer.
 
 ## The big picture: eager vs lazy
 
-Here's the classic eager way to get the squares of the even numbers:
+With the same `v`, here's the classic eager way to get the squares of the even numbers:
 
 ```cpp
 std::vector<int> evens;
@@ -35,16 +55,8 @@ std::vector<int> squares;
 std::ranges::transform(evens, std::back_inserter(squares), [](int x) { return x * x; });
 ```
 
-And the same thing as a view pipeline:
-
-```cpp
-namespace views = std::views;
-
-auto even_squares = v | views::filter([](int x) { return x % 2 == 0; })
-                      | views::transform([](int x) { return x * x; });
-
-for (int y : even_squares) { /* 4, 16, 36, 64, 100 */ }
-```
+The view pipeline at the top of this post computes the same values without either temporary
+vector:
 
 <img src="{{ '/assets/img/content/views/eager-vs-lazy.svg' | relative_url }}" alt="Eager: copy_if makes a temporary vector, then transform makes a result vector. Lazy: filter_view and transform_view sit between the source vector and the loop; each stage asks the one before it for the next element" style="width:100%; max-width:760px;" />
 
