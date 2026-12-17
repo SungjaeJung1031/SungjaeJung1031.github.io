@@ -101,7 +101,7 @@ From the stack frame to the allocator, in reading order.
    a heap that grows by 25 MB while 26 MB is free, and why freeing half returns nothing to the OS
 3. [**Custom allocators**](/blog/cpp-topics/memory/custom-allocators): a bump arena, a fixed-size
    pool, the Allocator interface and `std::pmr`, measured against glibc
-4. **Smart pointers and what they cost** (coming next): `unique_ptr` (free), `shared_ptr`'s control block and
-   atomic reference count, `make_shared`, cycles and `weak_ptr`, `shared_from_this` traps
-5. **tcmalloc** (planned): per-thread caches and size classes, and what swapping the allocator does to the
+4. [**Smart pointers and what they cost**](/blog/cpp-topics/memory/smart-pointers): control blocks,
+   `make_shared`, an atomic count that costs 16 ns per copy (400 ns under contention), and cycles
+5. **tcmalloc** (coming next): per-thread caches and size classes, and what swapping the allocator does to the
    thread pool's per-task allocations

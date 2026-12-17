@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="400" fill="#fff"/>
+<text x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">What each smart pointer is made of (64-bit)</text>
+<text xml:space="preserve" x="20" y="58" font-size="12" text-anchor="start" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">std::unique_ptr&lt;Widget&gt;</text>
+<rect x="40" y="70" width="90" height="30" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text xml:space="preserve" x="85" y="90" font-size="11" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">Widget*</text>
+<text x="85" y="116" font-size="10" text-anchor="middle" font-weight="normal" fill="#555">8 bytes</text>
+<path d="M132,85 L208,85" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="210" y="70" width="110" height="30" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text xml:space="preserve" x="265" y="90" font-size="11" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">Widget</text>
+<text x="340" y="90" font-size="10" text-anchor="start" font-weight="normal" fill="#2b8a3e">no counter, no extra allocation: same cost as new/delete by hand</text>
+<text xml:space="preserve" x="20" y="158" font-size="12" text-anchor="start" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">std::shared_ptr&lt;Widget&gt;(new Widget)   2 allocations</text>
+<rect x="40" y="170" width="90" height="30" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text xml:space="preserve" x="85" y="190" font-size="11" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">Widget*</text>
+<rect x="40" y="200" width="90" height="30" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text xml:space="preserve" x="85" y="220" font-size="11" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">ctrl*</text>
+<text x="85" y="246" font-size="10" text-anchor="middle" font-weight="normal" fill="#555">16 bytes</text>
+<path d="M132,185 L208,185" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="210" y="170" width="110" height="30" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text xml:space="preserve" x="265" y="190" font-size="11" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">Widget</text>
+<path d="M132,215 L358,215" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="360" y="196" width="300" height="40" rx="3" fill="#f3e8fb" stroke="#8a4fb5" stroke-width="1.5"/>
+<text x="510" y="212" font-size="11" text-anchor="middle" font-weight="bold" fill="#8a4fb5">control block</text>
+<text xml:space="preserve" x="510" y="228" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">strong count | weak count | deleter</text>
+<text xml:space="preserve" x="20" y="288" font-size="12" text-anchor="start" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">std::make_shared&lt;Widget&gt;()   1 allocation</text>
+<rect x="40" y="300" width="90" height="30" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text xml:space="preserve" x="85" y="320" font-size="11" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">Widget*</text>
+<rect x="40" y="330" width="90" height="30" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text xml:space="preserve" x="85" y="350" font-size="11" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">ctrl*</text>
+<rect x="210" y="310" width="300" height="40" rx="3" fill="#f3e8fb" stroke="#8a4fb5" stroke-width="1.5"/>
+<text xml:space="preserve" x="360" y="326" font-size="10" text-anchor="middle" font-weight="normal" fill="#8a4fb5" font-family="Menlo, Consolas, monospace">strong | weak</text>
+<text x="360" y="342" font-size="10" text-anchor="middle" font-weight="normal" fill="#8a4fb5">control block</text>
+<rect x="510" y="310" width="110" height="40" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text xml:space="preserve" x="565" y="334" font-size="11" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">Widget</text>
+<path d="M132,345 L208,335" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M132,315 L170,315 L170,302 L565,302 L565,308" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="20" y="388" font-size="10" text-anchor="start" font-weight="normal" fill="#555">make_shared: one malloc, and the count sits next to the object. But the memory lives until the last weak_ptr is gone.</text>
+</svg>
