@@ -212,6 +212,26 @@ Where do those 16 µs go? Allocating and wrapping the task, taking the mutex, an
 **waking sleeping workers** (and the waiting caller) through the kernel. When tasks are large,
 workers stay busy and never fall asleep, which is why the overhead disappears at `N = 10,000`.
 
+## Common questions
+
+**Why use a thread pool instead of `std::async` or a thread per task?** Creating a thread costs
+tens of microseconds and a stack. A pool creates threads once and reuses them. Measured here,
+`std::async` with `launch::async` was 2.6x to 7x slower than even this simple pool.
+
+**What does the queue need to be safe, and what's the simplest version?** `std::queue` isn't
+thread-safe, so every push and pop must hold one `std::mutex`. Workers wait on a
+`condition_variable` with a predicate, which also handles spurious wake-ups.
+
+**Why run the task outside the lock?** A task can take milliseconds. Holding the mutex while it
+runs would serialize every worker and block `submit()`. Pop under the lock, unlock, then run.
+
+**How do you shut a pool down cleanly?** Signal stop, wake every worker, let them drain (or drop)
+the queue, then join. With `std::jthread` and a `stop_token`-aware wait, the destructor does it.
+Declare the workers **last** so they are joined before the queue and mutex are destroyed.
+
+**Why is a pool slow for tiny tasks?** Each task pays for an allocation, a lock, and often a
+kernel wake-up: about 16 µs here, against 0.2 µs of work. Batch small tasks or make them bigger.
+
 ## Key points
 
 - A thread pool is the producer-consumer pattern: `submit()` produces, workers consume, a queue sits

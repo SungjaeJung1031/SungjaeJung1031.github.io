@@ -115,6 +115,23 @@ This is the shape real logging libraries use when they support `source_location`
    `column()` also differs (21 vs 22 for the same call). Don't parse them.
 4. `file_name()` is whatever path the compiler was given, often absolute. Trim it before logging.
 
+## Common questions
+
+**How does `std::source_location::current()` capture the caller?** As a default argument, it's
+evaluated at the call site, so it records the caller's file, line and function. Called inside the
+body, it records the logging function itself.
+
+**Why is it better than `__FILE__`/`__LINE__` macros?** It's an ordinary value: type-checked,
+passable, storable, and usable without macros. It also gives the function name portably.
+
+**How do you combine it with variadic arguments?** A default argument can't follow a parameter
+pack. Wrap the format string and the `source_location` in a small struct with a `consteval`
+constructor taking the format string; its default `source_location` argument captures the call
+site.
+
+**How should you pass it?** By value. It's small (one pointer in libstdc++) and trivially
+copyable.
+
 ## Key points
 
 - `std::source_location::current()` as a default argument captures the caller's file, line and

@@ -177,6 +177,26 @@ in the type (for example `bit_ceil(std::uint8_t{200})`). Clamp large inputs befo
 - **Small types are promoted in expressions.** `std::countl_zero(~std::uint8_t{0x0F})` doesn't
   compile, because `~` promotes to `int`. Cast back: `std::uint8_t(~v)`.
 
+## Common questions
+
+**How do you find the lowest set bit, or the lowest free slot in a bitmap?** `std::countr_zero(x)`
+gives the index of the lowest 1; `std::countr_one(x)` the index of the lowest 0 (the first free
+slot). Each compiles to one instruction (`tzcnt`) on modern x86. Here it was about 30x faster
+than a bit-by-bit loop.
+
+**How do you visit only the set bits?** Loop while `mask != 0`: take `countr_zero(mask)`, then
+clear that bit with `mask &= mask - 1`.
+
+**How do you check for or round to a power of two?** `std::has_single_bit(x)`, and
+`std::bit_ceil(x)` / `std::bit_floor(x)`. Before C++20: `x && !(x & (x - 1))`.
+
+**Why make a ring buffer's capacity a power of two?** Then `i % capacity` becomes `i & (capacity - 1)`,
+an AND instead of a division.
+
+**Why do the `<bit>` functions take only unsigned types?** Shifting into or counting the sign bit
+of a signed integer is easy to get wrong (and right shift of negatives is implementation-defined
+before C++20). Restricting to unsigned avoids the question.
+
 ## Key points
 
 - `countr_one(x)` is the index of the lowest 0 bit, `countr_zero(x)` the index of the lowest 1.

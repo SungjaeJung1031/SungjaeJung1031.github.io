@@ -225,6 +225,29 @@ re-inserts the keys: no new heap allocations, because the pool reuses the freed 
 5. **Measure.** A general-purpose custom allocator rarely beats a modern `malloc` at being
    general purpose.
 
+## Common questions
+
+**When is a custom allocator worth it?** When profiling shows allocation as a real cost, and the
+allocation pattern is known: many objects of one size (pool), or many objects with one shared
+lifetime, like a request or a frame (arena). Measured here: arena 6x and pool 1.7x faster than
+glibc for list nodes.
+
+**Arena vs pool?** An arena bumps a pointer and frees everything at once; no per-object free. A
+pool keeps a free list of fixed-size blocks and supports individual free. Neither suffers external
+fragmentation for its own pattern.
+
+**What does a standard-compatible allocator need?** `value_type`, `allocate(n)`, `deallocate(p, n)`,
+equality operators, and a converting constructor for `rebind` (a `list<T>` allocates nodes,
+not `T`s).
+
+**Why `std::pmr`?** With classic allocators the allocator is part of the type
+(`vector<int, A>` ≠ `vector<int>`). `pmr` containers all have the same type and take a
+`memory_resource*` at run time, at the cost of a virtual call per allocation.
+
+**Why was `unsynchronized_pool_resource` slower than malloc here?** It's a general-purpose pool
+with its own bookkeeping per size class. For one-size nodes a simple fixed-size pool or a
+`monotonic_buffer_resource` was faster.
+
 ## Key points
 
 - An arena allocates by bumping a pointer and frees everything at once: fastest, no

@@ -238,6 +238,27 @@ void print_all(auto&& r)      { for (const auto& x : r) std::cout << x; }   // w
 `filter`, `drop_while`, `split` and `chunk_by` (C++23) all behave this way. Take views by
 forwarding reference (`auto&&`) or by value. Views are cheap to copy.
 
+## Common questions
+
+**What does "lazy" mean for a view?** Building `v | filter(f) | transform(g)` does no work. It
+creates an object that remembers the source and the steps. Elements are computed one at a time
+while you iterate, so `take(5)` on an infinite `iota` stops after five.
+
+**What's the difference between a view and a container?** A container owns its elements. A view
+refers to a source (or generates values) and is cheap to copy. Copying a view never copies the
+elements.
+
+**How can a view dangle?** Returning a view of a local container, or a view whose lambda captures
+a local by reference. Fix: `std::move` the container into the pipeline (it becomes an
+`owning_view`) and capture by value.
+
+**Why can't some views be iterated through `const&`?** `filter_view` and `drop_while_view` cache
+`begin()` on first use, which changes their state. Take views as `auto&&` or by value.
+
+**Is a view pipeline slower than a hand-written loop?** Usually not with optimization on; it
+inlines into the same loop. Debug builds are much slower, and some views (filter) re-check
+elements when you iterate twice.
+
 ## Key points
 
 - A view is a **recipe**, not a container: a reference to the source plus the operations. Nothing

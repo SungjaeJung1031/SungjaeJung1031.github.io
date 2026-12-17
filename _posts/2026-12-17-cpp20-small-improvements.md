@@ -187,6 +187,26 @@ add(5);   // k.n == 5, snap() == 0
 A lambda that outlives its object, for example one handed to a thread pool or a callback list,
 should capture `[*this]` or a `shared_ptr`, never a raw `this`.
 
+## Common questions
+
+**What's wrong with `v.erase(std::remove(v.begin(), v.end(), x))`?** It erases only one element:
+the one-argument `erase` removes a single position. You need `erase(remove(...), v.end())`.
+C++20's `std::erase(v, x)` does it in one call.
+
+**Why does `-1 < v.size()` give `false`?** `-1` is converted to `size_t`, a huge value. Use
+`std::cmp_less(-1, v.size())` or `std::ssize(v)` when signed and unsigned meet.
+
+**Why is `[=]` in a member function a problem?** It captured `this` implicitly (deprecated in
+C++20), so the lambda dangles if it outlives the object. Write `[=, this]` to make it visible, or
+`[*this]` to copy the object.
+
+**What does `[[no_unique_address]]` do?** Lets an empty member (stateless allocator, comparator)
+take no space, replacing the empty base optimization trick. MSVC needs
+`[[msvc::no_unique_address]]`.
+
+**Designated initializers: what are the rules?** `Point{.x = 1, .y = 2}` works on aggregates,
+fields must appear in declaration order, and you can't mix designated and positional ones.
+
 ## Key points
 
 - Prefer `contains`, `starts_with`, `std::erase` and `to_array`: shorter, and they remove whole

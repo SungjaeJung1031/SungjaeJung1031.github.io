@@ -477,6 +477,28 @@ with [`alignas(64)`](/blog/cpp-topics/alignas-false-sharing) cuts the time by 15
 threads, because producers and consumers stop invalidating each other's cache line, a problem
 known as [false sharing](/blog/cpp-topics/alignas-false-sharing).
 
+## Common questions
+
+**Is lock-free always faster than a mutex?** No. Lock-free guarantees *progress* (a stalled
+thread can't block the others), not speed. Measured here, the lock-free queue won with one or two
+threads and lost at four and eight, where every thread fought over the same index cache lines.
+
+**What's the difference between lock-free and wait-free?** Lock-free: some thread always makes
+progress, but one thread can retry a failed CAS forever. Wait-free: every thread finishes in a
+bounded number of steps. This queue is lock-free.
+
+**How does a bounded MPMC ring buffer know a cell is ready?** Each cell has a sequence number.
+A producer claims a position with CAS, writes the value, then publishes it by storing the next
+sequence number with `release`. A consumer `acquire`-loads that number before reading the value.
+
+**Where did the speed-up actually come from?** From not putting workers to sleep. With spinning
+off, the lock-free pool was 2.4x faster than the mutex pool; with spinning, 20x. Sleep and
+wake-up through the kernel was most of the original 16 µs per task.
+
+**Why pad the head and tail indices?** Producers write one and consumers the other. On the same
+cache line every write invalidates the other side's copy (false sharing). Padding saved 15 to 25%
+at four and eight threads.
+
 ## Key points
 
 - The queue's only real synchronization is one **release/acquire pair** on each cell's sequence

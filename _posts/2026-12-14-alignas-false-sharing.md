@@ -98,3 +98,20 @@ The rule of thumb: **separate what different threads write; keep together what o
 False sharing doesn't show up in a normal profiler as "waiting". The code just looks slow on simple
 operations. On Linux, `perf c2c` (cache-to-cache) reports cache lines that bounce between cores
 and the exact fields involved. Intel VTune's memory access analysis does the same.
+
+## Common questions
+
+**What is false sharing?** Two threads write different variables that happen to share one 64-byte
+cache line. The cores keep invalidating each other's copy, so independent writes run as if they
+were contended. Here it made two counters 5x slower.
+
+**How do you fix it?** Put the data on separate lines: `alignas(64)` on each per-thread object,
+or `std::hardware_destructive_interference_size` (C++17) where the compiler supports it.
+
+**Why not pad everything?** Padding multiplies memory use (16 to 128 bytes per element here) and
+spreads data over more lines, which costs cache misses. Pad only data that different threads
+*write* often.
+
+**How do you find false sharing in a real program?** It doesn't look like waiting in a profiler,
+just slow simple code. `perf c2c` on Linux, or VTune's memory access analysis, shows cache lines
+bouncing between cores and the fields on them.

@@ -170,6 +170,25 @@ warning: C++20 says that these are ambiguous, even though the second is reversed
 Clang 18 says the same under `-Wambiguous-reversed-operator`. The fix is the one you should have
 had anyway: make it `const`, or define `==` as a non-member or `= default`.
 
+## Common questions
+
+**What does `operator<=>` return?** An ordering category: `strong_ordering` (equal means
+interchangeable), `weak_ordering` (equivalent but distinguishable, e.g. case-insensitive strings)
+or `partial_ordering` (some values unordered, like NaN). `= default` picks the weakest among the
+members.
+
+**If I write `<=>` by hand, do I get `==`?** No. Only a *defaulted* `<=>` also declares `==`. That
+is deliberate: `==` can stop at the first difference (e.g. different sizes) while `<=>` must find
+the order. Write both.
+
+**How does `3 < id` work with only a member `<=>`?** C++20 rewrites `a < b` as
+`(a <=> b) < 0` and also tries the reversed form `(b <=> a) > 0`, so one operator serves both
+argument orders.
+
+**Why can old comparison code become ambiguous in C++20?** A non-`const` member `operator==`
+and its reversed candidate can be equally good matches. Make comparison operators `const` (or
+hidden friends).
+
 ## Key points
 
 - `auto operator<=>(const T&) const = default;` gives all six operators, comparing members in

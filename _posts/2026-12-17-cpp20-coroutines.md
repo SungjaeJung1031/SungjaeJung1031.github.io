@@ -222,6 +222,29 @@ walk, or a paged reader. For the innermost loop of numeric code, measure on your
 5. **Allocation**: assume one heap allocation per call unless you have measured that your compiler
    elides it.
 
+## Common questions
+
+**What makes a function a coroutine?** Using `co_await`, `co_yield` or `co_return` in its body.
+Its locals and parameters then live in a coroutine frame (usually on the heap) that survives
+suspension.
+
+**What are `promise_type` and `coroutine_handle`?** The `promise_type` (found through the
+return type) customizes behavior: whether it starts suspended, what `co_yield` does, where
+exceptions go. A `coroutine_handle` is a non-owning pointer to the frame used to resume or
+destroy it; the return object (e.g. `Generator`) owns it.
+
+**Why is a reference parameter dangerous in a coroutine?** The frame stores the reference, not
+a copy. A lazy coroutine runs after the call expression ends, when a temporary argument is
+already gone. Take parameters by value.
+
+**Coroutines vs threads?** A coroutine is a resumable function on the same thread; switching is a
+function call, not a context switch, and there's no parallelism by itself. Threads run in
+parallel and are scheduled by the OS.
+
+**Does a coroutine always allocate?** The frame is heap-allocated unless the compiler can prove
+it doesn't escape (HALO) and inline it. You can also give `promise_type` its own
+`operator new`.
+
 ## Key points
 
 - A coroutine is a function with `co_yield`, `co_await` or `co_return`; its state lives in a

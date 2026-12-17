@@ -155,6 +155,26 @@ until the threads are joined. Two rules:
 - Semaphores have no owner; don't use them as mutexes.
 - `atomic_ref` makes access atomic only while **all** accesses use it.
 
+## Common questions
+
+**`latch` vs `barrier`?** A `latch` counts down once and can't be reset: good for "start all
+threads together" or "wait until N tasks finish". A `barrier` is reusable for repeated phases and
+runs a completion function once per phase.
+
+**What's a semaphore for?** Limiting how many threads do something at once (N connections, N
+large buffers). `binary_semaphore` also works as a one-way signal between threads, unlike a mutex
+which must be unlocked by the thread that locked it.
+
+**Mutex vs semaphore?** A mutex gives exclusive ownership to one thread, which must release it. A
+counting semaphore counts permits, and any thread can release one.
+
+**What is `atomic_ref` for?** Doing atomic operations on an object that isn't declared
+`std::atomic`, e.g. a field in a struct that is only shared during one phase. While any
+`atomic_ref` to it exists, all access must go through `atomic_ref`.
+
+**How do these wait, and what does that cost?** libstdc++ spins briefly, then sleeps in the kernel
+(futex). Waiting costs no CPU, but waking a sleeping thread takes tens of microseconds.
+
 ## Key points
 
 - `latch`: one-shot countdown. Start gates and "wait for N tasks".

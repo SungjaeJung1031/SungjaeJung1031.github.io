@@ -178,6 +178,27 @@ int b = where();             // 2
 
 C++23 replaces this with the clearer `if consteval { ... }`.
 
+## Common questions
+
+**`constexpr` vs `consteval`?** A `constexpr` function *can* run at compile time when its
+arguments are constants, and otherwise runs at run time. A `consteval` function *must* produce a
+constant; calling it with run-time values is an error.
+
+**What is the static initialization order fiasco, and how does `constinit` help?** Globals in
+different translation units are initialized in an unspecified order, so one can read another
+before it's initialized. `constinit` requires compile-time (constant) initialization, which
+happens before any dynamic initialization, so the problem can't arise for that variable.
+
+**Is a `constinit` variable `const`?** No. It's initialized at compile time but can be modified
+later. `constexpr` implies `const`; `constinit` doesn't.
+
+**Can you use `std::vector` in a `constexpr` function?** Since C++20, yes, as long as every
+allocation is freed before constant evaluation ends. You can't keep a `constexpr std::vector`
+global; copy the result into a `std::array`.
+
+**Why is `static_assert` a UB detector?** Undefined behavior (overflow, out-of-bounds, use after
+free) isn't allowed in a constant expression, so the compiler rejects it instead of miscompiling.
+
 ## Key points
 
 - `constexpr` functions **may** run at compile time; `consteval` functions **must**.

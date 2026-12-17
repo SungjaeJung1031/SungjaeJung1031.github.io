@@ -186,6 +186,28 @@ that operations **exist** with the right types. The meaning ("this `<` is a stri
 is a promise in the documentation, and the standard calls that the **semantic requirements** of
 the concept. You're responsible for them.
 
+## Common questions
+
+**What problem do concepts solve?** Unconstrained templates fail deep inside the library with
+pages of errors. A concept states the requirement up front, so the error is at your call site
+with the name of the requirement that failed.
+
+**Concepts vs SFINAE/`enable_if`?** Same goal (remove a template from overload resolution), but
+concepts are readable, compose with `&&` and `||`, and give ordering between overloads, which
+`enable_if` can't.
+
+**What's subsumption?** If overload A's constraints imply overload B's, A is more specialized and
+wins. The compiler only sees implication between *named* concepts, not between two identical
+expressions written out separately.
+
+**Does `std::sortable<T>` mean `T` sorts correctly?** No. Concepts check syntax (the expressions
+compile and have the right types). That `<` is a strict weak order is a semantic requirement the
+compiler can't check.
+
+**What can go inside a `requires` expression?** Simple requirements (an expression compiles), type
+requirements (`typename T::value_type`), compound requirements (`{ x.size() } -> std::convertible_to<size_t>`)
+and nested requirements (`requires sizeof(T) <= 8`). Nothing in it is executed.
+
 ## Key points
 
 - A concept is a named compile-time predicate on types. Prefer

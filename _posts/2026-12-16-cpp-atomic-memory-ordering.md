@@ -385,6 +385,28 @@ cmake --build build-tsan --target message_passing message_passing_relaxed
 ./build-tsan/examples/message_passing_relaxed   # reports a data race
 ```
 
+## Common questions
+
+**What does `memory_order_relaxed` guarantee?** Atomicity of that one operation, and a single
+order of modifications for that variable. Nothing about other memory around it. Good for counters
+and statistics; wrong for "the data is ready" flags.
+
+**When do you need acquire/release?** To publish data: write the data, then `store(release)` a
+flag; the reader `load(acquire)`s the flag and then reads the data. Everything written before the
+release is visible after an acquire that sees it. Both sides must use the same atomic variable.
+
+**When is acquire/release not enough?** When two threads each write one variable and then read
+the other's (Dekker, store-buffer pattern). Release/acquire allows both to see the old values;
+the experiment here saw thousands of such outcomes per million rounds. `seq_cst` forbids it.
+
+**Is `volatile` enough for thread communication in C++?** No. `volatile` stops the compiler from
+removing accesses but gives no atomicity and no ordering between threads. A data race on a
+`volatile` is still undefined behavior.
+
+**Tests pass on x86. Why might the code still be wrong?** x86 is strongly ordered, so many
+`relaxed` mistakes never show up there, but ARM (phones, Apple M-series, Graviton) reorders more.
+The compiler can also reorder. Use ThreadSanitizer and argue from the memory model.
+
 ## Key points
 
 - Every memory order gives **atomicity**. The order only controls how *other* memory operations

@@ -159,6 +159,23 @@ navigation and some financial timestamp rules, and now there's a standard way to
    throws from `get_tzdb()`.
 4. Use `steady_clock`, not `system_clock`, to measure elapsed time; the system clock can jump.
 
+## Common questions
+
+**`year_month_day` vs `sys_days`?** `year_month_day` holds fields and can be invalid (January 31
+plus one month gives February 31). `sys_days` is a count of days and always valid. Do arithmetic
+on `sys_days`; convert to fields to display or check.
+
+**`sys_time` vs `local_time` vs `zoned_time`?** `sys_time` is an instant (UTC-based).
+`local_time` is a wall-clock reading with no time zone. `zoned_time` pairs an instant with a
+zone, so it can show both.
+
+**What happens to times that don't exist or happen twice?** In a DST gap (spring forward) the
+local time doesn't exist; in an overlap (fall back) it happens twice. Converting such a
+`local_time` throws unless you pass `choose::earliest` or `choose::latest`.
+
+**Why use `steady_clock` for measuring durations?** `system_clock` can jump (NTP, manual changes).
+`steady_clock` only goes forward.
+
 ## Key points
 
 - `year_month_day` holds fields (may be invalid); `sys_days` holds a day count (always valid).
