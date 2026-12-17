@@ -125,8 +125,35 @@ b->strong_peer = a;
 CHECK(Node::alive == 2);
 ```
 
-The fix is to decide who owns whom, and make the other direction a `weak_ptr`: child to parent,
-observer to subject, cache entry to value. A `weak_ptr` doesn't keep the object alive, and
+Step by step, with the strong counts:
+
+| step | A's count | B's count |
+|---|---|---|
+| `a` and `b` created | 1 (`a`) | 1 (`b`) |
+| `a->strong_peer = b; b->strong_peer = a;` | 2 (`a`, B's member) | 2 (`b`, A's member) |
+| `a` goes out of scope | 1 (B's member) | 2 |
+| `b` goes out of scope | 1 | 1 (A's member) |
+
+Neither count reaches 0, so neither destructor runs, so neither member is released. The two
+objects keep each other alive forever, and nothing in the program can reach them any more. This
+is a real leak even though there isn't a single `new` or `delete` in the code. Garbage-collected
+languages find such islands by tracing from the roots; reference counting never looks at the
+graph, only at the counts. The test checks each row of this table with `use_count()`.
+
+The fix is to decide who owns whom, and make the other direction a `weak_ptr`:
+
+| relationship | owning (`shared_ptr` / `unique_ptr`) | back edge (`weak_ptr` or raw) |
+|---|---|---|
+| tree | parent → children | child → parent |
+| doubly linked list | `next` | `prev` |
+| observer pattern | whoever owns the observer | subject → observers |
+| cache | the users of a value | cache → value |
+| object with a callback | the object → callback | callback → object |
+
+With the back edge weak, A's count drops to 0 when `a` goes out of scope; A is destroyed, which
+releases its `shared_ptr` to B, and then B goes too. When the owner is guaranteed to outlive the
+child (a tree that is torn down from the root), a plain raw pointer for the back edge is also
+fine and costs nothing; `weak_ptr` is for when you can't guarantee that. A `weak_ptr` doesn't keep the object alive, and
 `lock()` gives you a temporary owner, or `nullptr` if it's already gone.
 
 The same cycle hides in callbacks. An object stores a callback, and the callback captures a
@@ -179,6 +206,24 @@ threads are safe because the counts are atomic. The *object* isn't protected at 
 one `shared_ptr` variable being assigned from two threads (that needs `std::atomic<std::shared_ptr>`
 in C++20).
 
+**What is a circular reference, and why does `shared_ptr` leak it?** Two (or more) objects own
+each other through `shared_ptr`s. When the outside owners go away, each object's count is still 1
+because the other holds it, so no destructor ever runs. Reference counting only looks at counts,
+not at whether the objects are reachable.
+
+**How does `weak_ptr` break the cycle?** A `weak_ptr` increments only the *weak* count, which
+doesn't keep the object alive. Make the non-owning direction (child to parent, observer to
+subject) weak. To use it, call `lock()`: it returns a `shared_ptr` if the object still exists, or
+an empty one if it doesn't.
+
+**Why `lock()` instead of `if (!w.expired()) use(*w.lock())`?** Between `expired()` and the use,
+another thread can drop the last owner. `lock()` checks and takes ownership in one atomic step;
+test the `shared_ptr` it returns.
+
+**Does a `weak_ptr` keep any memory alive?** The control block, until the weak count reaches 0.
+With `make_shared` the object and the control block are one allocation, so the object's *memory*
+(not the object, which is already destroyed) stays until the last `weak_ptr` is gone.
+
 **How do you find `shared_ptr` cycles?** LeakSanitizer reports them as indirect leaks at exit (the
 test's ASan build did exactly that until it cleaned up). In design, give every relationship one
 owning direction.
@@ -190,4 +235,6 @@ owning direction.
   when four threads copy the same one.
 - `make_shared`: one allocation, but memory is held until the last `weak_ptr` is gone.
 - Pass `T&` unless you need ownership; pass `shared_ptr` by value only to store it.
-- Cycles leak. Make one direction `weak_ptr`, including in lambda captures.
+- Circular references leak: counts never reach zero. Give every relationship one owning
+  direction and make the back edge `weak_ptr` (or raw, if the owner outlives it), including in
+  lambda captures.
