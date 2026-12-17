@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="470" fill="#fff"/>
+<text x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">A Linux process address space (x86-64, addresses from one run)</text>
+<rect x="200" y="50" width="220" height="60" rx="2" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="310.0" y="84.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#2b8a3e">stack</text>
+<text x="436" y="84.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">local variables, return addresses</text>
+<text xml:space="preserve" x="188" y="84.0" font-size="10" text-anchor="end" font-weight="normal" fill="#555" font-family="Menlo, Consolas, monospace">0x7fff40ec7c44</text>
+<rect x="200" y="140" width="220" height="30" rx="2" fill="#f6f8fa" stroke="#999" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="310.0" y="159.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#999">(unmapped gap)</text>
+<rect x="200" y="200" width="220" height="60" rx="2" fill="#f3e8fb" stroke="#8a4fb5" stroke-width="1.5"/>
+<text x="310.0" y="234.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#8a4fb5">mmap region</text>
+<text x="436" y="234.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">large malloc blocks, shared libraries</text>
+<text xml:space="preserve" x="188" y="234.0" font-size="10" text-anchor="end" font-weight="normal" fill="#555" font-family="Menlo, Consolas, monospace">0x7f39c0cff010</text>
+<rect x="200" y="290" width="220" height="30" rx="2" fill="#f6f8fa" stroke="#999" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="310.0" y="309.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#999">(unmapped gap)</text>
+<rect x="200" y="350" width="220" height="40" rx="2" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="310.0" y="374.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#4a7ab5">heap</text>
+<text x="436" y="374.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">small malloc / new</text>
+<text xml:space="preserve" x="188" y="374.0" font-size="10" text-anchor="end" font-weight="normal" fill="#555" font-family="Menlo, Consolas, monospace">0x55f6873772a0</text>
+<rect x="200" y="398" width="220" height="18" rx="2" fill="#fff3bf" stroke="#b08900" stroke-width="1.5"/>
+<text x="310.0" y="411.0" font-size="11" text-anchor="middle" font-weight="bold" fill="#b08900">.bss</text>
+<text x="436" y="411.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">zero-initialized globals</text>
+<text xml:space="preserve" x="188" y="411.0" font-size="10" text-anchor="end" font-weight="normal" fill="#555" font-family="Menlo, Consolas, monospace">0x55f6681db018</text>
+<rect x="200" y="418" width="220" height="18" rx="2" fill="#fff3bf" stroke="#b08900" stroke-width="1.5"/>
+<text x="310.0" y="431.0" font-size="11" text-anchor="middle" font-weight="bold" fill="#b08900">.data</text>
+<text x="436" y="431.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">initialized globals</text>
+<text xml:space="preserve" x="188" y="431.0" font-size="10" text-anchor="end" font-weight="normal" fill="#555" font-family="Menlo, Consolas, monospace">0x55f6681db010</text>
+<rect x="200" y="438" width="220" height="18" rx="2" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="310.0" y="451.0" font-size="11" text-anchor="middle" font-weight="bold" fill="#999">.text / .rodata</text>
+<text x="436" y="451.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">code, constants</text>
+<text xml:space="preserve" x="188" y="451.0" font-size="10" text-anchor="end" font-weight="normal" fill="#555" font-family="Menlo, Consolas, monospace">0x55f6681d822b</text>
+<path d="M310.0,112 L310.0,134" fill="none" stroke="#2b8a3e" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="318.0" y="128" font-size="10" text-anchor="middle" font-weight="normal" fill="#222"></text>
+<text x="436" y="128" font-size="10" text-anchor="start" font-weight="normal" fill="#2b8a3e">stack grows down (toward lower addresses)</text>
+<path d="M310.0,348 L310.0,326" fill="none" stroke="#4a7ab5" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="436" y="334" font-size="10" text-anchor="start" font-weight="normal" fill="#4a7ab5">heap grows up</text>
+<text x="188" y="44" font-size="10" text-anchor="end" font-weight="normal" fill="#888">high addresses</text>
+<text x="188" y="466" font-size="10" text-anchor="end" font-weight="normal" fill="#888">low addresses</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="250" fill="#fff"/>
+<text x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">What one allocation + free costs (GCC 13, -O2, ns, log scale)</text>
+<text x="230" y="63" font-size="11" text-anchor="end" font-weight="normal" fill="#222">stack frame (sub/add rsp)</text>
+<rect x="240" y="46" width="40.614964920345884" height="24" rx="3" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="286.61496492034587" y="63" font-size="11" text-anchor="start" font-weight="bold" fill="#222">~0: part of the call</text>
+<text x="230" y="99" font-size="11" text-anchor="end" font-weight="normal" fill="#222">malloc+free 32 B</text>
+<rect x="240" y="82" width="161.5355781832519" height="24" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="407.5355781832519" y="99" font-size="11" text-anchor="start" font-weight="bold" fill="#222">7.9 ns</text>
+<text x="230" y="135" font-size="11" text-anchor="end" font-weight="normal" fill="#222">malloc+free 4 KiB</text>
+<rect x="240" y="118" width="182.6892305077818" height="24" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="428.68923050778176" y="135" font-size="11" text-anchor="start" font-weight="bold" fill="#222">14 ns</text>
+<text x="230" y="171" font-size="11" text-anchor="end" font-weight="normal" fill="#222">malloc+free 1 MiB, reused</text>
+<rect x="240" y="154" width="185.23985103524157" height="24" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="431.2398510352416" y="171" font-size="11" text-anchor="start" font-weight="bold" fill="#222">15 ns</text>
+<text x="230" y="207" font-size="11" text-anchor="end" font-weight="normal" fill="#222">malloc+free 1 MiB, mmap</text>
+<rect x="240" y="190" width="383.44325316721546" height="24" rx="3" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5"/>
+<text x="629.4432531672155" y="207" font-size="11" text-anchor="start" font-weight="bold" fill="#222">3,200 ns</text>
+<text x="20" y="236" font-size="10" text-anchor="start" font-weight="normal" fill="#555">1 MiB "mmap" was run with MALLOC_MMAP_THRESHOLD_=131072 so every block is a fresh mmap + first-touch page fault.</text>
+</svg>

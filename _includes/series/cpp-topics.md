@@ -92,15 +92,16 @@ What the hardware and the compiler do with your code, measured.
 
 {{ include.h | default: '##' }} [Memory management](/blog/topics/memory-allocation/)
 
-From the stack frame to the allocator, in reading order (planned):
+From the stack frame to the allocator, in reading order.
+([code](https://github.com/SungjaeJung1031/cpp-under-the-hood))
 
-1. **Stack and heap**: how a stack frame is built and torn down, what `new` and `malloc` do, and
-   why one is almost free and the other isn't
-2. **Memory fragmentation**: internal vs external fragmentation, how it shows up in long-running
+1. [**Stack and heap**](/blog/cpp-topics/memory/stack-and-heap): how a stack frame is built and
+   torn down, what `malloc` does behind a pointer, and measured costs from 8 ns to 3 µs
+2. **Memory fragmentation** (coming next): internal vs external fragmentation, how it shows up in long-running
    processes, and how size classes, pools and arenas avoid it
-3. **Custom allocators**: an arena and a fixed-size pool, the `Allocator` interface, and
+3. **Custom allocators** (planned): an arena and a fixed-size pool, the `Allocator` interface, and
    `std::pmr` memory resources
-4. **Smart pointers and what they cost**: `unique_ptr` (free), `shared_ptr`'s control block and
+4. **Smart pointers and what they cost** (planned): `unique_ptr` (free), `shared_ptr`'s control block and
    atomic reference count, `make_shared`, cycles and `weak_ptr`, `shared_from_this` traps
-5. **tcmalloc**: per-thread caches and size classes, and what swapping the allocator does to the
+5. **tcmalloc** (planned): per-thread caches and size classes, and what swapping the allocator does to the
    thread pool's per-task allocations
