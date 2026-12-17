@@ -1,6 +1,6 @@
 {% if page.topic %}
 {% assign t = site.data.topics[page.topic] %}
-{% assign topic_posts = site.posts | where: "topic", page.topic | reverse %}
+{% assign topic_posts = site.posts | where: "topic", page.topic | sort: "order", "last" %}
 <nav class="topic-nav" aria-label="{{ t.name }} posts">
   <div class="topic-nav-title"><a href="{{ t.url | relative_url }}">{{ t.name }}</a></div>
   <ul>

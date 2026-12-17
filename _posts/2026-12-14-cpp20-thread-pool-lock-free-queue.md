@@ -1,6 +1,7 @@
 ---
 layout: post
 topic: concurrency
+order: 2
 title: "C++20 thread pool, part 2: a lock-free MPMC queue"
 nav_title: "Part 2: a lock-free MPMC queue"
 date: 2026-12-14 20:00:00 +0900

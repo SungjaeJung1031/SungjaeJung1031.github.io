@@ -1,6 +1,7 @@
 ---
 layout: post
 topic: concurrency
+order: 1
 title: "C++20 thread pool, part 1: the baseline"
 nav_title: "Part 1: the baseline"
 date: 2026-12-13 10:30:00 +0900

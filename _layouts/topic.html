@@ -13,7 +13,7 @@
           <p>{{ t.description }}</p>
           {{ content }}
 
-          {% assign posts = site.posts | where: "topic", page.topic | reverse %}
+          {% assign posts = site.posts | where: "topic", page.topic | sort: "order", "last" %}
           {% if posts.size == 0 %}<p><em>No posts yet. Planned topics are listed on the <a href="{{ t.series_url | relative_url }}">{{ t.series }}</a> page.</em></p>{% endif %}
           <p class="blog-post-list">
             {% for post in posts %}

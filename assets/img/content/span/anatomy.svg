@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 390" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="390" fill="#fff"/>
+<text x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">std::span&lt;const int&gt;: a pointer and a size, pointing at memory someone else owns</text>
+<text x="135" y="60" font-size="12" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">int c[3]</text>
+<text x="135" y="76" font-size="10" text-anchor="middle" font-weight="normal" fill="#888">stack</text>
+<rect x="84" y="84" width="34" height="30" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="101.0" y="103.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">1</text>
+<rect x="118" y="84" width="34" height="30" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="135.0" y="103.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">2</text>
+<rect x="152" y="84" width="34" height="30" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="169.0" y="103.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">3</text>
+<text x="375" y="60" font-size="12" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">std::array&lt;int,3&gt; a</text>
+<text x="375" y="76" font-size="10" text-anchor="middle" font-weight="normal" fill="#888">stack (inside a)</text>
+<rect x="324" y="84" width="34" height="30" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="341.0" y="103.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">1</text>
+<rect x="358" y="84" width="34" height="30" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="375.0" y="103.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">2</text>
+<rect x="392" y="84" width="34" height="30" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="409.0" y="103.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">3</text>
+<text x="615" y="60" font-size="12" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">std::vector&lt;int&gt; v</text>
+<text x="615" y="76" font-size="10" text-anchor="middle" font-weight="normal" fill="#888">heap buffer owned by v</text>
+<rect x="564" y="84" width="34" height="30" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="581.0" y="103.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">1</text>
+<rect x="598" y="84" width="34" height="30" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="615.0" y="103.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">2</text>
+<rect x="632" y="84" width="34" height="30" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="649.0" y="103.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">3</text>
+<rect x="65" y="200" width="140" height="50" rx="6" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="135" y="220" font-size="12" text-anchor="middle" font-weight="bold" fill="#2b8a3e">span</text>
+<text x="135" y="238" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">data()   size() = 3</text>
+<path d="M95,200 L100,116" fill="none" stroke="#2b8a3e" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="305" y="200" width="140" height="50" rx="6" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="375" y="220" font-size="12" text-anchor="middle" font-weight="bold" fill="#2b8a3e">span</text>
+<text x="375" y="238" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">data()   size() = 3</text>
+<path d="M335,200 L340,116" fill="none" stroke="#2b8a3e" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="545" y="200" width="140" height="50" rx="6" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="615" y="220" font-size="12" text-anchor="middle" font-weight="bold" fill="#2b8a3e">span</text>
+<text x="615" y="238" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">data()   size() = 3</text>
+<path d="M575,200 L580,116" fill="none" stroke="#2b8a3e" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="380" y="286" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">sum(c), sum(a) and sum(v) all call the same non-template function  int sum(std::span&lt;const int&gt;).</text>
+<text x="20" y="322" font-size="12" text-anchor="start" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">std::span&lt;int&gt;</text>
+<text x="170" y="322" font-size="12" text-anchor="start" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">{ T* data; size_t size; }</text>
+<text x="400" y="322" font-size="12" text-anchor="start" font-weight="normal" fill="#555">16 bytes (dynamic extent)</text>
+<text x="20" y="344" font-size="12" text-anchor="start" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">std::span&lt;int, 3&gt;</text>
+<text x="170" y="344" font-size="12" text-anchor="start" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">{ T* data; }</text>
+<text x="400" y="344" font-size="12" text-anchor="start" font-weight="normal" fill="#555">8 bytes (size is in the type)</text>
+<text x="20" y="374" font-size="12" text-anchor="start" font-weight="normal" fill="#555">Copying a span copies two words, never the elements. Pass it by value.</text>
+</svg>

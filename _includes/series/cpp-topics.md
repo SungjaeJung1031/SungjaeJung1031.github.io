@@ -16,10 +16,49 @@ work-stealing, NUMA-aware scheduler.
 Short, runnable notes on standard features, grouped by standard. Each claim is checked by a test
 in CI. ([code](https://github.com/SungjaeJung1031/cpp-std-examples))
 
-- **C++20**
-  - [`std::views`](/blog/cpp-topics/modern-cpp/views): lazy range pipelines and their dangling-view traps
-  - [`std::countr_one` and the `<bit>` header](/blog/cpp-topics/modern-cpp/bit): bit counting, bitmap slot allocators, powers of two
-- **C++23 / C++26**: planned (`std::expected`, `std::ranges::to`, deducing `this`, reflection)
+C++20, in reading order. Each group builds on the one before.
+
+**Non-owning views**
+
+1. [`std::span`](/blog/cpp-topics/modern-cpp/span): a pointer and a size, slicing, and the ways it dangles
+2. [`std::views`](/blog/cpp-topics/modern-cpp/views): lazy range pipelines and their dangling-view traps
+
+**Generic code and compile time**
+
+3. Concepts (coming next)
+4. Three-way comparison (`<=>`)
+5. `consteval`, `constinit`, and constexpr containers
+{: start="3"}
+
+**Bits and bytes**
+
+6. [`std::countr_one` and the `<bit>` header](/blog/cpp-topics/modern-cpp/bit): bit counting, bitmap slot allocators, powers of two
+{: start="6"}
+
+**Concurrency tools**
+
+7. `std::latch`, `std::barrier`, `std::counting_semaphore`, `std::atomic_ref`
+{: start="7"}
+
+**Text, time and diagnostics**
+
+8. `std::format`
+9. `std::chrono` calendars and time zones
+10. `std::source_location`
+{: start="8"}
+
+**Coroutines**
+
+11. Coroutines and a hand-written generator
+{: start="11"}
+
+**Wrap-up**
+
+12. Small C++20 improvements
+13. Modules
+{: start="12"}
+
+C++23 / C++26 are planned next (`std::expected`, `std::ranges::to`, deducing `this`, reflection).
 
 {{ include.h | default: '##' }} [C++ techniques and traps](/blog/topics/cpp-techniques/)
 

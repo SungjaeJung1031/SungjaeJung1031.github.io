@@ -1,12 +1,17 @@
 ---
 layout: post
 topic: modern-cpp
+order: 2
 title: "C++20 std::views: lazy range pipelines and their dangling-view traps"
 nav_title: "std::views and dangling views"
 date: 2026-12-17 18:00:00 +0900
 blurb: "How a view pipeline pulls one element at a time, why that makes infinite ranges and early exits cheap, and the four ways a view can quietly point at memory that's gone."
 permalink: /blog/cpp-topics/modern-cpp/views
 ---
+
+This is the second post in the **non-owning views** group. The
+[`std::span` post](/blog/cpp-topics/modern-cpp/span) covered a view as a window over memory. A
+range view goes one step further: it's a lazy computation over a range.
 
 C++20's `<ranges>` lets you write `v | filter(...) | transform(...)` and loop over the result. It
 reads like a shell pipeline, and it's **lazy**: nothing is copied and nothing runs until the loop
@@ -232,3 +237,7 @@ forwarding reference (`auto&&`) or by value. Views are cheap to copy.
 - Pass views as `auto&&`, not `const auto&`.
 - To turn a view back into a container, C++23 has `std::ranges::to<std::vector>()`. In C++20, use
   `std::vector(r.begin(), r.end())` on a `common_view`.
+
+Next: the ranges library is specified in terms of **concepts** (`std::ranges::range`,
+`std::ranges::view`, `std::ranges::input_range`), which is where the generic-code group of these
+notes starts.

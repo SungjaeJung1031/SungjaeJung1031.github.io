@@ -1,6 +1,7 @@
 ---
 layout: post
 topic: concurrency
+order: 3
 title: "C++20 thread pool, part 3: C++ atomic memory ordering options"
 nav_title: "Part 3: memory ordering options"
 date: 2026-12-16 20:00:00 +0900

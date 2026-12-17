@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="420" fill="#fff"/>
+<text x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">Two ways a span outlives its elements</text>
+<text x="20" y="56" font-size="12" text-anchor="start" font-weight="bold" fill="#c92a2a" font-family="Menlo, Consolas, monospace">1.  std::span&lt;const int&gt; s = make_vector();   // compiles, no warning</text>
+<rect x="40" y="72" width="210" height="70" rx="6" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="145" y="94" font-size="11" text-anchor="middle" font-weight="bold" fill="#4a7ab5">temporary vector created</text>
+<text x="145" y="124" font-size="13" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">1 2 3 4</text>
+<path d="M252,107 L278,107" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="280" y="72" width="210" height="70" rx="6" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="385" y="94" font-size="11" text-anchor="middle" font-weight="bold" fill="#2b8a3e">s points at its heap buffer</text>
+<text x="385" y="124" font-size="13" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">1 2 3 4</text>
+<path d="M492,107 L518,107" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="520" y="72" width="210" height="70" rx="6" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5"/>
+<text x="625" y="94" font-size="11" text-anchor="middle" font-weight="bold" fill="#c92a2a">end of statement: destroyed</text>
+<text x="625" y="124" font-size="13" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">freed</text>
+<text x="20" y="170" font-size="12" text-anchor="start" font-weight="normal" fill="#c92a2a">s[0]  -&gt;  AddressSanitizer: heap-use-after-free.  std::span&lt;int&gt; (non-const) refuses to bind here.</text>
+<text x="20" y="214" font-size="12" text-anchor="start" font-weight="bold" fill="#c92a2a" font-family="Menlo, Consolas, monospace">2.  std::span&lt;int&gt; s(v);  v.push_back(4);   // capacity 3 is full, so v reallocates</text>
+<text x="60" y="248" font-size="11" text-anchor="start" font-weight="normal" fill="#555">before</text>
+<rect x="110" y="232" width="34" height="30" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="127.0" y="251.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">1</text>
+<rect x="144" y="232" width="34" height="30" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="161.0" y="251.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">2</text>
+<rect x="178" y="232" width="34" height="30" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="195.0" y="251.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">3</text>
+<rect x="260" y="232" width="90" height="30" rx="6" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="305" y="252" font-size="11" text-anchor="middle" font-weight="bold" fill="#2b8a3e">span s</text>
+<path d="M260,247 L214,247" fill="none" stroke="#2b8a3e" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="60" y="312" font-size="11" text-anchor="start" font-weight="normal" fill="#555">after</text>
+<rect x="110" y="296" width="34" height="30" rx="3" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5"/>
+<text x="127.0" y="315.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">?</text>
+<rect x="144" y="296" width="34" height="30" rx="3" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5"/>
+<text x="161.0" y="315.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">?</text>
+<rect x="178" y="296" width="34" height="30" rx="3" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5"/>
+<text x="195.0" y="315.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">?</text>
+<text x="160" y="346" font-size="10" text-anchor="middle" font-weight="normal" fill="#c92a2a">old buffer, freed</text>
+<rect x="420" y="296" width="34" height="30" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="437.0" y="315.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">1</text>
+<rect x="454" y="296" width="34" height="30" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="471.0" y="315.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">2</text>
+<rect x="488" y="296" width="34" height="30" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="505.0" y="315.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">3</text>
+<rect x="522" y="296" width="34" height="30" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="539.0" y="315.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">4</text>
+<rect x="556" y="296" width="34" height="30" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="573.0" y="315.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace"></text>
+<rect x="590" y="296" width="34" height="30" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="607.0" y="315.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace"></text>
+<text x="522" y="346" font-size="10" text-anchor="middle" font-weight="normal" fill="#4a7ab5">new buffer (capacity 6): v points here</text>
+<rect x="260" y="296" width="90" height="30" rx="6" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="305" y="316" font-size="11" text-anchor="middle" font-weight="bold" fill="#2b8a3e">span s</text>
+<path d="M260,311 L214,311" fill="none" stroke="#c92a2a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="20" y="380" font-size="12" text-anchor="start" font-weight="normal" fill="#222">The span still holds the old pointer and size. Same rule as iterators: after any operation that</text>
+<text x="20" y="398" font-size="12" text-anchor="start" font-weight="normal" fill="#222">may reallocate (push_back, insert, resize, reserve), re-create the span.</text>
+</svg>

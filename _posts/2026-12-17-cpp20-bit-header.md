@@ -1,6 +1,7 @@
 ---
 layout: post
 topic: modern-cpp
+order: 6
 title: "C++20 <bit>: std::countr_one and friends"
 nav_title: "std::countr_one and <bit>"
 date: 2026-12-17 18:30:00 +0900
