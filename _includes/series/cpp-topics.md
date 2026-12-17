@@ -97,9 +97,9 @@ From the stack frame to the allocator, in reading order.
 
 1. [**Stack and heap**](/blog/cpp-topics/memory/stack-and-heap): how a stack frame is built and
    torn down, what `malloc` does behind a pointer, and measured costs from 8 ns to 3 µs
-2. **Memory fragmentation** (coming next): internal vs external fragmentation, how it shows up in long-running
-   processes, and how size classes, pools and arenas avoid it
-3. **Custom allocators** (planned): an arena and a fixed-size pool, the `Allocator` interface, and
+2. [**Memory fragmentation**](/blog/cpp-topics/memory/fragmentation): free memory you can't use,
+   a heap that grows by 25 MB while 26 MB is free, and why freeing half returns nothing to the OS
+3. **Custom allocators** (coming next): an arena and a fixed-size pool, the `Allocator` interface, and
    `std::pmr` memory resources
 4. **Smart pointers and what they cost** (planned): `unique_ptr` (free), `shared_ptr`'s control block and
    atomic reference count, `make_shared`, cycles and `weak_ptr`, `shared_from_this` traps

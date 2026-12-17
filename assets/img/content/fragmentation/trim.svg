@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="300" fill="#fff"/>
+<text x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">Giving memory back to the OS: only whole free pages count</text>
+<text x="20" y="52" font-size="12" text-anchor="start" font-weight="bold" fill="#222">free every other block</text>
+<rect x="20" y="60" width="144" height="40" rx="3" fill="#fff" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="24.0" y="66" width="15" height="28" rx="2" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<rect x="41.2" y="66" width="15" height="28" rx="2" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<rect x="58.4" y="66" width="15" height="28" rx="2" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<rect x="75.6" y="66" width="15" height="28" rx="2" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<rect x="92.8" y="66" width="15" height="28" rx="2" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<rect x="110.0" y="66" width="15" height="28" rx="2" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<rect x="127.19999999999999" y="66" width="15" height="28" rx="2" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<rect x="144.39999999999998" y="66" width="15" height="28" rx="2" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<rect x="170" y="60" width="144" height="40" rx="3" fill="#fff" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="174.0" y="66" width="15" height="28" rx="2" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<rect x="191.2" y="66" width="15" height="28" rx="2" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<rect x="208.4" y="66" width="15" height="28" rx="2" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<rect x="225.6" y="66" width="15" height="28" rx="2" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<rect x="242.8" y="66" width="15" height="28" rx="2" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<rect x="260.0" y="66" width="15" height="28" rx="2" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<rect x="277.2" y="66" width="15" height="28" rx="2" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<rect x="294.4" y="66" width="15" height="28" rx="2" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<rect x="320" y="60" width="144" height="40" rx="3" fill="#fff" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="324.0" y="66" width="15" height="28" rx="2" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<rect x="341.2" y="66" width="15" height="28" rx="2" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<rect x="358.4" y="66" width="15" height="28" rx="2" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<rect x="375.6" y="66" width="15" height="28" rx="2" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<rect x="392.8" y="66" width="15" height="28" rx="2" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<rect x="410.0" y="66" width="15" height="28" rx="2" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<rect x="427.2" y="66" width="15" height="28" rx="2" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<rect x="444.4" y="66" width="15" height="28" rx="2" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<rect x="470" y="60" width="144" height="40" rx="3" fill="#fff" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="474.0" y="66" width="15" height="28" rx="2" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<rect x="491.2" y="66" width="15" height="28" rx="2" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<rect x="508.4" y="66" width="15" height="28" rx="2" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<rect x="525.6" y="66" width="15" height="28" rx="2" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<rect x="542.8" y="66" width="15" height="28" rx="2" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<rect x="560.0" y="66" width="15" height="28" rx="2" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<rect x="577.2" y="66" width="15" height="28" rx="2" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<rect x="594.4" y="66" width="15" height="28" rx="2" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="630" y="85" font-size="12" text-anchor="start" font-weight="bold" fill="#c92a2a">RSS 54 -&gt; 54 MB</text>
+<text x="20" y="142" font-size="12" text-anchor="start" font-weight="bold" fill="#222">free the first half</text>
+<rect x="20" y="150" width="144" height="40" rx="3" fill="#fff" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="24.0" y="156" width="15" height="28" rx="2" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<rect x="41.2" y="156" width="15" height="28" rx="2" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<rect x="58.4" y="156" width="15" height="28" rx="2" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<rect x="75.6" y="156" width="15" height="28" rx="2" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<rect x="92.8" y="156" width="15" height="28" rx="2" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<rect x="110.0" y="156" width="15" height="28" rx="2" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<rect x="127.19999999999999" y="156" width="15" height="28" rx="2" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<rect x="144.39999999999998" y="156" width="15" height="28" rx="2" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<rect x="170" y="150" width="144" height="40" rx="3" fill="#fff" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="174.0" y="156" width="15" height="28" rx="2" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<rect x="191.2" y="156" width="15" height="28" rx="2" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<rect x="208.4" y="156" width="15" height="28" rx="2" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<rect x="225.6" y="156" width="15" height="28" rx="2" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<rect x="242.8" y="156" width="15" height="28" rx="2" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<rect x="260.0" y="156" width="15" height="28" rx="2" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<rect x="277.2" y="156" width="15" height="28" rx="2" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<rect x="294.4" y="156" width="15" height="28" rx="2" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<rect x="320" y="150" width="144" height="40" rx="3" fill="#fff" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="324.0" y="156" width="15" height="28" rx="2" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<rect x="341.2" y="156" width="15" height="28" rx="2" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<rect x="358.4" y="156" width="15" height="28" rx="2" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<rect x="375.6" y="156" width="15" height="28" rx="2" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<rect x="392.8" y="156" width="15" height="28" rx="2" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<rect x="410.0" y="156" width="15" height="28" rx="2" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<rect x="427.2" y="156" width="15" height="28" rx="2" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<rect x="444.4" y="156" width="15" height="28" rx="2" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<rect x="470" y="150" width="144" height="40" rx="3" fill="#fff" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="474.0" y="156" width="15" height="28" rx="2" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<rect x="491.2" y="156" width="15" height="28" rx="2" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<rect x="508.4" y="156" width="15" height="28" rx="2" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<rect x="525.6" y="156" width="15" height="28" rx="2" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<rect x="542.8" y="156" width="15" height="28" rx="2" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<rect x="560.0" y="156" width="15" height="28" rx="2" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<rect x="577.2" y="156" width="15" height="28" rx="2" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<rect x="594.4" y="156" width="15" height="28" rx="2" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="630" y="175" font-size="12" text-anchor="start" font-weight="bold" fill="#2b8a3e">RSS 54 -&gt; 29 MB</text>
+<text x="20" y="226" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Each dashed box is one 4 KiB page, which holds about eight 512-byte blocks (blue live, grey free).</text>
+<text x="20" y="246" font-size="11" text-anchor="start" font-weight="normal" fill="#222">malloc_trim(0) can return a page only if every byte on it is free. With every other block live,</text>
+<text x="20" y="264" font-size="11" text-anchor="start" font-weight="normal" fill="#222">no page qualifies: the process keeps 54 MB resident while using 27 MB.</text>
+<text x="20" y="288" font-size="10" text-anchor="start" font-weight="normal" fill="#555">Same blocks, same amount freed, different order. Measured with frag_demo (RSS from /proc/self/statm).</text>
+</svg>
