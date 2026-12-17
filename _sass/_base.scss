@@ -172,6 +172,11 @@ code {
   padding: 1px 5px;
 }
 
+// A link whose title is code keeps the link colour, so every link in a list looks the same.
+a code {
+  color: inherit;
+}
+
 pre {
   padding: 8px 12px;
   overflow-x: scroll;
