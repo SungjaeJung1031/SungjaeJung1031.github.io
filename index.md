@@ -9,7 +9,7 @@ redirect_from:
 ---
 
 <p>
-  Hi, I'm <strong>Sungjae (Jay) Jung</strong>, a software engineer.
+  I'm a software engineer.
 </p>
 
 <p>
