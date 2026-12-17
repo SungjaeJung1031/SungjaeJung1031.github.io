@@ -150,7 +150,7 @@ WithDestructor d = std::move(c);   // 1 copy!
 If a class needs a destructor (for logging, or a `virtual ~Base()`), add
 `Widget(Widget&&) = default;` and the other special members explicitly (the rule of five).
 
-## Common questions
+## Quick review
 
 **What does `std::move` do?** Nothing at run time. It casts its argument to an rvalue reference
 so that overload resolution picks the move constructor or move assignment, which do the actual

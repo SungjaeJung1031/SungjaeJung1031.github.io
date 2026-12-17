@@ -155,7 +155,7 @@ until the threads are joined. Two rules:
 - Semaphores have no owner; don't use them as mutexes.
 - `atomic_ref` makes access atomic only while **all** accesses use it.
 
-## Common questions
+## Quick review
 
 **`latch` vs `barrier`?** A `latch` counts down once and can't be reset: good for "start all
 threads together" or "wait until N tasks finish". A `barrier` is reusable for repeated phases and

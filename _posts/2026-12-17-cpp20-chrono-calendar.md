@@ -159,7 +159,7 @@ navigation and some financial timestamp rules, and now there's a standard way to
    throws from `get_tzdb()`.
 4. Use `steady_clock`, not `system_clock`, to measure elapsed time; the system clock can jump.
 
-## Common questions
+## Quick review
 
 **`year_month_day` vs `sys_days`?** `year_month_day` holds fields and can be invalid (January 31
 plus one month gives February 31). `sys_days` is a count of days and always valid. Do arithmetic

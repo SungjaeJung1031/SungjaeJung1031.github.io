@@ -187,7 +187,7 @@ add(5);   // k.n == 5, snap() == 0
 A lambda that outlives its object, for example one handed to a thread pool or a callback list,
 should capture `[*this]` or a `shared_ptr`, never a raw `this`.
 
-## Common questions
+## Quick review
 
 **What's wrong with `v.erase(std::remove(v.begin(), v.end(), x))`?** It erases only one element:
 the one-argument `erase` removes a single position. You need `erase(remove(...), v.end())`.

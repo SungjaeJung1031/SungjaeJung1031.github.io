@@ -186,7 +186,7 @@ that operations **exist** with the right types. The meaning ("this `<` is a stri
 is a promise in the documentation, and the standard calls that the **semantic requirements** of
 the concept. You're responsible for them.
 
-## Common questions
+## Quick review
 
 **What problem do concepts solve?** Unconstrained templates fail deep inside the library with
 pages of errors. A concept states the requirement up front, so the error is at your call site

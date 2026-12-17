@@ -115,7 +115,7 @@ This is the shape real logging libraries use when they support `source_location`
    `column()` also differs (21 vs 22 for the same call). Don't parse them.
 4. `file_name()` is whatever path the compiler was given, often absolute. Trim it before logging.
 
-## Common questions
+## Quick review
 
 **How does `std::source_location::current()` capture the caller?** As a default argument, it's
 evaluated at the call site, so it records the caller's file, line and function. Called inside the

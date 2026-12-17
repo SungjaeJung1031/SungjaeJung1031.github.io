@@ -178,7 +178,7 @@ int b = where();             // 2
 
 C++23 replaces this with the clearer `if consteval { ... }`.
 
-## Common questions
+## Quick review
 
 **`constexpr` vs `consteval`?** A `constexpr` function *can* run at compile time when its
 arguments are constants, and otherwise runs at run time. A `consteval` function *must* produce a

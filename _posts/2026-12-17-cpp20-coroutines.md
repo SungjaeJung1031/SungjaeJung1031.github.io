@@ -222,7 +222,7 @@ walk, or a paged reader. For the innermost loop of numeric code, measure on your
 5. **Allocation**: assume one heap allocation per call unless you have measured that your compiler
    elides it.
 
-## Common questions
+## Quick review
 
 **What makes a function a coroutine?** Using `co_await`, `co_yield` or `co_return` in its body.
 Its locals and parameters then live in a coroutine frame (usually on the heap) that survives

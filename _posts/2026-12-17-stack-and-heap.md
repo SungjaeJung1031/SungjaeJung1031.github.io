@@ -132,7 +132,7 @@ A temporary heap buffer in a hot function can double its cost. In a loop that ru
 times, hoist the buffer out of the loop, reuse it (`clear()` keeps the capacity), or keep it on the
 stack when the size is small and bounded.
 
-## Common questions
+## Quick review
 
 **Why is the stack faster?** Allocation is one subtraction known at compile time, with no search,
 no lock and no metadata, in memory that's already in cache. The heap must find a free block of the

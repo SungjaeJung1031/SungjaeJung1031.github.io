@@ -238,7 +238,7 @@ void print_all(auto&& r)      { for (const auto& x : r) std::cout << x; }   // w
 `filter`, `drop_while`, `split` and `chunk_by` (C++23) all behave this way. Take views by
 forwarding reference (`auto&&`) or by value. Views are cheap to copy.
 
-## Common questions
+## Quick review
 
 **What does "lazy" mean for a view?** Building `v | filter(f) | transform(g)` does no work. It
 creates an object that remembers the source and the steps. Elements are computed one at a time

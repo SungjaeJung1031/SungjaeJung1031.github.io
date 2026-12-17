@@ -385,7 +385,7 @@ cmake --build build-tsan --target message_passing message_passing_relaxed
 ./build-tsan/examples/message_passing_relaxed   # reports a data race
 ```
 
-## Common questions
+## Quick review
 
 **What does `memory_order_relaxed` guarantee?** Atomicity of that one operation, and a single
 order of modifications for that variable. Nothing about other memory around it. Good for counters

@@ -99,7 +99,7 @@ False sharing doesn't show up in a normal profiler as "waiting". The code just l
 operations. On Linux, `perf c2c` (cache-to-cache) reports cache lines that bounce between cores
 and the exact fields involved. Intel VTune's memory access analysis does the same.
 
-## Common questions
+## Quick review
 
 **What is false sharing?** Two threads write different variables that happen to share one 64-byte
 cache line. The cores keep invalidating each other's copy, so independent writes run as if they

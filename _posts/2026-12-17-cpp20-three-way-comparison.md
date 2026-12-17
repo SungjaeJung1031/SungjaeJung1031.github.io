@@ -170,7 +170,7 @@ warning: C++20 says that these are ambiguous, even though the second is reversed
 Clang 18 says the same under `-Wambiguous-reversed-operator`. The fix is the one you should have
 had anyway: make it `const`, or define `==` as a non-member or `= default`.
 
-## Common questions
+## Quick review
 
 **What does `operator<=>` return?** An ordering category: `strong_ordering` (equal means
 interchangeable), `weak_ordering` (equivalent but distinguishable, e.g. case-insensitive strings)

@@ -212,7 +212,7 @@ Where do those 16 µs go? Allocating and wrapping the task, taking the mutex, an
 **waking sleeping workers** (and the waiting caller) through the kernel. When tasks are large,
 workers stay busy and never fall asleep, which is why the overhead disappears at `N = 10,000`.
 
-## Common questions
+## Quick review
 
 **Why use a thread pool instead of `std::async` or a thread per task?** Creating a thread costs
 tens of microseconds and a stack. A pool creates threads once and reuses them. Measured here,

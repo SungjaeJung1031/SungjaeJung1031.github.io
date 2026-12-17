@@ -177,7 +177,7 @@ in the type (for example `bit_ceil(std::uint8_t{200})`). Clamp large inputs befo
 - **Small types are promoted in expressions.** `std::countl_zero(~std::uint8_t{0x0F})` doesn't
   compile, because `~` promotes to `int`. Cast back: `std::uint8_t(~v)`.
 
-## Common questions
+## Quick review
 
 **How do you find the lowest set bit, or the lowest free slot in a bitmap?** `std::countr_zero(x)`
 gives the index of the lowest 1; `std::countr_one(x)` the index of the lowest 0 (the first free

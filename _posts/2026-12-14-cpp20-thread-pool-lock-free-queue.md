@@ -477,7 +477,7 @@ with [`alignas(64)`](/blog/cpp-topics/alignas-false-sharing) cuts the time by 15
 threads, because producers and consumers stop invalidating each other's cache line, a problem
 known as [false sharing](/blog/cpp-topics/alignas-false-sharing).
 
-## Common questions
+## Quick review
 
 **Is lock-free always faster than a mutex?** No. Lock-free guarantees *progress* (a stalled
 thread can't block the others), not speed. Measured here, the lock-free queue won with one or two

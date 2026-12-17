@@ -162,7 +162,7 @@ Two more traps: calling `shared_from_this()` **in the constructor** throws too, 
 `shared_ptr` hasn't been created yet. And never write `std::shared_ptr<T>(this)`: that creates a
 second, independent control block, and the object is deleted twice.
 
-## Common questions
+## Quick review
 
 **What's the overhead of `unique_ptr`?** None in size or speed with a stateless deleter. It's a
 pointer with a destructor.

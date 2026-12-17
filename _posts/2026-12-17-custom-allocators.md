@@ -225,7 +225,7 @@ re-inserts the keys: no new heap allocations, because the pool reuses the freed 
 5. **Measure.** A general-purpose custom allocator rarely beats a modern `malloc` at being
    general purpose.
 
-## Common questions
+## Quick review
 
 **When is a custom allocator worth it?** When profiling shows allocation as a real cost, and the
 allocation pattern is known: many objects of one size (pool), or many objects with one shared
