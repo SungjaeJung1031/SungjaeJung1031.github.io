@@ -99,9 +99,9 @@ From the stack frame to the allocator, in reading order.
    torn down, what `malloc` does behind a pointer, and measured costs from 8 ns to 3 µs
 2. [**Memory fragmentation**](/blog/cpp-topics/memory/fragmentation): free memory you can't use,
    a heap that grows by 25 MB while 26 MB is free, and why freeing half returns nothing to the OS
-3. **Custom allocators** (coming next): an arena and a fixed-size pool, the `Allocator` interface, and
-   `std::pmr` memory resources
-4. **Smart pointers and what they cost** (planned): `unique_ptr` (free), `shared_ptr`'s control block and
+3. [**Custom allocators**](/blog/cpp-topics/memory/custom-allocators): a bump arena, a fixed-size
+   pool, the Allocator interface and `std::pmr`, measured against glibc
+4. **Smart pointers and what they cost** (coming next): `unique_ptr` (free), `shared_ptr`'s control block and
    atomic reference count, `make_shared`, cycles and `weak_ptr`, `shared_from_this` traps
 5. **tcmalloc** (planned): per-thread caches and size classes, and what swapping the allocator does to the
    thread pool's per-task allocations

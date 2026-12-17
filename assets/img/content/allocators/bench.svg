@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 240" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="240" fill="#fff"/>
+<text x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">Build and destroy std::list&lt;int&gt; of 200,000 nodes (ms, -O2)</text>
+<text x="240" y="61" font-size="11" text-anchor="end" font-weight="normal" fill="#222">default (glibc malloc)</text>
+<rect x="250" y="44" width="285.0810810810811" height="24" rx="3" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5"/>
+<text x="541.081081081081" y="61" font-size="11" text-anchor="start" font-weight="normal" fill="#222">GCC 2.93  /  Clang 2.55</text>
+<text x="240" y="95" font-size="11" text-anchor="end" font-weight="normal" fill="#222">Pool&lt;24&gt; (hand-written)</text>
+<rect x="250" y="78" width="180.97297297297297" height="24" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="436.97297297297297" y="95" font-size="11" text-anchor="start" font-weight="normal" fill="#222">GCC 1.86  /  Clang 1.43</text>
+<text x="240" y="129" font-size="11" text-anchor="end" font-weight="normal" fill="#222">Arena (hand-written)</text>
+<rect x="250" y="112" width="46.702702702702695" height="24" rx="3" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="302.7027027027027" y="129" font-size="11" text-anchor="start" font-weight="normal" fill="#222">GCC 0.48  /  Clang 0.42</text>
+<text x="240" y="163" font-size="11" text-anchor="end" font-weight="normal" fill="#222">pmr monotonic_buffer</text>
+<rect x="250" y="146" width="129.4054054054054" height="24" rx="3" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="385.4054054054054" y="163" font-size="11" text-anchor="start" font-weight="normal" fill="#222">GCC 1.33  /  Clang 0.93</text>
+<text x="240" y="197" font-size="11" text-anchor="end" font-weight="normal" fill="#222">pmr unsynchronized_pool</text>
+<rect x="250" y="180" width="341.5135135135135" height="24" rx="3" fill="#f3e8fb" stroke="#8a4fb5" stroke-width="1.5"/>
+<text x="597.5135135135135" y="197" font-size="11" text-anchor="start" font-weight="normal" fill="#222">GCC 3.51  /  Clang 3.61</text>
+<text x="20" y="224" font-size="10" text-anchor="start" font-weight="normal" fill="#555">The standard pool resource is general (many size classes, bookkeeping); here it is slower than glibc. Measure.</text>
+</svg>

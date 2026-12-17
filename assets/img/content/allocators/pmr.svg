@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="330" fill="#fff"/>
+<text x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">std::pmr: the allocator is a pointer to a memory_resource, chosen at run time</text>
+<rect x="30" y="60" width="230" height="70" rx="6" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text xml:space="preserve" x="145" y="84" font-size="11" text-anchor="middle" font-weight="bold" fill="#4a7ab5" font-family="Menlo, Consolas, monospace">std::pmr::vector&lt;pmr::string&gt;</text>
+<text xml:space="preserve" x="145" y="104" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">holds memory_resource* r</text>
+<text x="145" y="120" font-size="10" text-anchor="middle" font-weight="normal" fill="#222">and passes r to each string</text>
+<rect x="30" y="160" width="230" height="60" rx="6" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text xml:space="preserve" x="145" y="184" font-size="11" text-anchor="middle" font-weight="bold" fill="#4a7ab5" font-family="Menlo, Consolas, monospace">std::pmr::map&lt;int, int&gt;</text>
+<text xml:space="preserve" x="145" y="204" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">holds memory_resource* r</text>
+<path d="M262,95 L328,95" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M262,190 L328,215" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="330" y="60" width="240" height="70" rx="6" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text xml:space="preserve" x="450" y="82" font-size="11" text-anchor="middle" font-weight="bold" fill="#2b8a3e" font-family="Menlo, Consolas, monospace">monotonic_buffer_resource</text>
+<text x="450" y="102" font-size="10" text-anchor="middle" font-weight="normal" fill="#222">bump arena over a buffer you give it</text>
+<text x="450" y="118" font-size="10" text-anchor="middle" font-weight="normal" fill="#222">(the stack, for instance)</text>
+<rect x="330" y="170" width="240" height="70" rx="6" fill="#f3e8fb" stroke="#8a4fb5" stroke-width="1.5"/>
+<text xml:space="preserve" x="450" y="192" font-size="11" text-anchor="middle" font-weight="bold" fill="#8a4fb5" font-family="Menlo, Consolas, monospace">unsynchronized_pool_resource</text>
+<text x="450" y="212" font-size="10" text-anchor="middle" font-weight="normal" fill="#222">pools per size class, reuses</text>
+<text x="450" y="228" font-size="10" text-anchor="middle" font-weight="normal" fill="#222">freed blocks; one thread only</text>
+<path d="M572,95 L598,136" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M572,205 L598,164" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="600" y="126" width="150" height="48" rx="6" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="675" y="146" font-size="11" text-anchor="middle" font-weight="bold" fill="#222">upstream</text>
+<text x="675" y="162" font-size="10" text-anchor="middle" font-weight="normal" fill="#222">new/delete, or null</text>
+<text x="20" y="270" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Same container type whatever the resource, so APIs don't become templates. Resources chain: when one runs out,</text>
+<text x="20" y="288" font-size="11" text-anchor="start" font-weight="normal" fill="#222">it asks its upstream (null_memory_resource() throws instead, to prove nothing touches the heap).</text>
+<text x="20" y="314" font-size="11" text-anchor="start" font-weight="normal" fill="#555">Costs: a virtual call per allocation, and the container is one pointer bigger.</text>
+</svg>
