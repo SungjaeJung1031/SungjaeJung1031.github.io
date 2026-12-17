@@ -23,11 +23,11 @@ performance:
   url: /blog/topics/performance/
   description: "How hardware details such as caches and memory layout show up in run time."
 memory-allocation:
-  name: Memory allocation
+  name: Memory management
   series: C++ Topics
   series_url: /blog/cpp-topics/
   url: /blog/topics/memory-allocation/
-  description: "Allocators such as tcmalloc: per-thread caches, size classes, and what they do to real workloads."
+  description: "Stack and heap, fragmentation, custom allocators, smart pointer costs, and allocators such as tcmalloc."
 linear-algebra:
   name: Linear algebra
   series: Scientific Computing

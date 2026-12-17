@@ -1,5 +1,12 @@
 {{ include.h | default: '##' }} [Concurrency](/blog/topics/concurrency/)
 
+**Concurrency basics** (planned), the questions every C++ interview asks:
+
+1. Race conditions and data races: what the memory model forbids, and catching them with
+   ThreadSanitizer
+2. Deadlocks: lock ordering, `std::scoped_lock`, and `try_lock` back-off
+3. Lock-free basics: compare-and-swap loops, the ABA problem, and when a mutex is the better choice
+
 **C++20 thread pool**: from a mutex-based baseline to a lock-free,
 work-stealing, NUMA-aware scheduler.
 ([code](https://github.com/SungjaeJung1031/cpp-thread-pool))
@@ -66,18 +73,34 @@ Patterns and pitfalls from real codebases, each with a self-checking example.
 (Repository: cpp-tricks, coming soon.)
 
 - **X-Macros**: one list that generates an enum, its string conversions, and lookup tables
-- **Smart pointers**: ownership choices, `shared_ptr` cycles from mutual references, lambda
-  capture cycles, `shared_from_this` traps
 - **Template metaprogramming**: traits, SFINAE vs `if constexpr` vs concepts, type lists, CRTP
 - **Keywords that are easy to get wrong**: `constexpr`/`consteval`/`constinit`, `inline`,
   `static`, `noexcept`, `volatile`, and more
 
 {{ include.h | default: '##' }} [Performance fundamentals](/blog/topics/performance/)
 
-- [**alignas and false sharing**](/blog/cpp-topics/alignas-false-sharing): two threads, two
-  independent counters, and a 5x slowdown. Cache lines, `alignas`, and when padding is worth it.
+What the hardware and the compiler do with your code, measured.
 
-{{ include.h | default: '##' }} [Memory allocation](/blog/topics/memory-allocation/)
+1. **Cache locality** (planned): cache lines and prefetching, `vector` vs `list`, row vs column
+   order, array of structs vs struct of arrays
+2. [**alignas and false sharing**](/blog/cpp-topics/alignas-false-sharing): two threads, two
+   independent counters, and a 5x slowdown. Cache lines, `alignas`, and when padding is worth it.
+3. **Move semantics** (planned): rvalue references, what `std::move` really does (a cast), why a
+   move constructor must be `noexcept` for `vector` to use it, and copy elision
+4. **The cost of virtual functions** (planned): how a vtable works, what the indirect call costs,
+   devirtualization with `final`, and CRTP as the compile-time alternative
 
-**tcmalloc** (planned): how per-thread caches and size classes work, and what swapping the
-allocator does to the thread pool's per-task allocations.
+{{ include.h | default: '##' }} [Memory management](/blog/topics/memory-allocation/)
+
+From the stack frame to the allocator, in reading order (planned):
+
+1. **Stack and heap**: how a stack frame is built and torn down, what `new` and `malloc` do, and
+   why one is almost free and the other isn't
+2. **Memory fragmentation**: internal vs external fragmentation, how it shows up in long-running
+   processes, and how size classes, pools and arenas avoid it
+3. **Custom allocators**: an arena and a fixed-size pool, the `Allocator` interface, and
+   `std::pmr` memory resources
+4. **Smart pointers and what they cost**: `unique_ptr` (free), `shared_ptr`'s control block and
+   atomic reference count, `make_shared`, cycles and `weak_ptr`, `shared_from_this` traps
+5. **tcmalloc**: per-thread caches and size classes, and what swapping the allocator does to the
+   thread pool's per-task allocations
