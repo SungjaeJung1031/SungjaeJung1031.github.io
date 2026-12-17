@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="330" fill="#fff"/>
+<text x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">std::latch: count down once, then everyone waiting is released</text>
+<text x="20" y="56" font-size="12" text-anchor="start" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">std::latch done{4};   main thread: done.wait();</text>
+<rect x="70" y="80" width="80" height="44" rx="22" fill="#fff3bf" stroke="#b08900" stroke-width="1.5"/>
+<text x="110" y="108" font-size="18" text-anchor="middle" font-weight="bold" fill="#b08900" font-family="Menlo, Consolas, monospace">4</text>
+<path d="M152,102 L208,102" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="180.0" y="94" font-size="10" text-anchor="middle" font-weight="normal" fill="#555">worker 1</text>
+<text x="180.0" y="140" font-size="10" text-anchor="middle" font-weight="normal" fill="#555" font-family="Menlo, Consolas, monospace">count_down()</text>
+<rect x="210" y="80" width="80" height="44" rx="22" fill="#fff3bf" stroke="#b08900" stroke-width="1.5"/>
+<text x="250" y="108" font-size="18" text-anchor="middle" font-weight="bold" fill="#b08900" font-family="Menlo, Consolas, monospace">3</text>
+<path d="M292,102 L348,102" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="320.0" y="94" font-size="10" text-anchor="middle" font-weight="normal" fill="#555">worker 2</text>
+<text x="320.0" y="140" font-size="10" text-anchor="middle" font-weight="normal" fill="#555" font-family="Menlo, Consolas, monospace">count_down()</text>
+<rect x="350" y="80" width="80" height="44" rx="22" fill="#fff3bf" stroke="#b08900" stroke-width="1.5"/>
+<text x="390" y="108" font-size="18" text-anchor="middle" font-weight="bold" fill="#b08900" font-family="Menlo, Consolas, monospace">2</text>
+<path d="M432,102 L488,102" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="460.0" y="94" font-size="10" text-anchor="middle" font-weight="normal" fill="#555">worker 3</text>
+<text x="460.0" y="140" font-size="10" text-anchor="middle" font-weight="normal" fill="#555" font-family="Menlo, Consolas, monospace">count_down()</text>
+<rect x="490" y="80" width="80" height="44" rx="22" fill="#fff3bf" stroke="#b08900" stroke-width="1.5"/>
+<text x="530" y="108" font-size="18" text-anchor="middle" font-weight="bold" fill="#b08900" font-family="Menlo, Consolas, monospace">1</text>
+<path d="M572,102 L628,102" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="600.0" y="94" font-size="10" text-anchor="middle" font-weight="normal" fill="#555">worker 4</text>
+<text x="600.0" y="140" font-size="10" text-anchor="middle" font-weight="normal" fill="#555" font-family="Menlo, Consolas, monospace">count_down()</text>
+<rect x="630" y="80" width="80" height="44" rx="22" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="670" y="108" font-size="18" text-anchor="middle" font-weight="bold" fill="#2b8a3e" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="30" y="170" width="560" height="36" rx="6" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="40" y="193" font-size="12" text-anchor="start" font-weight="normal" fill="#4a7ab5" font-family="Menlo, Consolas, monospace">main: done.wait()   ... blocked ...</text>
+<path d="M590,188 L650,188" fill="none" stroke="#2b8a3e" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="660" y="192" font-size="12" text-anchor="start" font-weight="bold" fill="#2b8a3e">released</text>
+<text x="20" y="240" font-size="12" text-anchor="start" font-weight="normal" fill="#222">The same object with count 1 is a start gate: workers call start.wait(), main calls start.count_down().</text>
+<text x="20" y="262" font-size="12" text-anchor="start" font-weight="normal" fill="#c92a2a">One-shot: once it reaches 0 it stays open. Counting below 0 is undefined. For repeated phases, use a barrier.</text>
+<text x="20" y="292" font-size="12" text-anchor="start" font-weight="normal" fill="#555">Thread pool use: submit N tasks that each count_down() a latch{N}, then wait() for the whole batch.</text>
+</svg>

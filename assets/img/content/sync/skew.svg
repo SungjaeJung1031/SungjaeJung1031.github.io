@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="230" fill="#fff"/>
+<text x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">Start skew: time between the first and last thread starting work (median of 101 runs)</text>
+<text x="220" y="64" font-size="12" text-anchor="end" font-weight="normal" fill="#222">4 threads, no gate</text>
+<rect x="230" y="46" width="145.3846153846154" height="26" rx="3" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5"/>
+<text x="381.38461538461536" y="64" font-size="12" text-anchor="start" font-weight="bold" fill="#222">~45 us</text>
+<text x="220" y="100" font-size="12" text-anchor="end" font-weight="normal" fill="#222">4 threads, latch gate</text>
+<rect x="230" y="82" width="74.3076923076923" height="26" rx="3" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="310.3076923076923" y="100" font-size="12" text-anchor="start" font-weight="bold" fill="#222">~23 us</text>
+<text x="220" y="136" font-size="12" text-anchor="end" font-weight="normal" fill="#222">8 threads, no gate</text>
+<rect x="230" y="118" width="420.0" height="26" rx="3" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5"/>
+<text x="656.0" y="136" font-size="12" text-anchor="start" font-weight="bold" fill="#222">~130 us</text>
+<text x="220" y="172" font-size="12" text-anchor="end" font-weight="normal" fill="#222">8 threads, latch gate</text>
+<rect x="230" y="154" width="164.76923076923077" height="26" rx="3" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="400.7692307692308" y="172" font-size="12" text-anchor="start" font-weight="bold" fill="#222">~51 us</text>
+<text x="20" y="206" font-size="11" text-anchor="start" font-weight="normal" fill="#555">4-vCPU Xeon VM, Clang 18 -O2. The gate removes thread-creation skew; the rest is the OS waking sleepers.</text>
+</svg>

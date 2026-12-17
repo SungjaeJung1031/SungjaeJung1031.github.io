@@ -37,12 +37,12 @@ C++20, in reading order. Each group builds on the one before.
 
 **Concurrency tools**
 
-7. `std::latch`, `std::barrier`, `std::counting_semaphore`, `std::atomic_ref` (coming next)
+7. [`std::latch`, `std::barrier`, `std::counting_semaphore`, `std::atomic_ref`](/blog/cpp-topics/modern-cpp/sync-primitives): the missing synchronization tools
 {: start="7"}
 
 **Text, time and diagnostics**
 
-8. `std::format`
+8. `std::format` (coming next)
 9. `std::chrono` calendars and time zones
 10. `std::source_location`
 {: start="8"}

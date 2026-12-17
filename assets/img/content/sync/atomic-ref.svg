@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="260" fill="#fff"/>
+<text x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">std::atomic_ref: atomic access to an object that isn't a std::atomic</text>
+<text x="20" y="56" font-size="12" text-anchor="start" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">std::vector&lt;int&gt; histogram(4);   // plain ints</text>
+<rect x="60" y="72" width="80" height="34" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="100.0" y="93.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">h[0]</text>
+<rect x="140" y="72" width="80" height="34" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="180.0" y="93.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">h[1]</text>
+<rect x="220" y="72" width="80" height="34" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="260.0" y="93.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">h[2]</text>
+<rect x="300" y="72" width="80" height="34" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="340.0" y="93.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">h[3]</text>
+<rect x="140" y="130" width="100" height="26" rx="13" fill="#f3e8fb" stroke="#8a4fb5" stroke-width="1.5"/>
+<rect x="130" y="130" width="180" height="28" rx="14" fill="#f3e8fb" stroke="#8a4fb5" stroke-width="1.5"/>
+<text x="220" y="149" font-size="11" text-anchor="middle" font-weight="normal" fill="#8a4fb5" font-family="Menlo, Consolas, monospace">atomic_ref&lt;int&gt;(h[1])</text>
+<path d="M180,130 L180,108" fill="none" stroke="#8a4fb5" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="400" y="94" font-size="12" text-anchor="start" font-weight="normal" fill="#222">four threads do</text>
+<text x="400" y="112" font-size="11" text-anchor="start" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">atomic_ref(h[i % 4]).fetch_add(1)</text>
+<text x="400" y="130" font-size="12" text-anchor="start" font-weight="bold" fill="#2b8a3e">total is exactly 40,000</text>
+<text x="20" y="196" font-size="12" text-anchor="start" font-weight="normal" fill="#c92a2a">Rule: while any atomic_ref to h[1] exists, every access to h[1] must go through an atomic_ref.</text>
+<text x="20" y="218" font-size="12" text-anchor="start" font-weight="normal" fill="#555">The object must be aligned to atomic_ref&lt;T&gt;::required_alignment (fine for int; check it for structs).</text>
+<text x="20" y="240" font-size="12" text-anchor="start" font-weight="normal" fill="#555">Useful when the data comes from an API that hands you plain arrays, or is atomic only in one phase.</text>
+</svg>
