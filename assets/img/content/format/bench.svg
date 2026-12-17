@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 240" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="240" fill="#fff"/>
+<text x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">"id={} value={:.3f}", 1,000,000 calls (ns per call, lower is better)</text>
+<text x="220" y="65" font-size="12" text-anchor="end" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">std::ostringstream</text>
+<rect x="230" y="46" width="440.0" height="28" rx="3" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5"/>
+<text x="676.0" y="65" font-size="12" text-anchor="start" font-weight="bold" fill="#222">~350 ns</text>
+<text x="220" y="103" font-size="12" text-anchor="end" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">snprintf</text>
+<rect x="230" y="84" width="207.42857142857142" height="28" rx="3" fill="#fff3bf" stroke="#b08900" stroke-width="1.5"/>
+<text x="443.42857142857144" y="103" font-size="12" text-anchor="start" font-weight="bold" fill="#222">~165 ns</text>
+<text x="220" y="141" font-size="12" text-anchor="end" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">std::format</text>
+<rect x="230" y="122" width="123.20000000000002" height="28" rx="3" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="359.20000000000005" y="141" font-size="12" text-anchor="start" font-weight="bold" fill="#222">~98 ns</text>
+<text x="220" y="179" font-size="12" text-anchor="end" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">std::format_to_n (stack)</text>
+<rect x="230" y="160" width="108.11428571428571" height="28" rx="3" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="344.1142857142857" y="179" font-size="12" text-anchor="start" font-weight="bold" fill="#222">~86 ns</text>
+<text x="20" y="214" font-size="11" text-anchor="start" font-weight="normal" fill="#555">GCC 13 -O2, 4-vCPU Xeon VM. The format string is parsed at compile time, and doubles use to_chars.</text>
+</svg>

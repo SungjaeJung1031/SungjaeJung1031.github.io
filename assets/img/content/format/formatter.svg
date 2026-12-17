@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="280" fill="#fff"/>
+<text x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">A formatter for your type: parse the spec, then write the output</text>
+<rect x="20" y="52" width="240" height="44" rx="6" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="140" y="79" font-size="12" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">std::format("{:a}", p)</text>
+<path d="M262,74 L300,74" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="304" y="46" width="200" height="56" rx="6" fill="#f3e8fb" stroke="#8a4fb5" stroke-width="1.5"/>
+<text x="404" y="68" font-size="12" text-anchor="middle" font-weight="bold" fill="#8a4fb5" font-family="Menlo, Consolas, monospace">parse(ctx)</text>
+<text x="404" y="88" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">reads "a" -&gt; angle = true</text>
+<path d="M506,74 L540,74" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="544" y="46" width="196" height="56" rx="6" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="642" y="68" font-size="12" text-anchor="middle" font-weight="bold" fill="#2b8a3e" font-family="Menlo, Consolas, monospace">format(p, ctx)</text>
+<text x="642" y="88" font-size="11" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">writes "&lt;1, 2&gt;"</text>
+<text x="20" y="140" font-size="11" text-anchor="start" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">template &lt;&gt; struct std::formatter&lt;Point&gt; {</text>
+<text x="40" y="158" font-size="11" text-anchor="start" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">constexpr auto parse(std::format_parse_context&amp; ctx);    // runs at compile time too</text>
+<text x="40" y="176" font-size="11" text-anchor="start" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">auto format(const Point&amp; p, std::format_context&amp; ctx) const;</text>
+<text x="20" y="194" font-size="11" text-anchor="start" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">};</text>
+<text x="20" y="232" font-size="12" text-anchor="start" font-weight="normal" fill="#222">parse() is constexpr, so a bad spec like {:z} for Point is also a compile error.</text>
+<text x="20" y="252" font-size="12" text-anchor="start" font-weight="normal" fill="#555">format() usually just calls std::format_to(ctx.out(), ...) for its members.</text>
+</svg>
