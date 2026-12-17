@@ -32,7 +32,8 @@ items:
       A side-by-side comparison of four ways to draw samples for Monte Carlo estimation: naive
       (plain random) sampling, Latin hypercube sampling, quasi-Monte Carlo with low-discrepancy
       sequences, and importance sampling. Each method gets the same test integrals, convergence
-      plots of error against sample count, and a note on when it pays off.
+      plots of error against sample count, an interactive JavaScript demo of how it places its
+      samples, and a note on when it pays off.
   - title: Kalman filter / sensor fusion
     status: Planned
     description: >-
