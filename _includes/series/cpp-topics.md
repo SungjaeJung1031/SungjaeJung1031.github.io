@@ -27,7 +27,7 @@ C++20, in reading order. Each group builds on the one before.
 
 3. [Concepts](/blog/cpp-topics/modern-cpp/concepts): named requirements, better errors, and overloading by constraint
 4. [Three-way comparison (`<=>`)](/blog/cpp-topics/modern-cpp/three-way-comparison): one line for six operators, and why `==` stays separate
-5. `consteval`, `constinit`, and constexpr containers (coming next)
+5. [`consteval`, `constinit`, and constexpr containers](/blog/cpp-topics/modern-cpp/consteval-constinit): deciding when code runs
 {: start="3"}
 
 **Bits and bytes**
@@ -37,7 +37,7 @@ C++20, in reading order. Each group builds on the one before.
 
 **Concurrency tools**
 
-7. `std::latch`, `std::barrier`, `std::counting_semaphore`, `std::atomic_ref`
+7. `std::latch`, `std::barrier`, `std::counting_semaphore`, `std::atomic_ref` (coming next)
 {: start="7"}
 
 **Text, time and diagnostics**

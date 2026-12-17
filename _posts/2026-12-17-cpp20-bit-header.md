@@ -9,6 +9,9 @@ blurb: "Counting bits from either end, finding the first free slot in a bitmap w
 permalink: /blog/cpp-topics/modern-cpp/bit
 ---
 
+This is the **bits and bytes** group. Every function in it is `constexpr`, so everything from the
+[previous post](/blog/cpp-topics/modern-cpp/consteval-constinit) applies.
+
 Before C++20, getting "the index of the lowest set bit" in portable C++ meant a loop, or a
 compiler builtin like `__builtin_ctz` with its own rules. C++20's `<bit>` header gives these
 operations standard names, defines them for every input (including zero), and they compile to

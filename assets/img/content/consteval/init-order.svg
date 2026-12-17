@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="360" fill="#fff"/>
+<text x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">Static initialization order: why constinit exists</text>
+<text x="20" y="52" font-size="11" text-anchor="start" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">a.cpp: Logger g_log = make_logger();</text>
+<text x="400" y="52" font-size="11" text-anchor="start" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">b.cpp: int g_level = g_log.level();</text>
+<text x="20" y="84" font-size="12" text-anchor="start" font-weight="bold" fill="#222">Program start, before main():</text>
+<rect x="20" y="96" width="720" height="56" rx="6" fill="#f3e8fb" stroke="#8a4fb5" stroke-width="1.5"/>
+<text x="30" y="116" font-size="12" text-anchor="start" font-weight="bold" fill="#8a4fb5">Phase 1: constant initialization (constinit, constexpr, zero-init)</text>
+<text x="30" y="138" font-size="11" text-anchor="start" font-weight="normal" fill="#222">values are baked into the binary. Nothing runs, so the order cannot matter.</text>
+<path d="M380,154 L380,170" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="20" y="172" width="720" height="92" rx="6" fill="#fff3bf" stroke="#b08900" stroke-width="1.5"/>
+<text x="30" y="192" font-size="12" text-anchor="start" font-weight="bold" fill="#b08900">Phase 2: dynamic initialization (anything that calls a non-constexpr function)</text>
+<text x="30" y="214" font-size="11" text-anchor="start" font-weight="normal" fill="#222">order across .cpp files is unspecified:</text>
+<rect x="290" y="200" width="150" height="26" rx="6" fill="#fff" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="365" y="218" font-size="11" text-anchor="middle" font-weight="normal" fill="#2b8a3e" font-family="Menlo, Consolas, monospace">g_log, then g_level</text>
+<rect x="460" y="200" width="190" height="26" rx="6" fill="#fff" stroke="#c92a2a" stroke-width="1.5"/>
+<text x="555" y="218" font-size="11" text-anchor="middle" font-weight="normal" fill="#c92a2a" font-family="Menlo, Consolas, monospace">g_level, then g_log  ✗</text>
+<text x="30" y="250" font-size="11" text-anchor="start" font-weight="normal" fill="#c92a2a">In the second order, g_level reads a Logger that hasn't been constructed yet.</text>
+<text x="20" y="296" font-size="12" text-anchor="start" font-weight="normal" fill="#222">constinit int g_level = ...;  forces phase 1. If the initializer can't run at compile time, it's a</text>
+<text x="20" y="316" font-size="12" text-anchor="start" font-weight="normal" fill="#222">compile error ("does not have a constant initializer") instead of an order-dependent bug at startup.</text>
+<text x="20" y="340" font-size="12" text-anchor="start" font-weight="normal" fill="#555">Unlike constexpr, the variable stays mutable.</text>
+</svg>
