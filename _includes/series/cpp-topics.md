@@ -54,8 +54,8 @@ C++20, in reading order. Each group builds on the one before.
 
 **Wrap-up**
 
-12. Small C++20 improvements (coming next)
-13. Modules
+12. [Small C++20 improvements](/blog/cpp-topics/modern-cpp/small-improvements): designated initializers, `contains`, `std::erase`, `cmp_less` and more
+13. Modules (coming next)
 {: start="12"}
 
 C++23 / C++26 are planned next (`std::expected`, `std::ranges::to`, deducing `this`, reflection).

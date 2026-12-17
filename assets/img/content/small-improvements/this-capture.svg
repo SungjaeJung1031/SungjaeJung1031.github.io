@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="260" fill="#fff"/>
+<text x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">Capturing this in a lambda: [=] is deprecated, say what you mean</text>
+<rect x="20" y="50" width="350" height="120" rx="6" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text xml:space="preserve" x="195" y="74" font-size="13" text-anchor="middle" font-weight="bold" fill="#4a7ab5" font-family="Menlo, Consolas, monospace">[=, this]</text>
+<text x="195" y="98" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">captures the pointer this</text>
+<text x="195" y="118" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">sees later changes to the object</text>
+<text x="195" y="138" font-size="11" text-anchor="middle" font-weight="normal" fill="#c92a2a">dangles if the object dies first</text>
+<rect x="390" y="50" width="350" height="120" rx="6" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text xml:space="preserve" x="565" y="74" font-size="13" text-anchor="middle" font-weight="bold" fill="#2b8a3e" font-family="Menlo, Consolas, monospace">[*this]</text>
+<text x="565" y="98" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">copies the whole object</text>
+<text x="565" y="118" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">a snapshot: later changes not seen</text>
+<text x="565" y="138" font-size="11" text-anchor="middle" font-weight="normal" fill="#2b8a3e">safe to run after the object is gone</text>
+<text xml:space="preserve" x="20" y="200" font-size="11" text-anchor="start" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">Counter k; auto add = k.adder(); auto snap = k.snapshot(); add(5);</text>
+<text xml:space="preserve" x="20" y="222" font-size="11" text-anchor="start" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">k.n == 5   but   snap() == 0</text>
+<text x="20" y="244" font-size="10" text-anchor="start" font-weight="normal" fill="#555">Plain [=] still captures this by pointer in C++20, with a deprecation warning, which is easy to misread as a copy.</text>
+</svg>

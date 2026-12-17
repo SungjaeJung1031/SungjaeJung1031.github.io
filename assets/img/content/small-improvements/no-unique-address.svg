@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="250" fill="#fff"/>
+<text x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">[[no_unique_address]]: an empty member stops costing bytes</text>
+<text xml:space="preserve" x="20" y="48" font-size="12" text-anchor="start" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">struct WithEmpty { int value; Empty tag; };</text>
+<rect x="20" y="56" width="160" height="34" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text xml:space="preserve" x="100" y="78" font-size="11" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">int value</text>
+<rect x="180" y="56" width="40" height="34" rx="3" fill="#f3e8fb" stroke="#8a4fb5" stroke-width="1.5"/>
+<text xml:space="preserve" x="200" y="78" font-size="11" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">tag</text>
+<rect x="220" y="56" width="120" height="34" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text xml:space="preserve" x="280" y="78" font-size="11" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">padding</text>
+<text x="354" y="78" font-size="12" text-anchor="start" font-weight="bold" fill="#222">sizeof = 8</text>
+<text xml:space="preserve" x="20" y="128" font-size="12" text-anchor="start" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">struct WithNoUnique { int value; [[no_unique_address]] Empty tag; };</text>
+<rect x="20" y="136" width="160" height="34" rx="3" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text xml:space="preserve" x="100" y="158" font-size="11" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">int value</text>
+<text x="194" y="158" font-size="12" text-anchor="start" font-weight="bold" fill="#222">sizeof = 4</text>
+<text x="270" y="158" font-size="11" text-anchor="start" font-weight="normal" fill="#2b8a3e">(tag may share an address with value)</text>
+<text x="20" y="206" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Every object needs a distinct address, so an empty member normally takes 1 byte plus padding.</text>
+<text x="20" y="226" font-size="11" text-anchor="start" font-weight="normal" fill="#555">Used for stateless allocators, comparators and policies. MSVC ignores it; use [[msvc::no_unique_address]].</text>
+</svg>
