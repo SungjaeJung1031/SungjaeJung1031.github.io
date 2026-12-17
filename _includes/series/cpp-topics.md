@@ -81,7 +81,7 @@ Patterns and pitfalls from real codebases, each with a self-checking example.
 
 What the hardware and the compiler do with your code, measured.
 
-1. **Cache locality** (planned): cache lines and prefetching, `vector` vs `list`, row vs column
+1. **Cache locality** (coming next): cache lines and prefetching, `vector` vs `list`, row vs column
    order, array of structs vs struct of arrays
 2. [**alignas and false sharing**](/blog/cpp-topics/alignas-false-sharing): two threads, two
    independent counters, and a 5x slowdown. Cache lines, `alignas`, and when padding is worth it.
@@ -103,5 +103,6 @@ From the stack frame to the allocator, in reading order.
    pool, the Allocator interface and `std::pmr`, measured against glibc
 4. [**Smart pointers and what they cost**](/blog/cpp-topics/memory/smart-pointers): control blocks,
    `make_shared`, an atomic count that costs 16 ns per copy (400 ns under contention), and cycles
-5. **tcmalloc** (coming next): per-thread caches and size classes, and what swapping the allocator does to the
-   thread pool's per-task allocations
+5. [**tcmalloc**](/blog/cpp-topics/memory/tcmalloc): thread caches and size classes, glibc vs
+   tcmalloc vs jemalloc swapped with `LD_PRELOAD` (2x faster small allocations, slower cross-thread
+   frees), and why none of them fixes fragmentation

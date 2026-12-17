@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="330" fill="#fff"/>
+<text x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">Same binary, three allocators via LD_PRELOAD (ns per op, lower is better)</text>
+<text x="20" y="62" font-size="12" text-anchor="start" font-weight="bold" fill="#222">malloc+free 32 B, 1 thread</text>
+<rect x="200" y="70" width="420.0" height="16" rx="2" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5"/>
+<text x="626.0" y="82" font-size="10" text-anchor="start" font-weight="bold" fill="#222">7.3 ns</text>
+<text x="190" y="82" font-size="10" text-anchor="end" font-weight="normal" fill="#222">glibc 2.39</text>
+<rect x="200" y="90" width="201.36986301369865" height="16" rx="2" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="407.36986301369865" y="102" font-size="10" text-anchor="start" font-weight="bold" fill="#222">3.5 ns</text>
+<text x="190" y="102" font-size="10" text-anchor="end" font-weight="normal" fill="#222">tcmalloc (gperftools 2.15)</text>
+<rect x="200" y="110" width="207.1232876712329" height="16" rx="2" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="413.1232876712329" y="122" font-size="10" text-anchor="start" font-weight="bold" fill="#222">3.6 ns</text>
+<text x="190" y="122" font-size="10" text-anchor="end" font-weight="normal" fill="#222">jemalloc 5.3</text>
+<text x="20" y="148" font-size="12" text-anchor="start" font-weight="bold" fill="#222">random sizes 16-512 B, 4 threads</text>
+<rect x="200" y="156" width="420.0" height="16" rx="2" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5"/>
+<text x="626.0" y="168" font-size="10" text-anchor="start" font-weight="bold" fill="#222">21.1 ns</text>
+<text x="190" y="168" font-size="10" text-anchor="end" font-weight="normal" fill="#222">glibc 2.39</text>
+<rect x="200" y="176" width="228.90995260663504" height="16" rx="2" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="434.90995260663504" y="188" font-size="10" text-anchor="start" font-weight="bold" fill="#222">11.5 ns</text>
+<text x="190" y="188" font-size="10" text-anchor="end" font-weight="normal" fill="#222">tcmalloc (gperftools 2.15)</text>
+<rect x="200" y="196" width="256.77725118483414" height="16" rx="2" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="462.77725118483414" y="208" font-size="10" text-anchor="start" font-weight="bold" fill="#222">12.9 ns</text>
+<text x="190" y="208" font-size="10" text-anchor="end" font-weight="normal" fill="#222">jemalloc 5.3</text>
+<text x="20" y="234" font-size="12" text-anchor="start" font-weight="bold" fill="#222">alloc in one thread, free in another</text>
+<rect x="200" y="242" width="328.69565217391306" height="16" rx="2" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5"/>
+<text x="534.695652173913" y="254" font-size="10" text-anchor="start" font-weight="bold" fill="#222">180 ns</text>
+<text x="190" y="254" font-size="10" text-anchor="end" font-weight="normal" fill="#222">glibc 2.39</text>
+<rect x="200" y="262" width="420.0" height="16" rx="2" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="626.0" y="274" font-size="10" text-anchor="start" font-weight="bold" fill="#222">230 ns</text>
+<text x="190" y="274" font-size="10" text-anchor="end" font-weight="normal" fill="#222">tcmalloc (gperftools 2.15)</text>
+<rect x="200" y="282" width="105.91304347826086" height="16" rx="2" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="311.9130434782609" y="294" font-size="10" text-anchor="start" font-weight="bold" fill="#222">58 ns</text>
+<text x="190" y="294" font-size="10" text-anchor="end" font-weight="normal" fill="#222">jemalloc 5.3</text>
+<text x="20" y="316" font-size="10" text-anchor="start" font-weight="normal" fill="#555">Bars scaled per group. Cross-thread numbers vary run to run (glibc 150-220, tcmalloc 210-260, jemalloc 55-61).</text>
+</svg>
