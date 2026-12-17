@@ -15,7 +15,6 @@ header:
     - name: Projects
     - name: Blog
       slug: /blog/
-    - name: About
 
 footer:
   show_powered_by: false

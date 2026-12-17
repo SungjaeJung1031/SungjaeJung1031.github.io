@@ -3,6 +3,9 @@ layout: home
 profile_picture:
   src: /assets/img/profile-pic.png
   alt: Sungjae Jung
+redirect_from:
+  - /about
+  - /about.html
 ---
 
 <p>
