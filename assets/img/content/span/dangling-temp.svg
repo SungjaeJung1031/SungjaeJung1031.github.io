@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 190" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="190" fill="#fff"/>
+<text x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">Trap 1: a span of a temporary</text>
+<text x="20" y="56" font-size="12" text-anchor="start" font-weight="bold" fill="#c92a2a" font-family="Menlo, Consolas, monospace">std::span&lt;const int&gt; s = make_vector();   // compiles, no warning</text>
+<rect x="40" y="72" width="210" height="70" rx="6" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="145" y="94" font-size="11" text-anchor="middle" font-weight="bold" fill="#4a7ab5">temporary vector created</text>
+<text x="145" y="124" font-size="13" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">1 2 3 4</text>
+<path d="M252,107 L278,107" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="280" y="72" width="210" height="70" rx="6" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="385" y="94" font-size="11" text-anchor="middle" font-weight="bold" fill="#2b8a3e">s points at its heap buffer</text>
+<text x="385" y="124" font-size="13" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">1 2 3 4</text>
+<path d="M492,107 L518,107" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="520" y="72" width="210" height="70" rx="6" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5"/>
+<text x="625" y="94" font-size="11" text-anchor="middle" font-weight="bold" fill="#c92a2a">end of statement: destroyed</text>
+<text x="625" y="124" font-size="13" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">freed</text>
+<text x="20" y="170" font-size="12" text-anchor="start" font-weight="normal" fill="#c92a2a">s[0]  -&gt;  AddressSanitizer: heap-use-after-free.  std::span&lt;int&gt; (non-const) refuses to bind here.</text>
+</svg>
