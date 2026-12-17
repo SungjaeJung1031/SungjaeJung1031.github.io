@@ -1,6 +1,7 @@
 ---
 layout: post
 topic: modern-cpp
+std: "C++20"
 order: 11
 title: "C++20 coroutines: building a lazy Generator<T> by hand"
 nav_title: "Coroutines"

@@ -1,6 +1,7 @@
 ---
 layout: post
 topic: modern-cpp
+std: "C++20"
 order: 5
 title: "C++20 consteval, constinit and constexpr containers: deciding when code runs"
 nav_title: "consteval, constinit, constexpr"

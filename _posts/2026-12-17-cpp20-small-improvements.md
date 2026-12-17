@@ -1,6 +1,7 @@
 ---
 layout: post
 topic: modern-cpp
+std: "C++20"
 order: 12
 title: "Small C++20 improvements you'll use every day"
 nav_title: "Small C++20 improvements"

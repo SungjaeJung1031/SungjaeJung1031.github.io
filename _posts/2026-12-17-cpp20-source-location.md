@@ -1,6 +1,7 @@
 ---
 layout: post
 topic: modern-cpp
+std: "C++20"
 order: 10
 title: "C++20 std::source_location: the caller's file and line, without macros"
 nav_title: "std::source_location"

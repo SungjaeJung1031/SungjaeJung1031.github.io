@@ -1,6 +1,7 @@
 ---
 layout: post
 topic: modern-cpp
+std: "C++20"
 order: 2
 title: "C++20 std::views: lazy range pipelines and their dangling-view traps"
 nav_title: "std::views and dangling views"

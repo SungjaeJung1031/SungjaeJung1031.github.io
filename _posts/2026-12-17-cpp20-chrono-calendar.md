@@ -1,6 +1,7 @@
 ---
 layout: post
 topic: modern-cpp
+std: "C++20"
 order: 9
 title: "C++20 chrono calendars and time zones: dates that can't lie to you"
 nav_title: "chrono calendars and time zones"

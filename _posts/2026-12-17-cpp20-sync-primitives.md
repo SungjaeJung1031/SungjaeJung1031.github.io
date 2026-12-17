@@ -1,6 +1,7 @@
 ---
 layout: post
 topic: modern-cpp
+std: "C++20"
 order: 7
 title: "C++20 latch, barrier, counting_semaphore and atomic_ref: the missing synchronization tools"
 nav_title: "latch, barrier, semaphore, atomic_ref"

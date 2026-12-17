@@ -1,6 +1,7 @@
 ---
 layout: post
 topic: modern-cpp
+std: "C++20"
 order: 3
 title: "C++20 concepts: named requirements, better errors, and overloading by constraint"
 nav_title: "Concepts"

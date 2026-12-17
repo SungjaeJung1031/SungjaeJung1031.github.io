@@ -1,6 +1,7 @@
 ---
 layout: post
 topic: modern-cpp
+std: "C++20"
 order: 4
 title: "C++20 three-way comparison: one line for six operators, and why == stays separate"
 nav_title: "Three-way comparison (<=>)"

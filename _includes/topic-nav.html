@@ -5,7 +5,7 @@
   <div class="topic-nav-title"><a href="{{ t.url | relative_url }}">{{ t.name }}</a></div>
   <ul>
     {% for p in topic_posts %}{% if p.draft != true %}
-    <li><a href="{{ p.url | relative_url }}"{% if p.url == page.url %} class="active" aria-current="page"{% endif %}>{{ p.nav_title | default: p.title | escape }}</a></li>
+    <li><a href="{{ p.url | relative_url }}"{% if p.url == page.url %} class="active" aria-current="page"{% endif %}>{{ p.nav_title | default: p.title | escape }}{% if p.std %} <span class="topic-nav-std">{{ p.std }}</span>{% endif %}</a></li>
     {% endif %}{% endfor %}
   </ul>
 </nav>
