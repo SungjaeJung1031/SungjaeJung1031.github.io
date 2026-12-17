@@ -33,6 +33,9 @@ body {
   color: $text-color;
   background-color: $background-color;
   -webkit-text-size-adjust: 100%;
+  // Inter turns "<=>" and "->" into arrows; C++ operators must stay literal.
+  font-feature-settings: "calt" 0, "liga" 0;
+  font-variant-ligatures: none;
 }
 
 /**
