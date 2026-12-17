@@ -108,7 +108,7 @@ In rough order of effort:
 Fixes 2 and 3 are the subject of the next post, where we build a pool and an arena and plug them
 into standard containers with `std::pmr`.
 
-## Interview-style questions
+## Common questions
 
 **What's the difference between internal and external fragmentation?** Internal is waste inside an
 allocated block (rounding, headers). External is free memory split into pieces too small to use.

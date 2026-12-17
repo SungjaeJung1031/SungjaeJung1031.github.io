@@ -144,7 +144,7 @@ reads from several arrays.
   [alignas and false sharing]({{ '/blog/cpp-topics/alignas-false-sharing' | relative_url }}).
 - Measure with `perf stat -e cache-misses,L1-dcache-load-misses` before and after.
 
-## Interview questions
+## Common questions
 
 **Why is `std::vector` usually faster than `std::list`, even for inserting in the middle?**
 Finding the middle of a list is one cache miss per node, each dependent on the last. A vector
