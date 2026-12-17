@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="330" fill="#fff"/>
+<text x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">When a vector grows, it moves its elements only if the move constructor is noexcept</text>
+<text x="20" y="52" font-size="11" text-anchor="start" font-weight="normal" fill="#555">push_back on a full vector: allocate 2x, transfer the old elements, free the old buffer</text>
+<rect x="40" y="74" width="40" height="30" rx="2" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text xml:space="preserve" x="60" y="94" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">e0</text>
+<rect x="84" y="74" width="40" height="30" rx="2" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text xml:space="preserve" x="104" y="94" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">e1</text>
+<rect x="128" y="74" width="40" height="30" rx="2" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text xml:space="preserve" x="148" y="94" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">e2</text>
+<rect x="172" y="74" width="40" height="30" rx="2" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text xml:space="preserve" x="192" y="94" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">e3</text>
+<text x="226" y="94" font-size="10" text-anchor="start" font-weight="normal" fill="#555">old buffer (full)</text>
+<text x="400" y="84" font-size="12" text-anchor="start" font-weight="bold" fill="#2b8a3e">noexcept move: std::move_if_noexcept moves</text>
+<text x="400" y="104" font-size="12" text-anchor="start" font-weight="bold" fill="#c92a2a">not noexcept: it copies instead</text>
+<text x="400" y="128" font-size="10" text-anchor="start" font-weight="normal" fill="#555">If a move threw halfway, the old elements would already</text>
+<text x="400" y="144" font-size="10" text-anchor="start" font-weight="normal" fill="#555">be gutted and push_back couldn't undo it. A copy leaves</text>
+<text x="400" y="160" font-size="10" text-anchor="start" font-weight="normal" fill="#555">the old buffer intact (strong exception guarantee).</text>
+<rect x="40" y="150" width="40" height="30" rx="2" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text xml:space="preserve" x="60" y="170" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">e0</text>
+<rect x="84" y="150" width="40" height="30" rx="2" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text xml:space="preserve" x="104" y="170" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">e1</text>
+<rect x="128" y="150" width="40" height="30" rx="2" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text xml:space="preserve" x="148" y="170" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">e2</text>
+<rect x="172" y="150" width="40" height="30" rx="2" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text xml:space="preserve" x="192" y="170" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">e3</text>
+<rect x="216" y="150" width="40" height="30" rx="2" fill="#fff" stroke="#ccc" stroke-width="1.5"/>
+<text xml:space="preserve" x="236" y="170" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace"></text>
+<rect x="260" y="150" width="40" height="30" rx="2" fill="#fff" stroke="#ccc" stroke-width="1.5"/>
+<text xml:space="preserve" x="280" y="170" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace"></text>
+<rect x="304" y="150" width="40" height="30" rx="2" fill="#fff" stroke="#ccc" stroke-width="1.5"/>
+<text xml:space="preserve" x="324" y="170" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace"></text>
+<rect x="348" y="150" width="40" height="30" rx="2" fill="#fff" stroke="#ccc" stroke-width="1.5"/>
+<text xml:space="preserve" x="368" y="170" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace"></text>
+<path d="M126,108 L126,146" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="20" y="214" font-size="12" text-anchor="start" font-weight="bold" fill="#222">push 1M strings (48 chars) into a vector, GCC 13 -O2</text>
+<text x="210" y="243" font-size="11" text-anchor="end" font-weight="normal" fill="#222">noexcept move</text>
+<rect x="220" y="228" width="166.78260869565216" height="20" rx="2" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="392.78260869565213" y="243" font-size="11" text-anchor="start" font-weight="bold" fill="#222">27.4 ms</text>
+<text x="210" y="273" font-size="11" text-anchor="end" font-weight="normal" fill="#222">move not noexcept (copies)</text>
+<rect x="220" y="258" width="420.0" height="20" rx="2" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5"/>
+<text x="646.0" y="273" font-size="11" text-anchor="start" font-weight="bold" fill="#222">69.0 ms</text>
+<text x="210" y="303" font-size="11" text-anchor="end" font-weight="normal" fill="#222">reserve() first</text>
+<rect x="220" y="288" width="153.3913043478261" height="20" rx="2" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="379.3913043478261" y="303" font-size="11" text-anchor="start" font-weight="bold" fill="#222">25.2 ms</text>
+</svg>
