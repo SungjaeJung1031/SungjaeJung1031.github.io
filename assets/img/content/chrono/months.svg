@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="320" fill="#fff"/>
+<text x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">January 31 + months{1}: fields first, then you decide</text>
+<rect x="30" y="56" width="200" height="44" rx="6" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="130" y="83" font-size="13" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">2026 / January / 31</text>
+<path d="M232,78 L288,78" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="260" y="70" font-size="10" text-anchor="middle" font-weight="normal" fill="#555">+1 month</text>
+<rect x="292" y="56" width="200" height="44" rx="6" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5"/>
+<text x="392" y="76" font-size="13" text-anchor="middle" font-weight="bold" fill="#c92a2a" font-family="Menlo, Consolas, monospace">2026 / February / 31</text>
+<text x="392" y="93" font-size="10" text-anchor="middle" font-weight="normal" fill="#c92a2a" font-family="Menlo, Consolas, monospace">ok() == false</text>
+<path d="M392,102 L250,170" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M392,102 L540,170" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="110" y="172" width="280" height="60" rx="6" fill="#fff3bf" stroke="#b08900" stroke-width="1.5"/>
+<text x="250" y="194" font-size="12" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">sys_days{feb31}</text>
+<text x="250" y="214" font-size="12" text-anchor="middle" font-weight="bold" fill="#b08900" font-family="Menlo, Consolas, monospace">overflow: 2026-03-03</text>
+<rect x="420" y="172" width="300" height="60" rx="6" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="570" y="194" font-size="11" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">feb31.year() / feb31.month() / last</text>
+<text x="570" y="214" font-size="12" text-anchor="middle" font-weight="bold" fill="#2b8a3e" font-family="Menlo, Consolas, monospace">clamp: 2026-02-28</text>
+<text x="20" y="268" font-size="12" text-anchor="start" font-weight="normal" fill="#222">year_month_day stores fields, so month arithmetic just changes the month field. Whether "one month</text>
+<text x="20" y="286" font-size="12" text-anchor="start" font-weight="normal" fill="#222">after Jan 31" means Mar 3 or Feb 28 is a business rule. chrono makes you pick instead of guessing.</text>
+<text x="20" y="308" font-size="11" text-anchor="start" font-weight="normal" fill="#555">Day arithmetic is unambiguous: do it on sys_days.  sys_days{2026y/December/17} + days{100} = 2027-03-27</text>
+</svg>

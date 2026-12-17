@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="360" fill="#fff"/>
+<text x="20" y="24" font-size="14" text-anchor="start" font-weight="bold" fill="#222">Daylight saving time: wall-clock times that don't exist, or exist twice (America/New_York, 2026)</text>
+<text x="20" y="52" font-size="12" text-anchor="start" font-weight="bold" fill="#c92a2a">March 8: spring forward, clocks jump 02:00 -&gt; 03:00</text>
+<rect x="40" y="66" width="104" height="34" rx="4" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="92" y="88" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">00:00</text>
+<rect x="150" y="66" width="104" height="34" rx="4" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="202" y="88" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">01:00</text>
+<rect x="260" y="66" width="104" height="34" rx="4" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5"/>
+<text x="312" y="88" font-size="12" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">02:00-02:59</text>
+<rect x="370" y="66" width="104" height="34" rx="4" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="422" y="88" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">03:00</text>
+<rect x="480" y="66" width="104" height="34" rx="4" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="532" y="88" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">04:00</text>
+<rect x="590" y="66" width="104" height="34" rx="4" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="642" y="88" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">05:00</text>
+<text x="20" y="122" font-size="11" text-anchor="start" font-weight="normal" fill="#444">local 02:30 never happens: zoned_time throws nonexistent_local_time</text>
+<rect x="260" y="62" width="108" height="42" rx="4" fill="none" stroke="#c92a2a" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="20" y="162" font-size="12" text-anchor="start" font-weight="bold" fill="#b08900">November 1: fall back, 01:00-01:59 happens twice</text>
+<rect x="40" y="176" width="104" height="34" rx="4" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="92" y="198" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">00:00</text>
+<rect x="150" y="176" width="104" height="34" rx="4" fill="#fff3bf" stroke="#b08900" stroke-width="1.5"/>
+<text x="202" y="198" font-size="12" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">01:30 EDT</text>
+<rect x="260" y="176" width="104" height="34" rx="4" fill="#fff3bf" stroke="#b08900" stroke-width="1.5"/>
+<text x="312" y="198" font-size="12" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">01:30 EST</text>
+<rect x="370" y="176" width="104" height="34" rx="4" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="422" y="198" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">02:00</text>
+<rect x="480" y="176" width="104" height="34" rx="4" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="532" y="198" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">03:00</text>
+<rect x="590" y="176" width="104" height="34" rx="4" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="642" y="198" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">04:00</text>
+<text x="20" y="232" font-size="11" text-anchor="start" font-weight="normal" fill="#444">local 01:30 is ambiguous: throws ambiguous_local_time unless you pass choose::earliest / choose::latest</text>
+<text x="20" y="284" font-size="11" text-anchor="start" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">zoned_time z{"America/New_York", local_days{2026y/November/1} + 1h + 30min, choose::earliest};</text>
+<text x="20" y="304" font-size="11" text-anchor="start" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">-&gt; 01:30:00 EDT.  choose::latest -&gt; 01:30:00 EST, one hour later on the UTC timeline.</text>
+<text x="20" y="336" font-size="12" text-anchor="start" font-weight="bold" fill="#2b8a3e">Scheduling "every day at 02:30 local" needs a rule for these two days. chrono forces you to write it.</text>
+</svg>
