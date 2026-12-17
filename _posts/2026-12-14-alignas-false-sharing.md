@@ -1,7 +1,7 @@
 ---
 layout: post
 topic: performance
-order: 1
+order: 2
 title: "alignas and false sharing"
 date: 2026-12-14 21:00:00 +0900
 blurb: "Two threads, two independent counters, and a 5x slowdown: what false sharing is, how alignas fixes it, and what it costs."

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="270" fill="#fff"/>
+<text x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">Summing only x: struct of arrays reads 8x fewer cache lines (17.9 ms vs 6.4 ms)</text>
+<text xml:space="preserve" x="20" y="56" font-size="11" text-anchor="start" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">struct Particle { float x, y, z, vx, vy, vz, mass; int id; };   // 32 bytes</text>
+<text x="20" y="92" font-size="12" text-anchor="start" font-weight="bold" fill="#c92a2a">array of structs</text>
+<rect x="40" y="100" width="40" height="28" rx="2" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5"/>
+<text xml:space="preserve" x="60" y="119" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">x</text>
+<rect x="82" y="100" width="40" height="28" rx="2" fill="#f6f8fa" stroke="#bbb" stroke-width="1.5"/>
+<text xml:space="preserve" x="102" y="119" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">y</text>
+<rect x="124" y="100" width="40" height="28" rx="2" fill="#f6f8fa" stroke="#bbb" stroke-width="1.5"/>
+<text xml:space="preserve" x="144" y="119" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">z</text>
+<rect x="166" y="100" width="40" height="28" rx="2" fill="#f6f8fa" stroke="#bbb" stroke-width="1.5"/>
+<text xml:space="preserve" x="186" y="119" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">vx</text>
+<rect x="208" y="100" width="40" height="28" rx="2" fill="#f6f8fa" stroke="#bbb" stroke-width="1.5"/>
+<text xml:space="preserve" x="228" y="119" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">vy</text>
+<rect x="250" y="100" width="40" height="28" rx="2" fill="#f6f8fa" stroke="#bbb" stroke-width="1.5"/>
+<text xml:space="preserve" x="270" y="119" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">vz</text>
+<rect x="292" y="100" width="40" height="28" rx="2" fill="#f6f8fa" stroke="#bbb" stroke-width="1.5"/>
+<text xml:space="preserve" x="312" y="119" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">m</text>
+<rect x="334" y="100" width="40" height="28" rx="2" fill="#f6f8fa" stroke="#bbb" stroke-width="1.5"/>
+<text xml:space="preserve" x="354" y="119" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">id</text>
+<rect x="376" y="100" width="40" height="28" rx="2" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5"/>
+<text xml:space="preserve" x="396" y="119" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">x</text>
+<rect x="418" y="100" width="40" height="28" rx="2" fill="#f6f8fa" stroke="#bbb" stroke-width="1.5"/>
+<text xml:space="preserve" x="438" y="119" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">y</text>
+<rect x="460" y="100" width="40" height="28" rx="2" fill="#f6f8fa" stroke="#bbb" stroke-width="1.5"/>
+<text xml:space="preserve" x="480" y="119" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">z</text>
+<rect x="502" y="100" width="40" height="28" rx="2" fill="#f6f8fa" stroke="#bbb" stroke-width="1.5"/>
+<text xml:space="preserve" x="522" y="119" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">vx</text>
+<rect x="544" y="100" width="40" height="28" rx="2" fill="#f6f8fa" stroke="#bbb" stroke-width="1.5"/>
+<text xml:space="preserve" x="564" y="119" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">vy</text>
+<rect x="586" y="100" width="40" height="28" rx="2" fill="#f6f8fa" stroke="#bbb" stroke-width="1.5"/>
+<text xml:space="preserve" x="606" y="119" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">vz</text>
+<rect x="628" y="100" width="40" height="28" rx="2" fill="#f6f8fa" stroke="#bbb" stroke-width="1.5"/>
+<text xml:space="preserve" x="648" y="119" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">m</text>
+<rect x="670" y="100" width="40" height="28" rx="2" fill="#f6f8fa" stroke="#bbb" stroke-width="1.5"/>
+<text xml:space="preserve" x="690" y="119" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">id</text>
+<rect x="38" y="97" width="674" height="34" rx="4" fill="none" stroke="#555" stroke-width="1.5"/>
+<text x="720" y="119" font-size="10" text-anchor="start" font-weight="normal" fill="#555">= 64 B</text>
+<text x="40" y="148" font-size="10" text-anchor="start" font-weight="normal" fill="#555">2 useful floats per line; the other 56 bytes are loaded and ignored</text>
+<text x="20" y="184" font-size="12" text-anchor="start" font-weight="bold" fill="#2b8a3e">struct of arrays</text>
+<rect x="40" y="192" width="40" height="28" rx="2" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text xml:space="preserve" x="60" y="211" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">x0</text>
+<rect x="82" y="192" width="40" height="28" rx="2" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text xml:space="preserve" x="102" y="211" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">x1</text>
+<rect x="124" y="192" width="40" height="28" rx="2" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text xml:space="preserve" x="144" y="211" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">x2</text>
+<rect x="166" y="192" width="40" height="28" rx="2" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text xml:space="preserve" x="186" y="211" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">x3</text>
+<rect x="208" y="192" width="40" height="28" rx="2" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text xml:space="preserve" x="228" y="211" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">x4</text>
+<rect x="250" y="192" width="40" height="28" rx="2" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text xml:space="preserve" x="270" y="211" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">x5</text>
+<rect x="292" y="192" width="40" height="28" rx="2" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text xml:space="preserve" x="312" y="211" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">x6</text>
+<rect x="334" y="192" width="40" height="28" rx="2" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text xml:space="preserve" x="354" y="211" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">x7</text>
+<rect x="376" y="192" width="40" height="28" rx="2" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text xml:space="preserve" x="396" y="211" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">x8</text>
+<rect x="418" y="192" width="40" height="28" rx="2" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text xml:space="preserve" x="438" y="211" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">x9</text>
+<rect x="460" y="192" width="40" height="28" rx="2" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text xml:space="preserve" x="480" y="211" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">x10</text>
+<rect x="502" y="192" width="40" height="28" rx="2" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text xml:space="preserve" x="522" y="211" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">x11</text>
+<rect x="544" y="192" width="40" height="28" rx="2" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text xml:space="preserve" x="564" y="211" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">x12</text>
+<rect x="586" y="192" width="40" height="28" rx="2" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text xml:space="preserve" x="606" y="211" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">x13</text>
+<rect x="628" y="192" width="40" height="28" rx="2" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text xml:space="preserve" x="648" y="211" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">x14</text>
+<rect x="670" y="192" width="40" height="28" rx="2" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text xml:space="preserve" x="690" y="211" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">x15</text>
+<rect x="38" y="189" width="674" height="34" rx="4" fill="none" stroke="#555" stroke-width="1.5"/>
+<text x="720" y="211" font-size="10" text-anchor="start" font-weight="normal" fill="#555">= 64 B</text>
+<text x="40" y="240" font-size="10" text-anchor="start" font-weight="normal" fill="#555">16 useful floats per line, and the loop vectorizes</text>
+</svg>

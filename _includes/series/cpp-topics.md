@@ -81,11 +81,11 @@ Patterns and pitfalls from real codebases, each with a self-checking example.
 
 What the hardware and the compiler do with your code, measured.
 
-1. **Cache locality** (coming next): cache lines and prefetching, `vector` vs `list`, row vs column
-   order, array of structs vs struct of arrays
+1. [**Cache locality**](/blog/cpp-topics/performance/cache-locality): cache lines, a load that costs
+   1.3 ns or 200 ns, row vs column order (18x), `vector` vs `list` (up to 390x), AoS vs SoA
 2. [**alignas and false sharing**](/blog/cpp-topics/alignas-false-sharing): two threads, two
    independent counters, and a 5x slowdown. Cache lines, `alignas`, and when padding is worth it.
-3. **Move semantics** (planned): rvalue references, what `std::move` really does (a cast), why a
+3. **Move semantics** (coming next): rvalue references, what `std::move` really does (a cast), why a
    move constructor must be `noexcept` for `vector` to use it, and copy elision
 4. **The cost of virtual functions** (planned): how a vtable works, what the indirect call costs,
    devirtualization with `final`, and CRTP as the compile-time alternative
