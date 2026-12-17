@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="420" fill="#fff"/>
+<text x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">Tracing  iota(1) | filter(even) | transform(square) | take(3)</text>
+<text x="90" y="56" font-size="12" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">iota</text>
+<text x="250" y="56" font-size="12" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">filter: even?</text>
+<text x="420" y="56" font-size="12" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">transform</text>
+<text x="590" y="56" font-size="12" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">take(3)</text>
+<rect x="60.0" y="72" width="60" height="28" rx="6" fill="#fff" stroke="#999" stroke-width="1.5"/>
+<text x="90" y="90.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">1</text>
+<rect x="195.0" y="72" width="110" height="28" rx="6" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5"/>
+<text x="250" y="90.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">no, drop</text>
+<path d="M122,86 L193,86" fill="none" stroke="#999" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="60.0" y="112" width="60" height="28" rx="6" fill="#fff" stroke="#999" stroke-width="1.5"/>
+<text x="90" y="130.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">2</text>
+<rect x="195.0" y="112" width="110" height="28" rx="6" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="250" y="130.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">yes, pass on</text>
+<path d="M122,126 L193,126" fill="none" stroke="#999" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M307,126 L373,126" fill="none" stroke="#999" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="375.0" y="112" width="90" height="28" rx="6" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="420" y="130.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">4</text>
+<path d="M467,126 L528,126" fill="none" stroke="#999" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="530.0" y="112" width="120" height="28" rx="6" fill="#fff3bf" stroke="#b08900" stroke-width="1.5"/>
+<text x="590" y="130.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">#1 out</text>
+<rect x="60.0" y="152" width="60" height="28" rx="6" fill="#fff" stroke="#999" stroke-width="1.5"/>
+<text x="90" y="170.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">3</text>
+<rect x="195.0" y="152" width="110" height="28" rx="6" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5"/>
+<text x="250" y="170.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">no, drop</text>
+<path d="M122,166 L193,166" fill="none" stroke="#999" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="60.0" y="192" width="60" height="28" rx="6" fill="#fff" stroke="#999" stroke-width="1.5"/>
+<text x="90" y="210.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">4</text>
+<rect x="195.0" y="192" width="110" height="28" rx="6" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="250" y="210.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">yes, pass on</text>
+<path d="M122,206 L193,206" fill="none" stroke="#999" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M307,206 L373,206" fill="none" stroke="#999" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="375.0" y="192" width="90" height="28" rx="6" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="420" y="210.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">16</text>
+<path d="M467,206 L528,206" fill="none" stroke="#999" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="530.0" y="192" width="120" height="28" rx="6" fill="#fff3bf" stroke="#b08900" stroke-width="1.5"/>
+<text x="590" y="210.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">#2 out</text>
+<rect x="60.0" y="232" width="60" height="28" rx="6" fill="#fff" stroke="#999" stroke-width="1.5"/>
+<text x="90" y="250.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">5</text>
+<rect x="195.0" y="232" width="110" height="28" rx="6" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5"/>
+<text x="250" y="250.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">no, drop</text>
+<path d="M122,246 L193,246" fill="none" stroke="#999" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="60.0" y="272" width="60" height="28" rx="6" fill="#fff" stroke="#999" stroke-width="1.5"/>
+<text x="90" y="290.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">6</text>
+<rect x="195.0" y="272" width="110" height="28" rx="6" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="250" y="290.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">yes, pass on</text>
+<path d="M122,286 L193,286" fill="none" stroke="#999" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M307,286 L373,286" fill="none" stroke="#999" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="375.0" y="272" width="90" height="28" rx="6" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="420" y="290.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">36</text>
+<path d="M467,286 L528,286" fill="none" stroke="#999" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="530.0" y="272" width="120" height="28" rx="6" fill="#fff3bf" stroke="#b08900" stroke-width="1.5"/>
+<text x="590" y="290.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">#3 out, stop</text>
+<rect x="45.0" y="312" width="90" height="28" rx="6" fill="#fff" stroke="#ccc" stroke-width="1.5"/>
+<text x="90" y="330.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">7, 8, ...</text>
+<text x="310" y="330" font-size="12" text-anchor="start" font-weight="normal" fill="#c92a2a">never generated: take(3) stopped the loop</text>
+<text x="20" y="376" font-size="12" text-anchor="start" font-weight="normal" fill="#222">iota(1) is infinite. The pipeline still finishes because the consumer pulls one element at a time</text>
+<text x="20" y="394" font-size="12" text-anchor="start" font-weight="normal" fill="#222">and take(3) ends the range after the third result. An eager version would never return.</text>
+</svg>

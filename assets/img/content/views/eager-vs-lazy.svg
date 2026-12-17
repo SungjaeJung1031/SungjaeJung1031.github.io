@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 352" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="352" fill="#fff"/>
+<text x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">Eager algorithms vs a lazy view pipeline</text>
+<text x="20" y="52" font-size="12" text-anchor="start" font-weight="bold" fill="#c92a2a">Eager (copy_if, then transform): every step makes a full temporary</text>
+<rect x="20" y="62" width="30" height="26" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="35.0" y="79.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">1</text>
+<rect x="50" y="62" width="30" height="26" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="65.0" y="79.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">2</text>
+<rect x="80" y="62" width="30" height="26" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="95.0" y="79.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">3</text>
+<rect x="110" y="62" width="30" height="26" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="125.0" y="79.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">4</text>
+<rect x="140" y="62" width="30" height="26" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="155.0" y="79.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">5</text>
+<rect x="170" y="62" width="30" height="26" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="185.0" y="79.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">6</text>
+<rect x="200" y="62" width="30" height="26" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="215.0" y="79.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">7</text>
+<rect x="230" y="62" width="30" height="26" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="245.0" y="79.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">8</text>
+<path d="M262,75 L298,75" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="280" y="66" font-size="10" text-anchor="middle" font-weight="normal" fill="#555">copy_if</text>
+<rect x="302" y="62" width="30" height="26" rx="3" fill="#fff3bf" stroke="#b08900" stroke-width="1.5"/>
+<text x="317.0" y="79.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">2</text>
+<rect x="332" y="62" width="30" height="26" rx="3" fill="#fff3bf" stroke="#b08900" stroke-width="1.5"/>
+<text x="347.0" y="79.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">4</text>
+<rect x="362" y="62" width="30" height="26" rx="3" fill="#fff3bf" stroke="#b08900" stroke-width="1.5"/>
+<text x="377.0" y="79.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">6</text>
+<rect x="392" y="62" width="30" height="26" rx="3" fill="#fff3bf" stroke="#b08900" stroke-width="1.5"/>
+<text x="407.0" y="79.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">8</text>
+<text x="362" y="104" font-size="10" text-anchor="middle" font-weight="normal" fill="#b08900">temporary vector</text>
+<path d="M426,75 L462,75" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="444" y="66" font-size="10" text-anchor="middle" font-weight="normal" fill="#555">transform</text>
+<rect x="466" y="62" width="30" height="26" rx="3" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="481.0" y="79.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">4</text>
+<rect x="496" y="62" width="30" height="26" rx="3" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="511.0" y="79.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">16</text>
+<rect x="526" y="62" width="30" height="26" rx="3" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="541.0" y="79.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">36</text>
+<rect x="556" y="62" width="30" height="26" rx="3" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="571.0" y="79.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">64</text>
+<text x="526" y="104" font-size="10" text-anchor="middle" font-weight="normal" fill="#2b8a3e">result vector</text>
+<text x="600" y="80" font-size="11" text-anchor="start" font-weight="normal" fill="#c92a2a">2 allocations, 2 passes</text>
+<text x="20" y="146" font-size="12" text-anchor="start" font-weight="bold" fill="#2b8a3e">Lazy (v | filter | transform): nothing runs until the loop asks for the next element</text>
+<rect x="20" y="166" width="26" height="28" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="33.0" y="184.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">1</text>
+<rect x="46" y="166" width="26" height="28" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="59.0" y="184.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">2</text>
+<rect x="72" y="166" width="26" height="28" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="85.0" y="184.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">3</text>
+<rect x="98" y="166" width="26" height="28" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="111.0" y="184.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">4</text>
+<rect x="124" y="166" width="26" height="28" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="137.0" y="184.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">5</text>
+<rect x="150" y="166" width="26" height="28" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="163.0" y="184.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">6</text>
+<rect x="176" y="166" width="26" height="28" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="189.0" y="184.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">7</text>
+<rect x="202" y="166" width="26" height="28" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="215.0" y="184.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">8</text>
+<text x="124" y="214" font-size="10" text-anchor="middle" font-weight="normal" fill="#555">source vector (not copied)</text>
+<rect x="265.0" y="160" width="130" height="40" rx="6" fill="#f3e8fb" stroke="#8a4fb5" stroke-width="1.5"/>
+<text x="330" y="177.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">filter_view</text>
+<text x="330" y="193.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">x % 2 == 0</text>
+<rect x="435.0" y="160" width="130" height="40" rx="6" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="500" y="177.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">transform_view</text>
+<text x="500" y="193.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">x * x</text>
+<rect x="605.0" y="160" width="110" height="40" rx="6" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="660" y="184.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">for (y : r)</text>
+<path d="M230,174 L263,174" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M263,190 L230,190" fill="none" stroke="#2b8a3e" stroke-width="1.6" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<path d="M397,174 L433,174" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M433,190 L397,190" fill="none" stroke="#2b8a3e" stroke-width="1.6" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<path d="M567,174 L603,174" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M603,190 L567,190" fill="none" stroke="#2b8a3e" stroke-width="1.6" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="415" y="232" font-size="11" text-anchor="middle" font-weight="normal" fill="#2b8a3e">element →   ← "next?"</text>
+<text x="20" y="262" font-size="11" text-anchor="start" font-weight="normal" fill="#555">Solid arrows: one element moving right. Dashed arrows: each stage asking the one before it for the next element.</text>
+<text x="20" y="296" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Each element travels the whole pipeline before the next one is read.</text>
+<text x="20" y="316" font-size="12" text-anchor="start" font-weight="normal" fill="#222">No temporaries, one pass, and the loop can stop early (take(2) reads only what it needs).</text>
+<text x="20" y="336" font-size="12" text-anchor="start" font-weight="normal" fill="#555">A view object is just the pipeline: a reference to the source plus the lambdas.</text>
+</svg>

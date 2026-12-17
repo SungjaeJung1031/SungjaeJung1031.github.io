@@ -14,10 +14,11 @@ work-stealing, NUMA-aware scheduler.
 {{ include.h | default: '##' }} [Modern C++ features](/blog/topics/modern-cpp/)
 
 Short, runnable notes on standard features, grouped by standard. Each claim is checked by a test
-in CI. (Repository: cpp-std-examples, coming soon.)
+in CI. ([code](https://github.com/SungjaeJung1031/cpp-std-examples))
 
-- **C++20**: `std::views` (lazy range pipelines and their dangling-view traps),
-  `std::countr_one` and the `<bit>` header
+- **C++20**
+  - [`std::views`](/blog/cpp-topics/modern-cpp/views): lazy range pipelines and their dangling-view traps
+  - [`std::countr_one` and the `<bit>` header](/blog/cpp-topics/modern-cpp/bit): bit counting, bitmap slot allocators, powers of two
 - **C++23 / C++26**: planned (`std::expected`, `std::ranges::to`, deducing `this`, reflection)
 
 {{ include.h | default: '##' }} [C++ techniques and traps](/blog/topics/cpp-techniques/)

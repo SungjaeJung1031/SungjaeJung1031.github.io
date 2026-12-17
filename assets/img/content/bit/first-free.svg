@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="330" fill="#fff"/>
+<text x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">Slot allocator: the first free slot is countr_one(used)</text>
+<text x="20" y="56" font-size="12" text-anchor="start" font-weight="normal" fill="#222">used (16 slots shown, 1 = taken), high end on the left like the number is written</text>
+<rect x="60" y="78" width="38" height="34" rx="3" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5"/>
+<text x="79.0" y="100.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">1</text>
+<text x="79.0" y="72" font-size="10" text-anchor="middle" font-weight="normal" fill="#888">15</text>
+<rect x="98" y="78" width="38" height="34" rx="3" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="117.0" y="100.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">0</text>
+<text x="117.0" y="72" font-size="10" text-anchor="middle" font-weight="normal" fill="#888">14</text>
+<rect x="136" y="78" width="38" height="34" rx="3" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5"/>
+<text x="155.0" y="100.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">1</text>
+<text x="155.0" y="72" font-size="10" text-anchor="middle" font-weight="normal" fill="#888">13</text>
+<rect x="174" y="78" width="38" height="34" rx="3" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5"/>
+<text x="193.0" y="100.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">1</text>
+<text x="193.0" y="72" font-size="10" text-anchor="middle" font-weight="normal" fill="#888">12</text>
+<rect x="212" y="78" width="38" height="34" rx="3" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="231.0" y="100.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">0</text>
+<text x="231.0" y="72" font-size="10" text-anchor="middle" font-weight="normal" fill="#888">11</text>
+<rect x="250" y="78" width="38" height="34" rx="3" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5"/>
+<text x="269.0" y="100.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">1</text>
+<text x="269.0" y="72" font-size="10" text-anchor="middle" font-weight="normal" fill="#888">10</text>
+<rect x="288" y="78" width="38" height="34" rx="3" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="307.0" y="100.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">0</text>
+<text x="307.0" y="72" font-size="10" text-anchor="middle" font-weight="normal" fill="#888">9</text>
+<rect x="326" y="78" width="38" height="34" rx="3" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="345.0" y="100.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">0</text>
+<text x="345.0" y="72" font-size="10" text-anchor="middle" font-weight="normal" fill="#888">8</text>
+<rect x="364" y="78" width="38" height="34" rx="3" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="383.0" y="100.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">0</text>
+<text x="383.0" y="72" font-size="10" text-anchor="middle" font-weight="normal" fill="#888">7</text>
+<rect x="402" y="78" width="38" height="34" rx="3" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5"/>
+<text x="421.0" y="100.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">1</text>
+<text x="421.0" y="72" font-size="10" text-anchor="middle" font-weight="normal" fill="#888">6</text>
+<rect x="440" y="78" width="38" height="34" rx="3" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5"/>
+<text x="459.0" y="100.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">1</text>
+<text x="459.0" y="72" font-size="10" text-anchor="middle" font-weight="normal" fill="#888">5</text>
+<rect x="478" y="78" width="38" height="34" rx="3" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5"/>
+<text x="497.0" y="100.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">1</text>
+<text x="497.0" y="72" font-size="10" text-anchor="middle" font-weight="normal" fill="#888">4</text>
+<rect x="516" y="78" width="38" height="34" rx="3" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5"/>
+<text x="535.0" y="100.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">1</text>
+<text x="535.0" y="72" font-size="10" text-anchor="middle" font-weight="normal" fill="#888">3</text>
+<rect x="554" y="78" width="38" height="34" rx="3" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5"/>
+<text x="573.0" y="100.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">1</text>
+<text x="573.0" y="72" font-size="10" text-anchor="middle" font-weight="normal" fill="#888">2</text>
+<rect x="592" y="78" width="38" height="34" rx="3" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5"/>
+<text x="611.0" y="100.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">1</text>
+<text x="611.0" y="72" font-size="10" text-anchor="middle" font-weight="normal" fill="#888">1</text>
+<rect x="630" y="78" width="38" height="34" rx="3" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5"/>
+<text x="649.0" y="100.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">1</text>
+<text x="649.0" y="72" font-size="10" text-anchor="middle" font-weight="normal" fill="#888">0</text>
+<path d="M668,140 L384,140" fill="none" stroke="#b08900" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="516" y="158" font-size="12" text-anchor="middle" font-weight="bold" fill="#b08900" font-family="Menlo, Consolas, monospace">countr_one(used) = 7 trailing 1s</text>
+<path d="M383,182 L383,116" fill="none" stroke="#2b8a3e" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="383" y="198" font-size="12" text-anchor="middle" font-weight="bold" fill="#2b8a3e">slot 7 is the first free one</text>
+<text x="20" y="236" font-size="12" text-anchor="start" font-weight="bold" fill="#222">How the CPU does it: invert, then count trailing zeros.</text>
+<text x="40" y="258" font-size="12" text-anchor="start" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">~used   = 0100101110000000   (free slots become 1s)</text>
+<text x="40" y="278" font-size="12" text-anchor="start" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">tzcnt(~used) = 7                (one instruction on x86-64-v3)</text>
+<text x="20" y="312" font-size="12" text-anchor="start" font-weight="normal" fill="#555">Mark it taken with  used |= uint64_t{1} &lt;&lt; 7;  free it with  used &amp;= ~(uint64_t{1} &lt;&lt; 7);</text>
+</svg>

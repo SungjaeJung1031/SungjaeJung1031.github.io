@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="340" fill="#fff"/>
+<text x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">Visiting every 1 bit: countr_zero, then clear the lowest 1</text>
+<text x="30" y="46" font-size="12" text-anchor="start" font-weight="bold" fill="#222">mask</text>
+<text x="400" y="46" font-size="12" text-anchor="start" font-weight="bold" fill="#222">countr_zero(mask)</text>
+<text x="560" y="46" font-size="12" text-anchor="start" font-weight="bold" fill="#222">mask &amp;= mask - 1</text>
+<rect x="30" y="76" width="40" height="30" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="50.0" y="96.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">1</text>
+<text x="50.0" y="70" font-size="10" text-anchor="middle" font-weight="normal" fill="#888">7</text>
+<rect x="70" y="76" width="40" height="30" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="90.0" y="96.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">0</text>
+<text x="90.0" y="70" font-size="10" text-anchor="middle" font-weight="normal" fill="#888">6</text>
+<rect x="110" y="76" width="40" height="30" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="130.0" y="96.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">1</text>
+<text x="130.0" y="70" font-size="10" text-anchor="middle" font-weight="normal" fill="#888">5</text>
+<rect x="150" y="76" width="40" height="30" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="170.0" y="96.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">0</text>
+<text x="170.0" y="70" font-size="10" text-anchor="middle" font-weight="normal" fill="#888">4</text>
+<rect x="190" y="76" width="40" height="30" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="210.0" y="96.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">0</text>
+<text x="210.0" y="70" font-size="10" text-anchor="middle" font-weight="normal" fill="#888">3</text>
+<rect x="230" y="76" width="40" height="30" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="250.0" y="96.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">1</text>
+<text x="250.0" y="70" font-size="10" text-anchor="middle" font-weight="normal" fill="#888">2</text>
+<rect x="270" y="76" width="40" height="30" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="290.0" y="96.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">0</text>
+<text x="290.0" y="70" font-size="10" text-anchor="middle" font-weight="normal" fill="#888">1</text>
+<rect x="310" y="76" width="40" height="30" rx="3" fill="#fff3bf" stroke="#b08900" stroke-width="1.5"/>
+<text x="330.0" y="96.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">1</text>
+<text x="330.0" y="70" font-size="10" text-anchor="middle" font-weight="normal" fill="#888">0</text>
+<text x="400" y="96" font-size="12" text-anchor="start" font-weight="bold" fill="#b08900" font-family="Menlo, Consolas, monospace">0  → visit bit 0</text>
+<path d="M560,91 C600,91 600,128 560,128" fill="none" stroke="#999" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="610" y="114" font-size="11" text-anchor="start" font-weight="normal" fill="#555">clears the yellow bit</text>
+<rect x="30" y="124" width="40" height="30" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="50.0" y="144.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">1</text>
+<rect x="70" y="124" width="40" height="30" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="90.0" y="144.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="110" y="124" width="40" height="30" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="130.0" y="144.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">1</text>
+<rect x="150" y="124" width="40" height="30" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="170.0" y="144.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="190" y="124" width="40" height="30" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="210.0" y="144.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="230" y="124" width="40" height="30" rx="3" fill="#fff3bf" stroke="#b08900" stroke-width="1.5"/>
+<text x="250.0" y="144.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">1</text>
+<rect x="270" y="124" width="40" height="30" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="290.0" y="144.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="310" y="124" width="40" height="30" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="330.0" y="144.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">0</text>
+<text x="400" y="144" font-size="12" text-anchor="start" font-weight="bold" fill="#b08900" font-family="Menlo, Consolas, monospace">2  → visit bit 2</text>
+<path d="M560,139 C600,139 600,176 560,176" fill="none" stroke="#999" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="610" y="162" font-size="11" text-anchor="start" font-weight="normal" fill="#555">clears the yellow bit</text>
+<rect x="30" y="172" width="40" height="30" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="50.0" y="192.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">1</text>
+<rect x="70" y="172" width="40" height="30" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="90.0" y="192.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="110" y="172" width="40" height="30" rx="3" fill="#fff3bf" stroke="#b08900" stroke-width="1.5"/>
+<text x="130.0" y="192.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">1</text>
+<rect x="150" y="172" width="40" height="30" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="170.0" y="192.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="190" y="172" width="40" height="30" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="210.0" y="192.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="230" y="172" width="40" height="30" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="250.0" y="192.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="270" y="172" width="40" height="30" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="290.0" y="192.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="310" y="172" width="40" height="30" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="330.0" y="192.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">0</text>
+<text x="400" y="192" font-size="12" text-anchor="start" font-weight="bold" fill="#b08900" font-family="Menlo, Consolas, monospace">5  → visit bit 5</text>
+<path d="M560,187 C600,187 600,224 560,224" fill="none" stroke="#999" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="610" y="210" font-size="11" text-anchor="start" font-weight="normal" fill="#555">clears the yellow bit</text>
+<rect x="30" y="220" width="40" height="30" rx="3" fill="#fff3bf" stroke="#b08900" stroke-width="1.5"/>
+<text x="50.0" y="240.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">1</text>
+<rect x="70" y="220" width="40" height="30" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="90.0" y="240.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="110" y="220" width="40" height="30" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="130.0" y="240.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="150" y="220" width="40" height="30" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="170.0" y="240.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="190" y="220" width="40" height="30" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="210.0" y="240.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="230" y="220" width="40" height="30" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="250.0" y="240.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="270" y="220" width="40" height="30" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="290.0" y="240.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="310" y="220" width="40" height="30" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="330.0" y="240.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">0</text>
+<text x="400" y="240" font-size="12" text-anchor="start" font-weight="bold" fill="#b08900" font-family="Menlo, Consolas, monospace">7  → visit bit 7</text>
+<path d="M560,235 C600,235 600,272 560,272" fill="none" stroke="#999" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="610" y="258" font-size="11" text-anchor="start" font-weight="normal" fill="#555">clears the yellow bit</text>
+<rect x="30" y="268" width="40" height="30" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="50.0" y="288.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="70" y="268" width="40" height="30" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="90.0" y="288.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="110" y="268" width="40" height="30" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="130.0" y="288.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="150" y="268" width="40" height="30" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="170.0" y="288.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="190" y="268" width="40" height="30" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="210.0" y="288.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="230" y="268" width="40" height="30" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="250.0" y="288.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="270" y="268" width="40" height="30" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="290.0" y="288.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="310" y="268" width="40" height="30" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="330.0" y="288.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">0</text>
+<text x="400" y="288" font-size="12" text-anchor="start" font-weight="bold" fill="#2b8a3e">mask == 0: loop ends</text>
+<text x="20" y="326" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Visited bits 0, 2, 5, 7: one loop iteration per 1 bit, not per bit position.</text>
+</svg>

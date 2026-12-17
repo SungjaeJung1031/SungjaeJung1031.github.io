@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 200" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="200" fill="#fff"/>
+<text x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">First free slot in a random 64-slot bitmap (ns per call, lower is better)</text>
+<text x="170" y="74" font-size="12" text-anchor="end" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">bit-by-bit loop</text>
+<rect x="180" y="52" width="514.8" height="32" rx="3" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5"/>
+<text x="702.8" y="74" font-size="12" text-anchor="start" font-weight="bold" fill="#222">19.80 ns</text>
+<text x="170" y="124" font-size="12" text-anchor="end" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">std::countr_one</text>
+<rect x="180" y="102" width="17.16" height="32" rx="3" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="205.16" y="124" font-size="12" text-anchor="start" font-weight="bold" fill="#222">0.66 ns</text>
+<text x="20" y="170" font-size="11" text-anchor="start" font-weight="normal" fill="#555">GCC 13 -O2, Xeon @ 2.3 GHz. The loop runs about 32 iterations on average and mispredicts its exit branch.</text>
+<text x="20" y="188" font-size="11" text-anchor="start" font-weight="normal" fill="#555">countr_one is bsf + a branchless fix-up here (tzcnt with -march=x86-64-v3, about 0.5 ns).</text>
+</svg>

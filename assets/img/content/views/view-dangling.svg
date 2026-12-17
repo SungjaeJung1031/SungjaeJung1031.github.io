@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="430" fill="#fff"/>
+<text x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">A view refers to data; it does not own it</text>
+<text x="190" y="54" font-size="13" text-anchor="middle" font-weight="bold" fill="#2b8a3e">Inside evens(): fine</text>
+<rect x="30" y="66" width="320" height="150" rx="8" fill="#f6f8fa" stroke="#777" stroke-width="1.5"/>
+<text x="42" y="84" font-size="11" text-anchor="start" font-weight="normal" fill="#555">stack frame of evens()</text>
+<rect x="50" y="96" width="130" height="50" rx="6" fill="#fff" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="115" y="114" font-size="12" text-anchor="middle" font-weight="bold" fill="#4a7ab5">vector v</text>
+<text x="115" y="132" font-size="10" text-anchor="middle" font-weight="normal" fill="#555" font-family="Menlo, Consolas, monospace">ptr, size, cap</text>
+<rect x="200" y="96" width="130" height="90" rx="6" fill="#fff" stroke="#8a4fb5" stroke-width="1.5"/>
+<text x="265" y="114" font-size="12" text-anchor="middle" font-weight="bold" fill="#8a4fb5">filter_view</text>
+<text x="265" y="134" font-size="11" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">ref_view → v</text>
+<text x="265" y="152" font-size="11" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">predicate</text>
+<text x="265" y="170" font-size="11" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">cached begin</text>
+<path d="M210,130 L182,122" fill="none" stroke="#8a4fb5" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="50" y="166" width="130" height="36" rx="6" fill="#fff3bf" stroke="#b08900" stroke-width="1.5"/>
+<text x="115" y="189" font-size="11" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">heap: 1 2 3 4 5 6</text>
+<path d="M115,146 L115,164" fill="none" stroke="#4a7ab5" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="570" y="54" font-size="13" text-anchor="middle" font-weight="bold" fill="#c92a2a">After return: dangling</text>
+<rect x="410" y="66" width="320" height="150" rx="8" fill="#fff" stroke="#c92a2a" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="422" y="84" font-size="11" text-anchor="start" font-weight="normal" fill="#c92a2a">evens() frame is gone (v destroyed)</text>
+<rect x="430" y="96" width="130" height="50" rx="6" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="495" y="118" font-size="12" text-anchor="middle" font-weight="normal" fill="#c92a2a">v: destroyed</text>
+<text x="495" y="136" font-size="10" text-anchor="middle" font-weight="normal" fill="#c92a2a">heap freed</text>
+<rect x="580" y="230" width="130" height="60" rx="6" fill="#fff" stroke="#8a4fb5" stroke-width="1.5"/>
+<text x="645" y="250" font-size="12" text-anchor="middle" font-weight="bold" fill="#8a4fb5">returned view</text>
+<text x="645" y="270" font-size="11" text-anchor="middle" font-weight="normal" fill="#c92a2a" font-family="Menlo, Consolas, monospace">ref_view → ???</text>
+<path d="M610,230 L520,148" fill="none" stroke="#c92a2a" stroke-width="1.6" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="20" y="316" font-size="12" text-anchor="start" font-weight="bold" fill="#c92a2a">for (int x : evens()) ... reads freed memory. AddressSanitizer: stack-use-after-return</text>
+<text x="20" y="350" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Fix: return std::move(v) | views::filter(...). An rvalue container is moved into an owning_view,</text>
+<text x="20" y="368" font-size="12" text-anchor="start" font-weight="normal" fill="#222">so the returned pipeline carries the vector with it:</text>
+<rect x="20" y="382" width="330" height="36" rx="6" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="185" y="405" font-size="11" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">owning_view { vector 1 2 3 4 5 6 }</text>
+<path d="M352,400 L392,400" fill="none" stroke="#2b8a3e" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="396" y="382" width="200" height="36" rx="6" fill="#f3e8fb" stroke="#8a4fb5" stroke-width="1.5"/>
+<text x="496" y="405" font-size="11" text-anchor="middle" font-weight="normal" fill="#8a4fb5">filter_view on top</text>
+</svg>

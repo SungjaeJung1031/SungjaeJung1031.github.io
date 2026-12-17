@@ -19,7 +19,7 @@
             {% if page.headline_formatted_title %}
               {{ page.headline_formatted_title | newline_to_br }}
             {% else %}
-              {{ page.title }}
+              {{ page.title | escape }}
             {% endif %}
             </h1>
 

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="330" fill="#fff"/>
+<text x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">Powers of two around n = 100</text>
+<text x="186" y="84" font-size="13" text-anchor="end" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">100 =</text>
+<rect x="200" y="62" width="40" height="34" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text x="220.0" y="84.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">0</text>
+<text x="220.0" y="56" font-size="10" text-anchor="middle" font-weight="normal" fill="#888">7</text>
+<rect x="240" y="62" width="40" height="34" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="260.0" y="84.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">1</text>
+<text x="260.0" y="56" font-size="10" text-anchor="middle" font-weight="normal" fill="#888">6</text>
+<rect x="280" y="62" width="40" height="34" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="300.0" y="84.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">1</text>
+<text x="300.0" y="56" font-size="10" text-anchor="middle" font-weight="normal" fill="#888">5</text>
+<rect x="320" y="62" width="40" height="34" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="340.0" y="84.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">0</text>
+<text x="340.0" y="56" font-size="10" text-anchor="middle" font-weight="normal" fill="#888">4</text>
+<rect x="360" y="62" width="40" height="34" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="380.0" y="84.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">0</text>
+<text x="380.0" y="56" font-size="10" text-anchor="middle" font-weight="normal" fill="#888">3</text>
+<rect x="400" y="62" width="40" height="34" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="420.0" y="84.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">1</text>
+<text x="420.0" y="56" font-size="10" text-anchor="middle" font-weight="normal" fill="#888">2</text>
+<rect x="440" y="62" width="40" height="34" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="460.0" y="84.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">0</text>
+<text x="460.0" y="56" font-size="10" text-anchor="middle" font-weight="normal" fill="#888">1</text>
+<rect x="480" y="62" width="40" height="34" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="500.0" y="84.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">0</text>
+<text x="500.0" y="56" font-size="10" text-anchor="middle" font-weight="normal" fill="#888">0</text>
+<path d="M240,112 L520,112" fill="none" stroke="#4a7ab5" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520,112 L240,112" fill="none" stroke="#4a7ab5" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="380" y="130" font-size="12" text-anchor="middle" font-weight="bold" fill="#4a7ab5" font-family="Menlo, Consolas, monospace">bit_width(100) = 7 bits needed</text>
+<line x1="60" y1="200" x2="700" y2="200" stroke="#999" stroke-width="2"/>
+<line x1="60.0" y1="192" x2="60.0" y2="208" stroke="#888" stroke-width="2"/>
+<text x="60.0" y="226" font-size="12" text-anchor="middle" font-weight="bold" fill="#888" font-family="Menlo, Consolas, monospace">0</text>
+<line x1="206.28571428571428" y1="192" x2="206.28571428571428" y2="208" stroke="#888" stroke-width="2"/>
+<text x="206.28571428571428" y="226" font-size="12" text-anchor="middle" font-weight="bold" fill="#888" font-family="Menlo, Consolas, monospace">32</text>
+<line x1="352.57142857142856" y1="192" x2="352.57142857142856" y2="208" stroke="#2b8a3e" stroke-width="2"/>
+<text x="352.57142857142856" y="226" font-size="12" text-anchor="middle" font-weight="bold" fill="#2b8a3e" font-family="Menlo, Consolas, monospace">64</text>
+<line x1="517.1428571428571" y1="192" x2="517.1428571428571" y2="208" stroke="#222" stroke-width="2"/>
+<text x="517.1428571428571" y="226" font-size="12" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">100</text>
+<line x1="645.1428571428571" y1="192" x2="645.1428571428571" y2="208" stroke="#b08900" stroke-width="2"/>
+<text x="645.1428571428571" y="226" font-size="12" text-anchor="middle" font-weight="bold" fill="#b08900" font-family="Menlo, Consolas, monospace">128</text>
+<path d="M517.1428571428571,180 L354.57142857142856,180" fill="none" stroke="#2b8a3e" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="434.85714285714283" y="172" font-size="12" text-anchor="middle" font-weight="bold" fill="#2b8a3e" font-family="Menlo, Consolas, monospace">bit_floor(100) = 64</text>
+<path d="M517.1428571428571,180 L643.1428571428571,180" fill="none" stroke="#b08900" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="611.1428571428571" y="160" font-size="12" text-anchor="middle" font-weight="bold" fill="#b08900" font-family="Menlo, Consolas, monospace">bit_ceil(100) = 128</text>
+<text x="20" y="268" font-size="12" text-anchor="start" font-weight="normal" fill="#222">has_single_bit(x) is true only for powers of two (64, 128), so it checks a bit_ceil result.</text>
+<text x="20" y="288" font-size="12" text-anchor="start" font-weight="normal" fill="#222">The part 2 queue rounds its capacity with bit_ceil, so  p &amp; (capacity - 1)  replaces  p % capacity.</text>
+<text x="20" y="308" font-size="12" text-anchor="start" font-weight="normal" fill="#555">bit_floor(x) == 1 &lt;&lt; (bit_width(x) - 1) for x &gt; 0.</text>
+</svg>
