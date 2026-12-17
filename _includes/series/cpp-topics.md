@@ -25,8 +25,8 @@ C++20, in reading order. Each group builds on the one before.
 
 **Generic code and compile time**
 
-3. Concepts (coming next)
-4. Three-way comparison (`<=>`)
+3. [Concepts](/blog/cpp-topics/modern-cpp/concepts): named requirements, better errors, and overloading by constraint
+4. Three-way comparison (`<=>`) (coming next)
 5. `consteval`, `constinit`, and constexpr containers
 {: start="3"}
 

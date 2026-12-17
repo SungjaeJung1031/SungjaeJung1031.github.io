@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 370" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="370" fill="#fff"/>
+<text x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">Picking an overload: the more constrained one wins, if the compiler can see it</text>
+<text x="190" y="58" font-size="13" text-anchor="middle" font-weight="bold" fill="#2b8a3e">Named concepts: works</text>
+<rect x="40" y="72" width="300" height="150" rx="8" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<rect x="60" y="92" width="260" height="40" rx="6" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text x="190" y="117" font-size="12" text-anchor="middle" font-weight="bold" fill="#4a7ab5" font-family="Menlo, Consolas, monospace">integral&lt;T&gt;</text>
+<rect x="60" y="160" width="260" height="46" rx="6" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="190" y="180" font-size="12" text-anchor="middle" font-weight="bold" fill="#2b8a3e" font-family="Menlo, Consolas, monospace">signed_integral&lt;T&gt; =</text>
+<text x="190" y="197" font-size="11" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">integral&lt;T&gt; &amp;&amp; is_signed_v&lt;T&gt;</text>
+<path d="M190,158 L190,134" fill="none" stroke="#2b8a3e" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="200" y="150" font-size="10" text-anchor="start" font-weight="normal" fill="#2b8a3e">contains</text>
+<text x="190" y="246" font-size="12" text-anchor="middle" font-weight="bold" fill="#2b8a3e" font-family="Menlo, Consolas, monospace">kind(1)  -&gt; "signed integral"</text>
+<text x="190" y="266" font-size="12" text-anchor="middle" font-weight="bold" fill="#2b8a3e" font-family="Menlo, Consolas, monospace">kind(1u) -&gt; "integral"</text>
+<text x="570" y="58" font-size="13" text-anchor="middle" font-weight="bold" fill="#c92a2a">Same expression written twice: ambiguous</text>
+<rect x="420" y="72" width="300" height="150" rx="8" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<rect x="440" y="92" width="260" height="40" rx="6" fill="#fff" stroke="#c92a2a" stroke-width="1.5"/>
+<text x="570" y="117" font-size="11" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">requires is_integral_v&lt;T&gt;</text>
+<rect x="440" y="160" width="260" height="46" rx="6" fill="#fff" stroke="#c92a2a" stroke-width="1.5"/>
+<text x="570" y="180" font-size="11" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">requires (is_integral_v&lt;T&gt;</text>
+<text x="570" y="197" font-size="11" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">&amp;&amp; is_signed_v&lt;T&gt;)</text>
+<text x="570" y="148" font-size="11" text-anchor="middle" font-weight="bold" fill="#c92a2a">?  no relation seen</text>
+<text x="570" y="246" font-size="12" text-anchor="middle" font-weight="bold" fill="#c92a2a" font-family="Menlo, Consolas, monospace">f(1) -&gt; error: call is ambiguous</text>
+<text x="570" y="266" font-size="11" text-anchor="middle" font-weight="normal" fill="#888">(GCC 13 and Clang 18)</text>
+<text x="20" y="316" font-size="12" text-anchor="start" font-weight="normal" fill="#222">The compiler compares constraints as trees of named concepts. Two copies of the same expression</text>
+<text x="20" y="334" font-size="12" text-anchor="start" font-weight="normal" fill="#222">come from different places in the source, so they count as different atoms and neither overload</text>
+<text x="20" y="352" font-size="12" text-anchor="start" font-weight="normal" fill="#222">is "more constrained". Fix: give each piece a concept name and build bigger concepts from them.</text>
+</svg>
