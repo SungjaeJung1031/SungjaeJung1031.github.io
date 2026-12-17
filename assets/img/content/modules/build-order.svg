@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="300" fill="#fff"/>
+<text x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">Modules add an order to the build: interfaces first</text>
+<rect x="10" y="64" width="160" height="32" rx="4" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text xml:space="preserve" x="90" y="85" font-size="11" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">shapes.cppm</text>
+<rect x="190" y="64" width="160" height="32" rx="4" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text xml:space="preserve" x="270" y="85" font-size="11" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">geometry.cppm</text>
+<rect x="370" y="44" width="160" height="32" rx="4" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text xml:space="preserve" x="450" y="65" font-size="11" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">geometry_impl.cpp</text>
+<rect x="370" y="94" width="160" height="32" rx="4" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text xml:space="preserve" x="450" y="115" font-size="11" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">modules.cpp</text>
+<rect x="570" y="69" width="160" height="32" rx="4" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text xml:space="preserve" x="650" y="90" font-size="11" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">link</text>
+<path d="M172,80 L188,80" fill="none" stroke="#2b8a3e" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M352,76 L368,64" fill="none" stroke="#2b8a3e" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M352,84 L368,106" fill="none" stroke="#2b8a3e" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M532,64 L568,80" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M532,108 L568,90" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="20" y="170" font-size="11" text-anchor="start" font-weight="normal" fill="#222">1. scan: clang-scan-deps reads every source and finds who exports and imports what (P1689 format)</text>
+<text x="20" y="190" font-size="11" text-anchor="start" font-weight="normal" fill="#222">2. build the BMIs in dependency order, then compile the importers in parallel</text>
+<text x="20" y="216" font-size="12" text-anchor="start" font-weight="bold" fill="#2b8a3e">Edit geometry_impl.cpp -&gt; recompile 1 file.</text>
+<text x="20" y="236" font-size="12" text-anchor="start" font-weight="bold" fill="#c92a2a">Edit geometry.cppm -&gt; its BMI changes, so every importer recompiles (like editing a header).</text>
+<text x="20" y="270" font-size="11" text-anchor="start" font-weight="normal" fill="#555">This is why modules need build-system support: CMake 3.28+ (Ninja or Visual Studio generator) and Clang 16+, GCC 14+ or MSVC 17.4+.</text>
+</svg>
