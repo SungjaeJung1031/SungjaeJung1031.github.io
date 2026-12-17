@@ -44,12 +44,12 @@ C++20, in reading order. Each group builds on the one before.
 
 8. [`std::format`](/blog/cpp-topics/modern-cpp/format): type-safe, checked at compile time, and faster than printf
 9. [`std::chrono` calendars and time zones](/blog/cpp-topics/modern-cpp/chrono-calendar): dates that can't lie to you
-10. `std::source_location` (coming next)
+10. [`std::source_location`](/blog/cpp-topics/modern-cpp/source-location): the caller's file and line, without macros
 {: start="8"}
 
 **Coroutines**
 
-11. Coroutines and a hand-written generator
+11. Coroutines and a hand-written generator (coming next)
 {: start="11"}
 
 **Wrap-up**
