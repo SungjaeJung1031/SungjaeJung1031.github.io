@@ -70,7 +70,7 @@ C++23 / C++26 are planned next (`std::expected`, `std::ranges::to`, deducing `th
 {{ include.h | default: '##' }} [C++ techniques and traps](/blog/topics/cpp-techniques/)
 
 Patterns and pitfalls from real codebases, each with a self-checking example.
-(Repository: cpp-tricks, coming soon.)
+([code](https://github.com/SungjaeJung1031/cpp-tricks))
 
 - **X-Macros**: one list that generates an enum, its string conversions, and lookup tables
 - **Template metaprogramming**: traits, SFINAE vs `if constexpr` vs concepts, type lists, CRTP
@@ -88,8 +88,9 @@ What the hardware and the compiler do with your code, measured.
 3. [**Move semantics**](/blog/cpp-topics/performance/move-semantics): `std::move` is a cast, copy
    14 ms vs move 0.02 us, a missing `noexcept` that makes `vector` growth 2.5x slower, and the
    `return std::move` and destructor traps
-4. **The cost of virtual functions** (coming next): how a vtable works, what the indirect call costs,
-   devirtualization with `final`, and CRTP as the compile-time alternative
+4. [**The cost of virtual functions**](/blog/cpp-topics/performance/virtual-functions): how a vtable
+   works, an indirect call under 1 ns, lost inlining up to 15x, shuffled types 6x, and `final`, CRTP and
+   `std::variant` as ways out
 
 {{ include.h | default: '##' }} [Memory management](/blog/topics/memory-allocation/)
 

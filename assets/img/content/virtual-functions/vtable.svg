@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="330" fill="#fff"/>
+<text xml:space="preserve" x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">Each object holds one pointer; each class has one table</text>
+<text xml:space="preserve" x="100" y="56" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">objects</text>
+<text xml:space="preserve" x="370" y="56" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">vtables (one per class, read-only)</text>
+<text xml:space="preserve" x="645" y="56" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">code</text>
+<text xml:space="preserve" x="30" y="80" font-size="11" text-anchor="start" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">Add a{1}</text>
+<rect x="30" y="86" width="70.0" height="28" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text xml:space="preserve" x="65" y="104" font-size="11" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">vptr</text>
+<rect x="100" y="86" width="60.0" height="28" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text xml:space="preserve" x="130" y="104" font-size="11" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">k = 1</text>
+<text xml:space="preserve" x="30" y="150" font-size="11" text-anchor="start" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">Add b{2}</text>
+<rect x="30" y="156" width="70.0" height="28" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text xml:space="preserve" x="65" y="174" font-size="11" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">vptr</text>
+<rect x="100" y="156" width="60.0" height="28" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text xml:space="preserve" x="130" y="174" font-size="11" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">k = 2</text>
+<text xml:space="preserve" x="30" y="240" font-size="11" text-anchor="start" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">Mul m{3}</text>
+<rect x="30" y="246" width="70.0" height="28" rx="3" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text xml:space="preserve" x="65" y="264" font-size="11" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">vptr</text>
+<rect x="100" y="246" width="60.0" height="28" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text xml:space="preserve" x="130" y="264" font-size="11" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">k = 3</text>
+<text xml:space="preserve" x="280" y="74" font-size="10" text-anchor="start" font-weight="normal" fill="#555">vtable for Add</text>
+<rect x="280" y="78" width="180.0" height="28" rx="0" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text xml:space="preserve" x="370" y="96" font-size="11" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">~Add() (two entries)</text>
+<rect x="280" y="106" width="180.0" height="28" rx="0" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text xml:space="preserve" x="370" y="124" font-size="11" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">Add::apply</text>
+<text xml:space="preserve" x="280" y="208" font-size="10" text-anchor="start" font-weight="normal" fill="#555">vtable for Mul</text>
+<rect x="280" y="214" width="180.0" height="28" rx="0" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text xml:space="preserve" x="370" y="232" font-size="11" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">~Mul() (two entries)</text>
+<rect x="280" y="242" width="180.0" height="28" rx="0" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text xml:space="preserve" x="370" y="260" font-size="11" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">Mul::apply</text>
+<path d="M65,114 L65,123 L215,123 L215,90 L276,90" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M65,184 L65,193 L235,193 L235,102 L276,102" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M65,274 L65,283 L215,283 L215,230 L276,230" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="570" y="104" width="150.0" height="32" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text xml:space="preserve" x="645" y="124" font-size="11" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">return x + k;</text>
+<path d="M460,120 L566,120" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="570" y="240" width="150.0" height="32" rx="3" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text xml:space="preserve" x="645" y="260" font-size="11" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">return x * k;</text>
+<path d="M460,256 L566,256" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<text xml:space="preserve" x="20" y="306" font-size="10" text-anchor="start" font-weight="normal" fill="#555">sizeof(Add) is 16: an 8-byte vptr, a 4-byte int and 4 bytes of padding. A plain class with the same int is 4 bytes.</text>
+<text xml:space="preserve" x="20" y="320" font-size="10" text-anchor="start" font-weight="normal" fill="#555">More virtual functions make the vtable longer, not the objects.</text>
+</svg>

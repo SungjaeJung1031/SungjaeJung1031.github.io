@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="320" fill="#fff"/>
+<text xml:space="preserve" x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">One object, one call per array element: ns per element at -O2</text>
+<text xml:space="preserve" x="230" y="44" font-size="10" text-anchor="start" font-weight="bold" fill="#4a7ab5">GCC 13</text>
+<text xml:space="preserve" x="280" y="44" font-size="10" text-anchor="start" font-weight="bold" fill="#2b8a3e">Clang 18</text>
+<text xml:space="preserve" x="220" y="76" font-size="11" text-anchor="end" font-weight="bold" fill="#222">inlined (plain class)</text>
+<rect x="230" y="54" width="92.1" height="15" rx="2" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text xml:space="preserve" x="328.14285714285717" y="66" font-size="10" text-anchor="start" font-weight="bold" fill="#222">0.30 ns</text>
+<rect x="230" y="72" width="27.6" height="15" rx="2" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text xml:space="preserve" x="263.64285714285717" y="84" font-size="10" text-anchor="start" font-weight="bold" fill="#222">0.09 ns</text>
+<text xml:space="preserve" x="220" y="124" font-size="11" text-anchor="end" font-weight="bold" fill="#222">direct call, not inlined</text>
+<rect x="230" y="102" width="141.3" height="15" rx="2" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text xml:space="preserve" x="377.28571428571433" y="114" font-size="10" text-anchor="start" font-weight="bold" fill="#222">0.46 ns</text>
+<rect x="230" y="120" width="190.4" height="15" rx="2" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text xml:space="preserve" x="426.42857142857144" y="132" font-size="10" text-anchor="start" font-weight="bold" fill="#222">0.62 ns</text>
+<text xml:space="preserve" x="220" y="172" font-size="11" text-anchor="end" font-weight="bold" fill="#222">virtual, through Op&amp;</text>
+<rect x="230" y="150" width="380.9" height="15" rx="2" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text xml:space="preserve" x="616.8571428571429" y="162" font-size="10" text-anchor="start" font-weight="bold" fill="#222">1.24 ns</text>
+<rect x="230" y="168" width="408.5" height="15" rx="2" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text xml:space="preserve" x="644.5" y="180" font-size="10" text-anchor="start" font-weight="bold" fill="#222">1.33 ns</text>
+<text xml:space="preserve" x="220" y="220" font-size="11" text-anchor="end" font-weight="bold" fill="#222">virtual, through Add&amp;</text>
+<rect x="230" y="198" width="132.1" height="15" rx="2" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text xml:space="preserve" x="368.07142857142856" y="210" font-size="10" text-anchor="start" font-weight="bold" fill="#222">0.43 ns</text>
+<rect x="230" y="216" width="377.8" height="15" rx="2" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text xml:space="preserve" x="613.7857142857143" y="228" font-size="10" text-anchor="start" font-weight="bold" fill="#222">1.23 ns</text>
+<text xml:space="preserve" x="220" y="268" font-size="11" text-anchor="end" font-weight="bold" fill="#222">final, through FinalAdd&amp;</text>
+<rect x="230" y="246" width="95.2" height="15" rx="2" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text xml:space="preserve" x="331.2142857142857" y="258" font-size="10" text-anchor="start" font-weight="bold" fill="#222">0.31 ns</text>
+<rect x="230" y="264" width="27.6" height="15" rx="2" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text xml:space="preserve" x="263.64285714285717" y="276" font-size="10" text-anchor="start" font-weight="bold" fill="#222">0.09 ns</text>
+<text xml:space="preserve" x="20" y="306" font-size="10" text-anchor="start" font-weight="normal" fill="#555">Clang vectorizes the inlined loop at -O2; GCC 13 inlines it but keeps it scalar.</text>
+</svg>

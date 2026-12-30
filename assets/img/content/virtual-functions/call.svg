@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 214" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="214" fill="#fff"/>
+<text xml:space="preserve" x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">op.apply(x) through an Op&amp;: two loads and an indirect call</text>
+<rect x="20" y="48" width="220.0" height="74" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text xml:space="preserve" x="130" y="68" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">1. load the vptr</text>
+<text xml:space="preserve" x="130" y="90" font-size="11" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">mov  (%rdi), %rax</text>
+<text xml:space="preserve" x="130" y="110" font-size="10" text-anchor="middle" font-weight="normal" fill="#555">from the object</text>
+<path d="M240,85 L266,85" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="270" y="48" width="220.0" height="74" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text xml:space="preserve" x="380" y="68" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">2. load the entry</text>
+<text xml:space="preserve" x="380" y="90" font-size="11" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">0x10(%rax)</text>
+<text xml:space="preserve" x="380" y="110" font-size="10" text-anchor="middle" font-weight="normal" fill="#555">from the vtable</text>
+<path d="M490,85 L516,85" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="520" y="48" width="220.0" height="74" rx="3" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5"/>
+<text xml:space="preserve" x="630" y="68" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">3. jump there</text>
+<text xml:space="preserve" x="630" y="90" font-size="11" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">call *...</text>
+<text xml:space="preserve" x="630" y="110" font-size="10" text-anchor="middle" font-weight="normal" fill="#555">target known only now</text>
+<text xml:space="preserve" x="20" y="152" font-size="11" text-anchor="start" font-weight="normal" fill="#222">The CPU guesses the target of step 3 and runs ahead. A right guess hides most of the cost; a wrong one throws the work away.</text>
+<text xml:space="preserve" x="20" y="176" font-size="11" text-anchor="start" font-weight="normal" fill="#222">The compiler usually can't tell which body will run, so it can't replace the call with it. That blocks every</text>
+<text xml:space="preserve" x="20" y="192" font-size="11" text-anchor="start" font-weight="normal" fill="#222">optimization that needs to see inside: vectorizing the loop, folding constants, removing dead work.</text>
+</svg>
