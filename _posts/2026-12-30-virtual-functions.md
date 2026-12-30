@@ -41,7 +41,7 @@ For every class with virtual functions, the compiler writes one table of functio
 
 <img src="{{ '/assets/img/content/virtual-functions/vtable.svg' | relative_url }}" alt="Objects a and b of class Add both hold a vptr to the single vtable for Add, whose apply entry points to the code return x + k. Object m of class Mul points to the vtable for Mul, whose apply entry points to return x * k" style="width:100%; max-width:760px;" />
 
-The test checks both halves of that. `PlainAdd` is the same class without the virtual function:
+The first thing to notice is the size. `PlainAdd` is the same class without the virtual function:
 
 ```cpp
 struct PlainAdd {
@@ -51,7 +51,21 @@ struct PlainAdd {
 
 static_assert(sizeof(PlainAdd) == 4);   // just the int
 static_assert(sizeof(Add) == 16);       // 8-byte vptr + int + padding
+```
 
+<img src="{{ '/assets/img/content/virtual-functions/layout.svg' | relative_url }}" alt="PlainAdd is 4 bytes, just the int k. Add is 16 bytes: an 8-byte vptr at offset 0, the 4-byte int at offset 8 and 4 bytes of padding at offset 12. With 12-byte objects, the second vptr in an array would start at address 12, which isn't a multiple of 8. With 16-byte objects it starts at 16" style="width:100%; max-width:760px;" />
+
+- **`PlainAdd` is 4 bytes: just the `int`.** Ordinary member functions take no space in the object.
+  The code of `apply` exists once in the program, not once per object.
+- **`Add` is 16 bytes**: an 8-byte vptr, the 4-byte `int`, and 4 bytes of **padding** that hold nothing.
+
+The padding is there because of **alignment**. On x86-64 the compiler places an 8-byte pointer at an
+address that is a multiple of 8. If `Add` were 12 bytes, the second object in an array would start at
+byte 12, and so would its vptr. Rounding the size up to 16 keeps every vptr in the array aligned.
+
+The other half of the picture is that the vtable is shared:
+
+```cpp
 const Add a(1), b(2);
 const Mul m(3);
 CHECK(vptr(a) == vptr(b));   // one vtable per class, shared by its objects
@@ -61,23 +75,36 @@ CHECK(vptr(a) != vptr(m));
 (`vptr()` reads the first word of the object. The standard doesn't say how virtual functions are
 implemented; this is the ABI that GCC and Clang use on Linux.)
 
-So there's a cost in **size**: 8 bytes per object, however many virtual functions the class has.
-For a large object that's nothing. For a 4-byte one it's 4x the memory, and 4x fewer objects per
-[cache line]({{ '/blog/cpp-topics/performance/cache-locality' | relative_url }}).
+So there's a cost in **size**: 8 bytes for the vptr, plus any padding it causes, however many virtual
+functions the class has. For a large object that's nothing. For this one it's 4x: a million of them
+take 16 MB instead of 4 MB, and a 64-byte
+[cache line]({{ '/blog/cpp-topics/performance/cache-locality' | relative_url }}) holds 4 objects
+instead of 16.
 
 ## What a virtual call does
 
 <img src="{{ '/assets/img/content/virtual-functions/call.svg' | relative_url }}" alt="Calling op.apply(x) through an Op reference takes three steps: load the vptr from the object, load the function's entry from the vtable, and jump to that address, which is known only at that moment. The CPU can predict the target, but the compiler usually can't tell which body will run, so it can't inline it" style="width:100%; max-width:760px;" />
 
-This is the inner loop of `total += op.apply(x)`, compiled by GCC with `op` as an `Op&`:
+Here is a function that calls `apply` on every element of an array and adds up the results. The
+benchmark below times this loop:
+
+```cpp
+int sum(const Op& op, const std::vector<int>& v) {
+  int total = 0;
+  for (int x : v) total += op.apply(x);   // one virtual call per element
+  return total;
+}
+```
+
+GCC compiles the loop body, `total += op.apply(x)`, to this:
 
 ```text
 mov    0x0(%rbp),%rax      # 1. load the vptr from the object
-mov    (%rbx),%esi         #    x
-mov    %rbp,%rdi           #    this
-add    $0x4,%rbx
+mov    (%rbx),%esi         #    argument: x, the current element
+mov    %rbp,%rdi           #    argument: this, the address of op
+add    $0x4,%rbx           #    move on to the next element
 call   *0x10(%rax)         # 2 + 3. load the entry from the vtable, and call it
-add    %eax,%r12d
+add    %eax,%r12d          #    total += the result
 ```
 
 Two extra loads, which almost always hit the L1 cache, and an indirect call. Modern CPUs predict
@@ -85,7 +112,19 @@ where an indirect call goes, so when it keeps going to the same place the wait i
 
 ## Cost 1: the call itself is small, the lost inlining isn't
 
-The benchmark calls `apply` once per element of a 4,096-`int` array, on one object, in five ways:
+The benchmark (`bench_virtual.cpp`) runs that loop with five kinds of `op`. Each one computes the same
+`x + k`; only the way `apply` is called changes:
+
+1. **Plain class**: `PlainAdd`, no virtual function, so the compiler can inline `apply`.
+2. **Direct call**: the same class with `[[gnu::noinline]]` on `apply`. This is an ordinary function call.
+3. **Virtual, through `Op&`**: an `Add` object, but the loop only knows it's some `Op`.
+4. **Virtual, through `Add&`**: the same object, and the loop knows it's an `Add` or something derived
+   from it.
+5. **`final` class**: like `Add`, but nothing can derive from it.
+
+One measurement is 500 passes over an array of 4,096 `int`s, which fits in the L1 cache, so memory
+speed doesn't matter. The time is divided by the 2,048,000 calls. The program keeps the fastest of 30
+measurements, and the table shows the median of three runs of the program.
 
 <img src="{{ '/assets/img/content/virtual-functions/one-object.svg' | relative_url }}" alt="Nanoseconds per element with GCC and Clang. Inlined plain class: 0.30 and 0.09. Direct call that is not inlined: 0.46 and 0.62. Virtual through Op reference: 1.24 and 1.33. Virtual through Add reference: 0.43 and 1.23. Final class: 0.31 and 0.09" style="width:100%; max-width:760px;" />
 
@@ -97,9 +136,9 @@ The benchmark calls `apply` once per element of a 4,096-`int` array, on one obje
 | virtual, through `Add&` | 0.43 ns | 1.23 ns |
 | `final` class, through `FinalAdd&` | 0.31 ns | 0.09 ns |
 
-- **A virtual call costs about 0.7 to 0.8 ns more than a direct call.** If the function does 50 ns
+- **A virtual call costs about 0.7 to 0.8 ns more than a direct call** (row 3 minus row 2). If the function does 50 ns
   of work, you won't be able to measure it.
-- **Not inlining costs more.** Compared with the inlined version, the virtual one is 4x slower with
+- **Not inlining costs more** (row 3 divided by row 1). Compared with the inlined version, the virtual one is 4x slower with
   GCC and 15x slower with Clang. Once Clang can see that the body is `x + k`, it turns the loop
   into SIMD instructions that add eight elements per iteration. It can't do that through an
   unknown function.
