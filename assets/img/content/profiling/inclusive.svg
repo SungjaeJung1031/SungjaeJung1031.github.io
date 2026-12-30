@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="300" fill="#fff"/>
+<text xml:space="preserve" x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">Exclusive and inclusive time, version 1</text>
+<text xml:space="preserve" x="20" y="50" font-size="11" text-anchor="start" font-weight="bold" fill="#c92a2a">exclusive: in the function itself</text>
+<text xml:space="preserve" x="260" y="50" font-size="11" text-anchor="start" font-weight="bold" fill="#4a7ab5">inclusive: the function and everything it calls</text>
+<text xml:space="preserve" x="20" y="73" font-size="11" text-anchor="start" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">report_with_hash</text>
+<rect x="290" y="60" width="386.1" height="18" rx="2" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text xml:space="preserve" x="684.0999999999999" y="73" font-size="10" text-anchor="start" font-weight="bold" fill="#222">99% / 0%</text>
+<text xml:space="preserve" x="42" y="99" font-size="11" text-anchor="start" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">parse_with_stream</text>
+<rect x="290" y="86" width="249.6" height="18" rx="2" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<rect x="290" y="86" width="7.8" height="18" rx="2" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5"/>
+<text xml:space="preserve" x="547.6" y="99" font-size="10" text-anchor="start" font-weight="bold" fill="#222">64% / 2%</text>
+<text xml:space="preserve" x="64" y="125" font-size="11" text-anchor="start" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">read the number</text>
+<rect x="290" y="112" width="81.9" height="18" rx="2" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<rect x="290" y="112" width="15.6" height="18" rx="2" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5"/>
+<text xml:space="preserve" x="379.9" y="125" font-size="10" text-anchor="start" font-weight="bold" fill="#222">21% / 4%</text>
+<text xml:space="preserve" x="64" y="151" font-size="11" text-anchor="start" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">set up the stream</text>
+<rect x="290" y="138" width="46.8" height="18" rx="2" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<rect x="290" y="138" width="3.9" height="18" rx="2" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5"/>
+<text xml:space="preserve" x="344.8" y="151" font-size="10" text-anchor="start" font-weight="bold" fill="#222">12% / 1%</text>
+<text xml:space="preserve" x="64" y="177" font-size="11" text-anchor="start" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">getline</text>
+<rect x="290" y="164" width="27.3" height="18" rx="2" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<rect x="290" y="164" width="15.6" height="18" rx="2" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5"/>
+<text xml:space="preserve" x="325.3" y="177" font-size="10" text-anchor="start" font-weight="bold" fill="#222">7% / 4%</text>
+<text xml:space="preserve" x="64" y="202" font-size="11" text-anchor="start" font-weight="normal" fill="#555">... and many small ones</text>
+<text xml:space="preserve" x="42" y="229" font-size="11" text-anchor="start" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">find_by_hash</text>
+<rect x="290" y="216" width="136.5" height="18" rx="2" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<rect x="290" y="216" width="113.1" height="18" rx="2" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5"/>
+<text xml:space="preserve" x="434.5" y="229" font-size="10" text-anchor="start" font-weight="bold" fill="#222">35% / 29%</text>
+<text xml:space="preserve" x="20" y="262" font-size="10" text-anchor="start" font-weight="normal" fill="#555">Sorted by exclusive time, parse_with_stream is near the bottom: its own code is 2%. Its cost is spread over dozens of</text>
+<text xml:space="preserve" x="20" y="276" font-size="10" text-anchor="start" font-weight="normal" fill="#555">library functions, none of them large. Sorted by inclusive time, it is the first of our functions with something to fix.</text>
+</svg>

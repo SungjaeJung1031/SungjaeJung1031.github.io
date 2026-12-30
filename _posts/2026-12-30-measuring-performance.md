@@ -131,13 +131,9 @@ conclusion changes with it. Always measure the build you ship.
 
 New posts use the method above. Tables in older posts differ in some details:
 
-- **Compilers and flags.** GCC 13 and Clang 18 at `-O2`, unless a post says otherwise. The thread pool
-  benchmarks use `-O3`, and not for a special reason: that repository keeps CMake's default for
-  `CMAKE_BUILD_TYPE=Release`, which is `-O3 -DNDEBUG` with GCC and Clang. The other repositories set
-  `-O2` themselves. It makes no visible difference here. Rebuilt both ways and run three times on the 2-vCPU
-  VM, the lock-free pool took 814 to 895 µs per batch of empty tasks with `-O2` and 835 to 864 µs with
-  `-O3`. Most of that time goes to allocation, atomics and waking threads, which `-O3` can't make
-  faster.
+- **Compilers and flags.** GCC 13 and Clang 18 at `-O2`, the usual level for a release build. `-O3` does
+  everything `-O2` does, plus more aggressive loop optimization, vectorization and function cloning.
+  That can make code faster, or only bigger. The thread pool tables were measured at `-O3`.
 - **Machines.** Cloud VMs with Intel Xeon CPUs. The posts up to December 17 that name their machine used
   one with 4 vCPUs at 2.3 GHz. This page and the virtual functions post used one with 2 vCPUs at 2.1 GHz. Don't
   compare nanoseconds between posts; compare rows within a table.
@@ -163,8 +159,9 @@ New posts use the method above. Tables in older posts differ in some details:
   | a virtual call | 0.1% (10 ms) | 15x | 9 ms |
   | a slow lookup | 50% (5 s) | 2x | 2.5 s |
 
-  The 15x result looks better in a table, and nobody would notice it. So profile the program first (with
-  `perf`, `gprofng` or VTune) to find where the time goes, then benchmark that part.
+  The 15x result looks better in a table, and nobody would notice it. So profile the program first to find
+  where the time goes, then benchmark that part. The next post,
+  [profiling with gprofng]({{ '/blog/cpp-topics/performance/profiling' | relative_url }}), does that.
 
 ## Quick review
 

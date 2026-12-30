@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 196" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="196" fill="#fff"/>
+<text xml:space="preserve" x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">The loop: record, find, fix one thing, record again</text>
+<rect x="20" y="48" width="156.0" height="56" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text xml:space="preserve" x="98" y="70" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">1. build</text>
+<text xml:space="preserve" x="98" y="91" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">-O2 -g</text>
+<path d="M176,76 L202,76" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="206" y="48" width="156.0" height="56" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text xml:space="preserve" x="284" y="70" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">2. record</text>
+<text xml:space="preserve" x="284" y="91" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">gprofng collect app</text>
+<path d="M362,76 L388,76" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="392" y="48" width="156.0" height="56" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text xml:space="preserve" x="470" y="70" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">3. find</text>
+<text xml:space="preserve" x="470" y="91" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">gprofng display text</text>
+<path d="M548,76 L574,76" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="578" y="48" width="156.0" height="56" rx="3" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text xml:space="preserve" x="656" y="70" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">4. fix one thing</text>
+<text xml:space="preserve" x="656" y="91" font-size="10" text-anchor="middle" font-weight="normal" fill="#222">and measure it</text>
+<path d="M656,104 L656,134 L98,134 L98,108" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<text xml:space="preserve" x="377" y="128" font-size="10" text-anchor="middle" font-weight="normal" fill="#555">repeat until the profile has nothing worth fixing</text>
+<text xml:space="preserve" x="20" y="164" font-size="10" text-anchor="start" font-weight="normal" fill="#555">Every 0.1 s (or 0.01 s) of CPU time, the profiler interrupts the program and notes which function is running and who</text>
+<text xml:space="preserve" x="20" y="178" font-size="10" text-anchor="start" font-weight="normal" fill="#555">called it. A function seen in 64% of the notes used about 64% of the time. Nothing in the source code has to change.</text>
+</svg>

@@ -85,6 +85,8 @@ How to measure, and what the measurements show.
 
 - [**Measuring performance**](/blog/cpp-topics/performance/measuring): how a 1 ns call is timed, four rules for
   numbers you can trust, and how to read the tables on this blog
+- [**Profiling with gprofng**](/blog/cpp-topics/performance/profiling): finding the slow part of a program, from
+  2,068 ms to 28 ms in two steps
 
 **What the hardware and the compiler do**
 
