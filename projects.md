@@ -39,7 +39,7 @@ items:
     description: >-
       Kalman filters and tracking on real automotive radar data from the public nuScenes dataset. The
       first part follows the car ahead with a one-dimensional filter, the second tracks its position and
-      velocity with an Extended Kalman Filter. Next are several radars, and many cars at once.
+      velocity with an Extended Kalman Filter, and the third combines five radars. Next: many cars at once.
     links:
       - name: Code
         url: https://github.com/SungjaeJung1031/sensor-fusion
@@ -47,6 +47,8 @@ items:
         url: /blog/scientific-computing/kalman-filter-1d
       - name: "Part 2: EKF"
         url: /blog/scientific-computing/kalman-filter-radar
+      - name: "Part 3: five radars"
+        url: /blog/scientific-computing/kalman-filter-five-radars
 ---
 
 Projects around modern C++, performance, and state estimation.

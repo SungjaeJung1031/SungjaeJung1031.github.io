@@ -14,8 +14,8 @@ step (memory layout, SIMD, multithreading) with before/after measurements for ea
      and speed of the car ahead, how to choose the noise values, and what a filter can't fix
   2. [**Tracking a car with one radar**](/blog/scientific-computing/kalman-filter-radar): range, angle and
      Doppler in an Extended Kalman Filter, and why the own turn matters
-  3. **Combining five radars** (planned): coordinate frames, different measurement times, and the
-     motion of your own car
+  3. [**Combining five radars**](/blog/scientific-computing/kalman-filter-five-radars): mounting places,
+     different measurement times, and wrong Doppler values
   4. **Many cars at once** (planned): which measurement belongs to which car, starting and ending tracks
 - **Sampling methods for Monte Carlo** (planned): naive random sampling, Latin hypercube sampling,
   quasi-Monte Carlo with low-discrepancy sequences, and importance sampling, compared on the same

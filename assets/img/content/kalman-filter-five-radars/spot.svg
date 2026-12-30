@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 236" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="236" fill="#fff"/>
+<text xml:space="preserve" x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">The radar never sees the center</text>
+<rect x="69.0" y="92.0" width="122" height="56" rx="4" fill="#f3f4f6" stroke="#222" stroke-width="1.6"/>
+<path d="M19.1,135.6 L95.3,124.9" stroke="#eb6834" stroke-width="2"/>
+<circle cx="95.3" cy="124.9" r="5" fill="#eb6834"/>
+<path d="M125,120 h10 M130,115 v10" stroke="#2a78d6" stroke-width="2"/>
+<text xml:space="preserve" x="130" y="56" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">ahead: the front</text>
+<text xml:space="preserve" x="165.0" y="106.0" font-size="9" text-anchor="start" font-weight="normal" fill="#222"></text>
+<rect x="319.0" y="92.0" width="122" height="56" rx="4" fill="#f3f4f6" stroke="#222" stroke-width="1.6"/>
+<path d="M380.0,194.0 L380.0,134.0" stroke="#eb6834" stroke-width="2"/>
+<circle cx="380.0" cy="134.0" r="5" fill="#eb6834"/>
+<path d="M375,120 h10 M380,115 v10" stroke="#2a78d6" stroke-width="2"/>
+<text xml:space="preserve" x="380" y="56" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">beside: the side</text>
+<text xml:space="preserve" x="415.0" y="106.0" font-size="9" text-anchor="start" font-weight="normal" fill="#222"></text>
+<rect x="569.0" y="92.0" width="122" height="56" rx="4" fill="#f3f4f6" stroke="#222" stroke-width="1.6"/>
+<path d="M740.9,135.6 L664.7,124.9" stroke="#eb6834" stroke-width="2"/>
+<circle cx="664.7" cy="124.9" r="5" fill="#eb6834"/>
+<path d="M625,120 h10 M630,115 v10" stroke="#2a78d6" stroke-width="2"/>
+<text xml:space="preserve" x="630" y="56" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">behind: the back</text>
+<text xml:space="preserve" x="665.0" y="106.0" font-size="9" text-anchor="start" font-weight="normal" fill="#222"></text>
+<circle cx="29.0" cy="212.0" r="4" fill="#eb6834"/>
+<text xml:space="preserve" x="40" y="216" font-size="11" text-anchor="start" font-weight="normal" fill="#222">reflection</text>
+<path d="M124,212 h10 M129,207 v10" stroke="#2a78d6" stroke-width="2"/>
+<text xml:space="preserve" x="142" y="216" font-size="11" text-anchor="start" font-weight="normal" fill="#222">center, which the filter estimates. On average, the reflection is 1.4 m closer to the radar.</text>
+</svg>
