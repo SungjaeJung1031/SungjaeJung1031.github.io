@@ -131,7 +131,7 @@ conclusion changes with it. Always measure the build you ship.
 
 New posts use the method above. Tables in older posts differ in some details:
 
-- **Compilers and flags.** GCC 13 and Clang 18 at `-O2`, the usual level for a release build. `-O3` does
+- **Compilers and flags.** GCC 13 and Clang 18 at `-O2`. Release builds commonly use `-O2` or `-O3`. `-O3` does
   everything `-O2` does, plus more aggressive loop optimization, vectorization and function cloning.
   That can make code faster, or only bigger. The thread pool tables were measured at `-O3`.
 - **Machines.** Cloud VMs with Intel Xeon CPUs. The posts up to December 17 that name their machine used

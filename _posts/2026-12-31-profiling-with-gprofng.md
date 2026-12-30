@@ -57,8 +57,30 @@ It takes **2,068 ms**. Before reading on, guess: is it the parsing or the lookup
 g++ -std=c++20 -O2 -g -Icommon performance/profiling/sales_report.cpp -o sales_report
 ```
 
-`-g` adds the names and line numbers that the profiler shows. It doesn't slow the program down. Keep
-`-O2`: a profile of an unoptimized build shows you problems that the compiler would have removed.
+`-g` adds the names and line numbers that the profiler shows. It doesn't slow the program down: with GCC
+13, this file compiles to the same instructions with and without it.
+
+Why `-O2` and not `-O1` or `-O3`? Because it's what this program is built with. The rule is to **profile
+with the flags you release with**, and both `-O2` and `-O3` are common. Linux distributions build most
+packages with `-O2`. CMake's Release build uses `-O3`, and so does much numerical code. `-O3` optimizes
+loops harder and makes the code bigger, so it isn't always faster. `-O1` is rarely what anyone ships. A
+profile of another build describes a program nobody runs.
+
+Here's what the level does to this one:
+
+| | `-O0` | `-O1` | `-O2` | `-O3` |
+|---|---|---|---|---|
+| version 0 | 26,619 ms | 2,388 ms | 2,254 ms | 2,437 ms |
+| version 1 | 194 ms | 90 ms | 93 ms | 97 ms |
+| version 2 | 140 ms | 31 ms | 31 ms | 29 ms |
+
+*Time for one report, so lower is better: the fastest of seven runs, in a separate session from the numbers
+in the rest of the post. [How it's measured]({{ '/blog/cpp-topics/performance/measuring' | relative_url }}).*
+
+`-O1`, `-O2` and `-O3` are the same here, give or take the noise. Most of the time goes to the C and C++
+libraries, which are already compiled. That isn't a rule: in a loop over an array, `-O3` can make a real
+difference. `-O0` is the one to avoid. It's up to 12x slower, and it also points at the wrong function. In
+version 1 it puts `find_by_hash` first with 40% and the parsing second with 37%. At `-O2` the parsing is 64%.
 
 ## Step 2: record
 
@@ -411,8 +433,9 @@ cost may be one operation spread over many functions, as with `istringstream` he
 stretch of code ran. An instruction count is how many instructions that adds up to: the count times
 the size of the block. Neither is time.
 
-**Why profile an optimized build?** The compiler removes much of what looks slow at `-O0`. Use `-O2 -g`:
-the debug information doesn't change the generated code.
+**Which optimization level should you profile?** The one you ship, plus `-g`: `-O2` or `-O3`,
+whichever your release build uses. `-O0` measures work that the optimizer would have removed, and it
+can put the wrong function at the top. The debug information doesn't change the generated code.
 
 **How do you know a fix worked?** Change one thing, time the program again without the profiler, and compare
 with what the profile predicted.
