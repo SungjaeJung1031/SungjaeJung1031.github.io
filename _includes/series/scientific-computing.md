@@ -8,8 +8,14 @@ step (memory layout, SIMD, multithreading) with before/after measurements for ea
 - [**Hidden Markov Models in log space**](/blog/scientific-computing/hmm-lib): the forward-backward
   algorithm, why naive probabilities underflow, and the log-sum-exp trick.
   ([code](https://github.com/SungjaeJung1031/hmm-lib))
-- **Sensor fusion with Kalman filters** (planned): an Extended Kalman Filter fusing synthetic radar
-  and lidar measurements to track multiple targets.
+- **Sensor fusion on real radar data**, a series using the public nuScenes dataset
+  ([code](https://github.com/SungjaeJung1031/sensor-fusion)):
+  1. [**The Kalman filter in one dimension**](/blog/scientific-computing/kalman-filter-1d): the distance
+     and speed of the car ahead, how to choose the noise values, and what a filter can't fix
+  2. **Tracking a car with one radar** (planned): range, angle and Doppler in an Extended Kalman Filter
+  3. **Combining five radars** (planned): coordinate frames, different measurement times, and the
+     motion of your own car
+  4. **Many cars at once** (planned): which measurement belongs to which car, starting and ending tracks
 - **Sampling methods for Monte Carlo** (planned): naive random sampling, Latin hypercube sampling,
   quasi-Monte Carlo with low-discrepancy sequences, and importance sampling, compared on the same
   integrals, with interactive JavaScript demos that show how each method places its samples.

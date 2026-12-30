@@ -34,11 +34,17 @@ items:
       sequences, and importance sampling. Each method gets the same test integrals, convergence
       plots of error against sample count, an interactive JavaScript demo of how it places its
       samples, and a note on when it pays off.
-  - title: Kalman filter / sensor fusion
-    status: Planned
+  - title: sensor-fusion
+    status: C++20 · in progress
     description: >-
-      An Extended Kalman Filter that fuses synthetic radar and lidar measurements to track multiple
-      targets, with visualizations of estimation error.
+      Kalman filters and tracking on real automotive radar data from the public nuScenes dataset. The
+      first part follows the car ahead with a one-dimensional filter. Next are an Extended Kalman Filter,
+      several radars, and many cars at once.
+    links:
+      - name: Code
+        url: https://github.com/SungjaeJung1031/sensor-fusion
+      - name: Blog post
+        url: /blog/scientific-computing/kalman-filter-1d
 ---
 
 Projects around modern C++, performance, and state estimation.
