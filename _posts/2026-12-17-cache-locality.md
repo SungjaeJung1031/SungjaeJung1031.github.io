@@ -44,6 +44,8 @@ for (std::size_t i = 0; i < steps; ++i) p = p->next;
 
 <img src="{{ '/assets/img/content/cache-locality/latency.svg' | relative_url }}" alt="Nanoseconds per load against working-set size on a log scale. In random order: 1.3 ns up to 32 KiB (L1), about 5 ns up to 1 MiB (L2), about 80 ns from 4 to 64 MiB (L3), about 180 to 200 ns from 128 MiB (DRAM). In address order the same walk stays under 7 ns at every size because the prefetcher fetches lines early" style="width:100%; max-width:760px;" />
 
+*Time per load, so lower is better. Compare the two columns in a row. [How it's measured]({{ '/blog/cpp-topics/performance/measuring' | relative_url }}).*
+
 | working set | random order | in address order |
 |---|---|---|
 | 32 KiB (fits L1) | 1.3 ns | 1.3 ns |
@@ -100,6 +102,8 @@ scattered.sort();   // relinks the nodes; their addresses don't change
 ```
 
 <img src="{{ '/assets/img/content/cache-locality/containers.svg' | relative_url }}" alt="Summing 4 million ints: vector 1.12 ms, list with nodes in order 13.36 ms, the same list after sort 437 ms" style="width:100%; max-width:760px;" />
+
+*Time for one pass over all 4 million elements. [How it's measured]({{ '/blog/cpp-topics/performance/measuring' | relative_url }}).*
 
 | sum 4M ints | time |
 |---|---|

@@ -312,7 +312,7 @@ happens.
 This guarantee isn't free. On x86, `seq_cst` loads, relaxed stores and release stores are all a
 plain `mov`, but a `seq_cst` **store** becomes an `xchg`, which drains the store buffer. In a
 tight single-thread loop on the same VM, a release store took about 0.7 ns and a `seq_cst` store
-about 6.5 ns. Read-modify-write operations like `fetch_add` were about 6.5 ns in every order,
+about 6.5 ns ([how it's measured]({{ '/blog/cpp-topics/performance/measuring' | relative_url }})). Read-modify-write operations like `fetch_add` were about 6.5 ns in every order,
 because on x86 they always use a `lock` prefix. On ARM the gaps are different, but `seq_cst` is
 never cheaper.
 

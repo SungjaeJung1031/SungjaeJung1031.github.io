@@ -27,6 +27,8 @@ pointer and leaves the source empty.
 
 <img src="{{ '/assets/img/content/move-semantics/copy-vs-move.svg' | relative_url }}" alt="Copying a vector of strings allocates a new buffer and copies every string: 14 ms for a million 48-character strings. Moving it copies the three pointers of the handle into the new vector and sets the old one to null and zero: 0.02 microseconds" style="width:100%; max-width:760px;" />
 
+*Time for one copy or one move of the whole vector. Note the units: ms against us. [How it's measured]({{ '/blog/cpp-topics/performance/measuring' | relative_url }}).*
+
 | a `vector` of 1M strings (48 chars) | GCC | Clang |
 |---|---|---|
 | copy | 14.3 ms | 13.7 ms |
@@ -83,6 +85,8 @@ struct Str {
   Str(Str&& o) noexcept(kNoexcept) : s(std::move(o.s)) {}   // the only difference
 };
 ```
+
+*Time to push all one million strings. Compare the rows. [How it's measured]({{ '/blog/cpp-topics/performance/measuring' | relative_url }}).*
 
 | push 1M 48-char strings | GCC | Clang |
 |---|---|---|

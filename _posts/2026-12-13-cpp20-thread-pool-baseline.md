@@ -192,7 +192,8 @@ runs the whole suite with GCC and Clang under Release, AddressSanitizer, and Thr
 ## Results
 
 1,000 tasks per batch, each doing `N` iterations of a small xorshift loop, on a 4-vCPU cloud VM
-(median of 3):
+(median of 3). The times are for the whole batch, so lower is better
+([how it's measured]({{ '/blog/cpp-topics/performance/measuring' | relative_url }})):
 
 | Work per task (N) | Serial | Baseline pool | `std::async` |
 |---:|---:|---:|---:|

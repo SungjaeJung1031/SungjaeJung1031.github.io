@@ -125,6 +125,7 @@ The benchmark (`bench_virtual.cpp`) runs that loop with five kinds of `op`. Each
 One measurement is 500 passes over an array of 4,096 `int`s, which fits in the L1 cache, so memory
 speed doesn't matter. The time is divided by the 2,048,000 calls. The program keeps the fastest of 30
 measurements, and the table shows the median of three runs of the program.
+[Measuring performance]({{ '/blog/cpp-topics/performance/measuring' | relative_url }}) explains why.
 
 <img src="{{ '/assets/img/content/virtual-functions/one-object.svg' | relative_url }}" alt="Nanoseconds per element with GCC and Clang. Inlined plain class: 0.30 and 0.09. Direct call that is not inlined: 0.46 and 0.62. Virtual through Op reference: 1.24 and 1.33. Virtual through Add reference: 0.43 and 1.23. Final class: 0.31 and 0.09" style="width:100%; max-width:760px;" />
 
@@ -158,6 +159,8 @@ for (const auto& op : ops) total += op->apply(i++);
 ```
 
 <img src="{{ '/assets/img/content/virtual-functions/mixed.svg' | relative_url }}" alt="Nanoseconds per object with GCC and Clang. Virtual grouped by type: 1.43 and 1.57. Virtual shuffled: 8.48 and 8.69. std::variant grouped: 0.53 and 0.57. std::variant shuffled: 5.77 and 7.24. One vector per type: 0.14 and 0.13" style="width:100%; max-width:760px;" />
+
+*Time per object. Compare "grouped" with "shuffled": the calls are the same, only their order changes. [How it's measured]({{ '/blog/cpp-topics/performance/measuring' | relative_url }}).*
 
 | 65,536 objects, 4 types | GCC 13 | Clang 18 |
 |---|---|---|

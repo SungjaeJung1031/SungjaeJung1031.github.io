@@ -221,6 +221,7 @@ the same problem with `this`.
 `Generator`. With Clang 18 at `-O2` the generator is as fast as the loop: Clang inlined the
 coroutine and removed the heap allocation (**HALO**, heap allocation elision). GCC 13 kept the
 frame and a `resume()` call per element, about 1.7 ns per element against 0.23 ns for the loop.
+([How it's measured]({{ '/blog/cpp-topics/performance/measuring' | relative_url }}).)
 
 So a generator is a good fit for code where each element does real work, such as a parser, a tree
 walk, or a paged reader. For the innermost loop of numeric code, measure on your compiler first.

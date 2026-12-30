@@ -29,7 +29,8 @@ struct Padded {                                   // a and b are 64 bytes apart
 // thread 2: 100M times  s.b.fetch_add(1, std::memory_order_relaxed);
 ```
 
-Results on a 4-vCPU Intel Xeon VM (GCC 13, `-O2`, three runs each):
+Results on a 4-vCPU Intel Xeon VM (GCC 13, `-O2`, three runs each; lower is better,
+[how it's measured]({{ '/blog/cpp-topics/performance/measuring' | relative_url }})):
 
 | Layout | `sizeof` | Distance between `a` and `b` | Time |
 |---|---:|---:|---:|

@@ -79,7 +79,14 @@ Patterns and pitfalls from real codebases, each with a self-checking example.
 
 {{ include.h | default: '##' }} [Performance fundamentals](/blog/topics/performance/)
 
-What the hardware and the compiler do with your code, measured.
+How to measure, and what the measurements show.
+
+**Measure first**
+
+- [**Measuring performance**](/blog/cpp-topics/performance/measuring): how a 1 ns call is timed, four rules for
+  numbers you can trust, and how to read the tables on this blog
+
+**What the hardware and the compiler do**
 
 1. [**Cache locality**](/blog/cpp-topics/performance/cache-locality): cache lines, a load that costs
    1.3 ns or 200 ns, row vs column order (18x), `vector` vs `list` (up to 390x), AoS vs SoA

@@ -447,7 +447,8 @@ ThreadSanitizer, which understands `std::atomic` orderings and flags missing syn
 Pool benchmark, 1,000 tasks per batch on a 4-vCPU VM (median of 3). `N` is how much work each
 task does: `N` iterations of a small xorshift loop, the same as in
 [part 1](/blog/cpp-topics/thread-pool/baseline#results). `N = 0` is an empty task, so the time is
-pure scheduling overhead; `N = 100` is about 0.2 µs of work; `N = 10,000` is about 21 µs:
+pure scheduling overhead; `N = 100` is about 0.2 µs of work; `N = 10,000` is about 21 µs. The times are for the whole
+batch, so lower is better ([how it's measured]({{ '/blog/cpp-topics/performance/measuring' | relative_url }})):
 
 | Work per task (N) | Mutex pool | Lock-free pool | Lock-free, no spinning |
 |---:|---:|---:|---:|

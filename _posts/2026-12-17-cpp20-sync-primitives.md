@@ -59,7 +59,8 @@ and counting down past zero is undefined behavior.
 
 The `start` latch exists so that benchmark threads begin their work together instead of one by one
 as they're created. The repository measures how far apart the first and last thread actually
-start (`bench_start_skew.cpp`):
+start (`bench_start_skew.cpp`). Lower is better: 0 would be a perfect simultaneous start
+([how it's measured]({{ '/blog/cpp-topics/performance/measuring' | relative_url }})):
 
 <img src="{{ '/assets/img/content/sync/skew.svg' | relative_url }}" alt="Bar chart of start skew: 4 threads about 45 microseconds without a gate and 23 with a latch gate; 8 threads about 130 without and 51 with" style="width:100%; max-width:760px;" />
 

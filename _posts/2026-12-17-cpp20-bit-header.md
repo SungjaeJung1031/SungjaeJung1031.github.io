@@ -102,6 +102,8 @@ free slot is spread evenly over 0 to 63:
 
 <img src="{{ '/assets/img/content/bit/bench.svg' | relative_url }}" alt="Bar chart: bit-by-bit loop 19.8 ns per call, std::countr_one 0.66 ns per call" style="width:100%; max-width:760px;" />
 
+*Time per call. Compare the two rows in a column. [How it's measured]({{ '/blog/cpp-topics/performance/measuring' | relative_url }}).*
+
 | Version | GCC 13 `-O2` | GCC 13 `-O2 -march=x86-64-v3` | Clang 18 `-O2` |
 |---|---:|---:|---:|
 | bit-by-bit loop | 19.8 ns | 19.3 ns | 16.3 ns |

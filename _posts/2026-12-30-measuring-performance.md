@@ -1,0 +1,180 @@
+---
+layout: post
+topic: performance
+order: 0
+title: "Measuring performance: how the numbers on this blog are made"
+nav_title: "How it's measured"
+date: 2026-12-30 21:00:00 +0900
+blurb: "How a 1 ns call is timed, the four rules behind every table here, what happens when you break them, and what the numbers can and can't tell you."
+permalink: /blog/cpp-topics/performance/measuring
+---
+
+Most posts here have a table of timings: a virtual call costs 0.8 ns more, a list is 390x slower than
+a vector. This page explains how such numbers are made, the four rules behind them, and how far to
+trust them. For each rule, there's a measurement of what happens without it.
+
+The examples are in [cpp-under-the-hood](https://github.com/SungjaeJung1031/cpp-under-the-hood)
+under `performance/measuring/`, and the helpers are in `common/bench.hpp`. The timings on this page
+are from one run on a 2-vCPU Xeon VM at 2.1 GHz.
+
+## The method
+
+<img src="{{ '/assets/img/content/measuring/method.svg' | relative_url }}" alt="One call of about 1 ns is too short to time, so one measurement runs millions of calls and divides by the count. One program run repeats the measurement and keeps the fastest. The table takes the median of three program runs. Below, 10,000 repeats of the same sum: fastest 29.4 microseconds, median 30.4, mean 32.0, slowest 370.4" style="width:100%; max-width:760px;" />
+
+1. **Repeat the operation** thousands or millions of times and divide. Reading the clock takes tens of
+   nanoseconds, so a single 1 ns call can't be timed directly.
+2. **Repeat the measurement** and keep the fastest.
+3. **Run the whole program again**, usually three times, to see whether the numbers hold.
+4. **Compare, don't quote.** Change one thing at a time and look at the ratio.
+
+The second step is one small function:
+
+```cpp
+template <class F>
+double best_ns(int repeats, F&& f) {
+  double best = 1e300;                                   // larger than any real time
+  for (int i = 0; i < repeats; ++i) {
+    const auto start = std::chrono::steady_clock::now();
+    f();
+    const std::chrono::duration<double, std::nano> elapsed =
+        std::chrono::steady_clock::now() - start;
+    best = std::min(best, elapsed.count());
+  }
+  return best;
+}
+```
+
+It uses `steady_clock` because `system_clock` can be adjusted while the benchmark runs.
+
+## Rule 1: use the result
+
+If nobody uses a result, the compiler is allowed not to compute it. Both versions here call a `sum`
+that adds up 100,000 `int`s:
+
+```cpp
+int sum(const std::vector<int>& v) {
+  int total = 0;
+  for (int x : v) total += x;
+  return total;
+}
+
+best_ns(100, [&] { int total = sum(v); });                // result ignored
+best_ns(100, [&] { int total = sum(v); keep(total); });   // result kept
+```
+
+| | GCC 13 | Clang 18 |
+|---|---|---|
+| result ignored | 24 ns | 31 ns |
+| result kept | 30,334 ns | 6,128 ns |
+
+The first row isn't a fast sum. The loop is gone, and what's left is the time it takes to read the
+clock. `keep()` prevents that:
+
+```cpp
+template <class T>
+void keep(const T& value) {
+  asm volatile("" : : "g"(&value) : "memory");
+}
+```
+
+It produces no instructions of its own. It only tells the compiler "something here reads `value`",
+so the value has to be computed. Google Benchmark's `DoNotOptimize` does the same job.
+
+A number that looks too good usually means the work was deleted. Check the assembly.
+
+## Rule 2: keep the fastest run, not the average
+
+The same sum, timed 10,000 times with GCC:
+
+| fastest | median | mean | slowest |
+|---|---|---|---|
+| 29.4 µs | 30.4 µs | 32.0 µs | 370.4 µs |
+
+The work is identical every time. What varies is everything else: interrupts, other programs,
+other virtual machines on the same host. Those can only **add** time, so the fastest run is the
+closest to the cost of the code itself, and the mean moves with every hiccup.
+
+The fastest run is the wrong choice when the variation is part of the question. For the response time
+of a server, the slow cases are what users notice, so look at the median and the 99th percentile. For
+work with several threads, where the timing depends on how they happen to line up, a median of whole
+runs is more honest.
+
+## Rule 3: leave out the first run
+
+Filling a new 64 MiB buffer three times:
+
+| run 1 | run 2 | run 3 |
+|---|---|---|
+| 16.0 ms | 10.1 ms | 10.3 ms |
+
+On the first run, the operating system has to provide each page of memory when it's first touched. A
+cold cache and an untrained branch predictor have a similar effect. Keeping the fastest of several
+repeats leaves the first one out. If the first run is what you care about, such as program startup,
+measure it on purpose and say so.
+
+## Rule 4: measure the optimized build
+
+These are two rows from the
+[virtual functions post]({{ '/blog/cpp-topics/performance/virtual-functions' | relative_url }}), compiled by
+GCC with and without optimization:
+
+| | `-O0` | `-O2` |
+|---|---|---|
+| plain class | 4.77 ns | 0.31 ns |
+| virtual call | 5.72 ns | 1.24 ns |
+| difference | 1.2x | 4x |
+
+Without optimization nothing is inlined, so the thing that post measures disappears, and the
+conclusion changes with it. Always measure the build you ship.
+
+## What differs from post to post
+
+New posts use the method above. Tables in older posts differ in some details:
+
+- **Compilers and flags.** GCC 13 and Clang 18 at `-O2`, unless a post says otherwise. The thread pool
+  benchmarks use `-O3`.
+- **Machines.** Cloud VMs with Intel Xeon CPUs. The posts up to December 17 that name their machine used
+  one with 4 vCPUs at 2.3 GHz. This page and the virtual functions post used one with 2 vCPUs at 2.1 GHz. Don't
+  compare nanoseconds between posts; compare rows within a table.
+- **Repeats.** The thread pool tables show the median of three runs, and the
+  [false sharing]({{ '/blog/cpp-topics/alignas-false-sharing' | relative_url }}) table shows the range of
+  three. Where a post states its own method, that's the one that applies.
+- **The code.** For the `cpp-under-the-hood` and `cpp-std-examples` posts up to December 17, the
+  benchmark programs in the repositories were rewritten after publication. They measure the same
+  things, but they aren't the exact programs behind the published numbers.
+
+## What these numbers can't tell you
+
+- **They aren't your machine.** Another CPU, compiler or C library gives other nanoseconds, and
+  sometimes another ratio.
+- **They're small.** A loop that does one thing has the cache and the branch predictor to itself. In a
+  real program they're shared, and the difference may be larger or vanish.
+- **They don't say what matters in your program.** A 15x slower call is irrelevant if it's 0.1% of the
+  run time. Profile first (`perf`, VTune), then measure the part that shows up.
+
+## Quick review
+
+**How do you time something that takes 1 ns?** Run it millions of times in a loop, time the loop, and
+divide. The clock itself costs more than 1 ns to read.
+
+**How do you stop the compiler from deleting the code you're measuring?** Use the result in a way it
+can't see through, such as `keep()` here or `benchmark::DoNotOptimize`, and check the assembly.
+
+**Minimum, median or mean?** The minimum for the cost of a small piece of single-threaded code,
+because noise only adds time. The median and high percentiles when the variation matters. The mean is
+the most sensitive to outliers.
+
+**Why warm up a benchmark?** The first run pays for page faults, cold caches and an untrained branch
+predictor. Leave it out, unless startup is what you're measuring.
+
+**A microbenchmark shows a 10x speedup. What do you check before using it?** That the work wasn't
+deleted, that it was an optimized build, that the result repeats, and that this code is a
+noticeable part of the real program's run time.
+
+## Key points
+
+- Time millions of calls and divide; repeat, and keep the fastest.
+- Use the result, or the compiler deletes the work: 24 ns instead of 30,334.
+- Never draw conclusions from `-O0`. It turned a 4x difference into 1.2x.
+- Trust ratios within a table, not nanoseconds across machines.
+- Profile first. A benchmark tells you what something costs, not whether it matters.

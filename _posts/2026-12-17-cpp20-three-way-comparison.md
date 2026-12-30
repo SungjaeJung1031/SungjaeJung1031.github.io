@@ -144,7 +144,7 @@ a == b;            // compares sizes: done
 
 <img src="{{ '/assets/img/content/three-way/eq-cost.svg' | relative_url }}" alt="Bar chart: a == b takes about 0 microseconds because the sizes differ; (a <=> b) == 0 takes about 510 microseconds because it scans a million equal elements" style="width:100%; max-width:760px;" />
 
-Measured with GCC 13 `-O2`, averaged over 200 calls: under 0.1 µs vs about 510 µs. If the
+[Measured]({{ '/blog/cpp-topics/performance/measuring' | relative_url }}) with GCC 13 `-O2`, averaged over 200 calls: under 0.1 µs vs about 510 µs. If the
 compiler built `==` out of your `<=>`, every type containing a vector or string would silently pay
 the second cost. So: **write `<=>` by hand, then write or default `==` too.**
 

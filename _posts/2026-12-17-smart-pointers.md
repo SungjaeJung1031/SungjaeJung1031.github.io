@@ -88,6 +88,8 @@ soon as the last owner leaves.
 
 `bench_shared_ptr.cpp` calls a function that takes the pointer in different ways:
 
+*Time per call. The first row is the cost of the call itself, so the rest is the pointer. [How it's measured]({{ '/blog/cpp-topics/performance/measuring' | relative_url }}).*
+
 | how `f` takes it | GCC 13 | Clang 18 |
 |---|---|---|
 | `f(const Widget&)` | 0.35 ns | 0.29 ns |

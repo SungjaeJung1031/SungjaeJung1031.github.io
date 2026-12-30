@@ -117,6 +117,8 @@ Where the block comes from depends on its size:
 `bench_stack_heap.cpp` times a `malloc`/`free` pair. The pointer is stored in a `volatile` global
 first; otherwise both compilers delete the pair entirely, which they're allowed to do.
 
+*Time for one `malloc` plus its `free`. [How it's measured]({{ '/blog/cpp-topics/performance/measuring' | relative_url }}).*
+
 - **32 bytes: ~8 ns.** The tcache fast path. Cheap, but it's paid on every `new`, and the stack
   version of the same buffer costs nothing extra.
 - **4 KiB: ~14 ns.** Too big for tcache, so it goes to the arena bins.
@@ -126,6 +128,8 @@ first; otherwise both compilers delete the pair entirely, which they're allowed 
   `munmap`: about 200 times slower.
 
 The same bench gives a function a 32-`int` scratch buffer three ways. Only the allocation differs:
+
+*Time per call of the function, including its work on the buffer. [How it's measured]({{ '/blog/cpp-topics/performance/measuring' | relative_url }}).*
 
 | scratch buffer | GCC 13 | Clang 18 |
 |---|---|---|

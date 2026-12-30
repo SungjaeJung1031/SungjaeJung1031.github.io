@@ -193,6 +193,8 @@ re-inserts the keys: no new heap allocations, because the pool reuses the freed 
 
 `bench_allocators.cpp` builds and destroys a 200,000-node `std::list<int>`:
 
+*Time to build and destroy the whole list, so lower is better. Compare each row with the default. [How it's measured]({{ '/blog/cpp-topics/performance/measuring' | relative_url }}).*
+
 | allocator | GCC 13 | Clang 18 |
 |---|---|---|
 | default (glibc `malloc`) | 2.93 ms | 2.55 ms |
