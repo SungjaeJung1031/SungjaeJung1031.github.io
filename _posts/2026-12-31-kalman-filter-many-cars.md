@@ -112,8 +112,11 @@ The same drive as before, but now with everything that moves:
 <div class="many-cars" data-src="{{ '/assets/img/content/kalman-filter-many-cars/many.json' | relative_url }}" style="max-width:760px; margin-bottom:1em;">
 <img src="{{ '/assets/img/content/kalman-filter-many-cars/many.png' | relative_url }}" alt="View from above, five seconds into the drive. The own car is in the middle. Nine of fourteen moving cars have a track with a number and a line for the velocity. Five are missed, most of them beside and behind the own car" style="width:100%; max-width:760px;" />
 </div>
+<script src="{{ '/assets/js/own-motion.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/many-cars.js' | relative_url }}" defer></script>
 
+- **The own car** is in the middle and always points to the right. In its left turn at the beginning, the ground (the small crosses) and everything on it seem to rotate the other way. The green line is
+  where it will drive in the next three seconds.
 - **Number 2** is the car ahead from parts 1 and 2. It keeps its number for the whole drive.
 - **The oncoming cars** get a track ahead of us, lose it while they pass, and get **a new number** behind us. For the tracker, that's another car.
 - **The missed cars** (dashed) are mostly beside us and just behind.

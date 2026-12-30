@@ -1,4 +1,5 @@
 // Plays passing.json: an oncoming car handed over between radars. Used by the post about five radars.
+// Needs own-motion.js.
 // Markup: <div class="five-radars" data-src="..."> with a static <img> inside as the fallback.
 (function () {
   "use strict";
@@ -78,6 +79,7 @@
       var far = function (p) { return [X0 + (p[0] - f.own[0]) * FAR, Y0 - (p[1] - f.own[1]) * FAR]; };
       var near = function (p) { return [380 + (p[0] - f.car[0]) * NEAR, (ZOOM[0] + ZOOM[1]) / 2 - (p[1] - f.car[1]) * NEAR]; };
       var active = [0, 1, 2, 3, 4].filter(recent);
+      var moving = ownMotion.motion(frames, index), words = ownMotion.describe(moving);
 
       text("One oncoming car, five radars", 20, 24, 15, "left", true);
       text("time " + f.t.toFixed(1) + " s", 740, 24, 13, "right");
@@ -88,6 +90,7 @@
       line([[20, MAP[0]], [740, MAP[0]], [740, MAP[1]], [20, MAP[1]]], GRID, 1, true, "#fbfbfc");
       clip(MAP, function () {
         for (m = -80; m <= 80; m += 20) line([[X0 + m * FAR, MAP[1] - 5], [X0 + m * FAR, MAP[1]]], "#999", 1);
+        ownMotion.drawGround(g, f.own, 10, 110, far);
         data.mounts.forEach(function (k, r) {  // the directions in which the radars look
           var c = Math.cos(f.own[2]), s = Math.sin(f.own[2]);
           var p = far([f.own[0] + k[0] * c - k[1] * s, f.own[1] + k[0] * s + k[1] * c]), a = f.own[2] + k[2];
@@ -99,6 +102,7 @@
           var q = recent(r), k = data.mounts[r], c = Math.cos(q.own[2]), s = Math.sin(q.own[2]);
           line([far([q.own[0] + k[0] * c - k[1] * s, q.own[1] + k[0] * s + k[1] * c]), far(q.spot)], ORANGE, 1.2);
         });
+        ownMotion.drawPath(g, ownMotion.path(frames, index).map(far));
         box([f.own[0], f.own[1]], f.own[2], -0.9, 3.4, 1.75, far, "#fff", INK, 1.4);
         ROWS.slice().reverse().forEach(function (r) {
           var p = far(f[r[0]]);
@@ -110,6 +114,8 @@
       });
       for (m = -80; m <= 80; m += 40) text(m === 0 ? "own car" : Math.abs(m) + " m " + (m < 0 ? "behind" : "ahead"),
                                            Math.min(Math.max(X0 + m * FAR, 46), 714), MAP[1] + 14, 10, "center", false, MUTED);
+
+      text("own car: " + words.speed + ", ", 28, MAP[0] + 16, 11); text(words.turn, 122, MAP[0] + 16, 11, "left", words.turning);
 
       // The car from close by.
       line([[20, ZOOM[0]], [740, ZOOM[0]], [740, ZOOM[1]], [20, ZOOM[1]]], GRID, 1, true, "#fbfbfc");
@@ -153,6 +159,8 @@
         x += r[0] === "all" ? 160 : 200;
       });
       dot([31, 572], 4, ORANGE); text("where the radar signal was reflected", 50, 576, 11);
+      ownMotion.drawPath(g, [[270, 572], [292, 572]]); text("path of the own car, next 3 s", 300, 576, 11);
+      text("+", 494, 576, 12, "center", false, "#8a8f98"); text("fixed points on the ground, 10 m apart", 506, 576, 11);
       text(data.credit, 20, 596, 9, "left", false, MUTED);
       slider.value = index;
       slider.setAttribute("aria-valuetext", f.t.toFixed(1) + " seconds");

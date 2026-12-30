@@ -165,8 +165,11 @@ car ahead would be after 0.6 seconds:
 <div class="radar-track" data-src="{{ '/assets/img/content/kalman-filter-radar/track.json' | relative_url }}" style="max-width:760px; margin-bottom:1em;">
 <img src="{{ '/assets/img/content/kalman-filter-radar/track.png' | relative_url }}" alt="Map view one second into the drive. The own car still points to the lower right, in its turn. The car ahead drives straight to the right. The arrow of the filter on the ground lies on the reference arrow. The dashed arrow of the filter in the own car points 27 degrees to the right of it" style="width:100%; max-width:760px;" />
 </div>
+<script src="{{ '/assets/js/own-motion.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/radar-track.js' | relative_url }}" defer></script>
 
+- **The own car** shows its speed, its turn and the angle of its front wheels, as in part 1. The green line is where it will drive in the next three seconds. It turns left
+  onto the road of the car ahead and follows it.
 - **Orange dots** are the radar measurements, placed on the ground with the pose of the radar. They scatter around the track.
 - **The blue line** is the estimated position, with the area that contains the car with 95% probability, if the filter's
   assumptions are right. It's wider than long, because the angle is less precise than the range.

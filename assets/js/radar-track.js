@@ -1,4 +1,5 @@
 // Plays track.json: the lead car tracked on the ground. Used by the post about the Extended Kalman Filter.
+// Needs own-motion.js.
 // Markup: <div class="radar-track" data-src="..."> with a static <img> inside as the fallback.
 (function () {
   "use strict";
@@ -72,6 +73,7 @@
       g.fillStyle = "#fff"; g.fillRect(0, 0, W, H);
       var f = frames[index], i, j, q;
       var view = function (p) { return [X0 + (p[0] - f.own[0]) * SCALE, Y0 - (p[1] - f.own[1]) * SCALE]; };
+      var moving = ownMotion.motion(frames, index), words = ownMotion.describe(moving);
 
       text("Tracking the car ahead on the ground", 20, 24, 15, "left", true);
       text("time " + f.t.toFixed(1) + " s", 740, 24, 13, "right");
@@ -84,7 +86,9 @@
         line([[q[0] - 3, q[1]], [q[0] + 3, q[1]]], GRID, 1); line([[q[0], q[1] - 3], [q[0], q[1] + 3]], GRID, 1);
       }
       car(f.rear, f.box_yaw, 0, data.length, data.width, view, "#f3f4f6", "#777");
+      ownMotion.drawPath(g, ownMotion.path(frames, index).map(view));
       car([f.own[0], f.own[1]], f.own[2], -4.1, 0, 1.75, view, "#fff", INK);
+      ownMotion.drawWheels(g, view([f.own[0] - 0.82 * Math.cos(f.own[2]), f.own[1] - 0.82 * Math.sin(f.own[2])]), f.own[2], moving.wheel, SCALE);
 
       for (i = Math.max(0, index - 40); i <= index; ++i) {
         g.globalAlpha = i === index ? 1 : 0.45 * (1 - (index - i) / 41);
@@ -109,7 +113,8 @@
       g.restore();
 
       var own = view([f.own[0], f.own[1]]);
-      text("own car", own[0] - 20, own[1] + 62, 11, "center");
+      text("own car: " + words.speed, 28, own[1] + 62, 11);
+      text(words.turn, 28, own[1] + 77, 11, "left", words.turning);
       line([[610, 340], [610 + 5 * SCALE, 340]], INK, 1.5); text("5 m", 610 + 2.5 * SCALE, 334, 10, "center");
 
       var rows = [["#9aa0a8", "reference", f.true_v], [BLUE, "filter on the ground", f.v],
@@ -125,6 +130,7 @@
       dot([600, 388], 4, ORANGE); text("radar", 612, 392, 12);
       g.beginPath(); g.ellipse(600, 406, 9, 5, 0, 0, 7); g.fillStyle = "rgba(42,120,214,0.18)"; g.fill(); g.strokeStyle = BLUE; g.lineWidth = 1; g.stroke();
       text("95% area", 612, 410, 12);
+      ownMotion.drawPath(g, [[588, 424], [610, 424]]); text("path of the own car,", 616, 428, 11); text("next 3 s", 616, 441, 11);
       text(data.credit, 20, 460, 9, "left", false, MUTED);
       slider.value = index;
       slider.setAttribute("aria-valuetext", f.t.toFixed(1) + " seconds");

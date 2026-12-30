@@ -1,4 +1,5 @@
 // Plays many.json: all moving cars around the own car. Used by the post about tracking many cars.
+// Needs own-motion.js.
 // Markup: <div class="many-cars" data-src="..."> with a static <img> inside as the fallback.
 (function () {
   "use strict";
@@ -57,6 +58,7 @@
         var dx = x - f.own[0], dy = y - f.own[1];
         return view(dx * c + dy * s, dy * c - dx * s);
       };
+      var moving = ownMotion.motion(frames, index), words = ownMotion.describe(moving);
       var found = f.cars.filter(function (k) { return k[5]; }).length;
       var wrong = f.tracks.filter(function (k) { return !k[5]; }).length;
 
@@ -66,6 +68,7 @@
                 : "tracks: " + f.tracks.length, 20, 43, 12, "left", false, MUTED);
       line([[20, TOP], [740, TOP], [740, BOTTOM], [20, BOTTOM]], GRID, 1, true, "#fbfbfc");
       g.save(); g.beginPath(); g.rect(20, TOP, 720, BOTTOM - TOP); g.clip();
+      ownMotion.drawGround(g, f.own, 10, 80, function (p) { return ground(p[0], p[1]); });
       for (i = 0; i < f.still.length; i += 2) dot(view(f.still[i], f.still[i + 1]), 1.3, "#aab0b8");
       if (show) f.cars.forEach(function (k) {
         var a = Math.cos(k[2]), b = Math.sin(k[2]), l = k[3] / 2, w = k[4] / 2;
@@ -73,7 +76,9 @@
           return view(k[0] + m[0] * l * a - m[1] * w * b, k[1] + m[0] * l * b + m[1] * w * a);
         }), k[5] ? INK : PINK, k[5] ? 1.4 : 2, true, k[5] ? "#eceff3" : "rgba(214,51,108,0.12)", k[5] ? null : [4, 3]);
       });
-      line([view(-0.7, 0.9), view(3.4, 0.9), view(3.4, -0.9), view(-0.7, -0.9)], INK, 1.4, true, INK);
+      ownMotion.drawPath(g, ownMotion.path(frames, index).map(function (p) { return ground(p[0], p[1]); }));
+      line([view(-0.7, 0.9), view(3.4, 0.9), view(3.4, -0.9), view(-0.7, -0.9)], INK, 1.6, true, "#fff");
+      ownMotion.drawWheels(g, view(2.3, 0), 0, moving.wheel, SCALE, 1.7);
       f.tracks.forEach(function (k) {
         var trail = [];
         for (i = Math.max(0, index - TRAIL); i <= index; ++i)
@@ -88,6 +93,8 @@
       });
       for (i = 0; i < f.used.length; i += 2) dot(view(f.used[i], f.used[i + 1]), 2, ORANGE);
       g.restore();
+      g.fillStyle = "rgba(251,251,252,0.9)"; g.fillRect(22, TOP + 2, 200, 20);
+      text("own car: " + words.speed + ", ", 28, TOP + 16, 11); text(words.turn, 122, TOP + 16, 11, "left", words.turning);
       [-60, -40, -20, 0, 20, 40, 60].forEach(function (m) {
         text(m === 0 ? "own car" : Math.abs(m) + " m", X0 + m * SCALE, BOTTOM + 14, 10, "center", false, MUTED);
       });
@@ -96,6 +103,8 @@
       dot([28, y - 4], 1.6, "#8a8f98"); text("standing things", 40, y, 11);
       dot([148, y - 4], 2.6, ORANGE); text("moving returns", 158, y, 11);
       line([[262, y - 4], [280, y - 4]], BLUE, 2); dot([262, y - 4], 4, BLUE); text("track with its number and velocity", 288, y, 11);
+      ownMotion.drawPath(g, [[488, y - 4], [510, y - 4]]); text("path of the own car, next 3 s", 518, y, 11);
+      text("+", 499, y + 23, 12, "center", false, "#8a8f98"); text("fixed points on the ground, 10 m apart", 518, y + 23, 11);
       if (show) {
         line([[22, y + 14], [40, y + 14], [40, y + 23], [22, y + 23]], INK, 1.4, true, "#eceff3"); text("tracked car", 48, y + 23, 11);
         line([[142, y + 14], [160, y + 14], [160, y + 23], [142, y + 23]], PINK, 1.8, true, "rgba(214,51,108,0.12)", [4, 3]); text("missed car", 168, y + 23, 11);

@@ -123,12 +123,14 @@ if (std::abs(innovation) > gate * std::sqrt(s)) return false;
 
 ## The result
 
-At the top, the own car stands still in the picture, and the radars that currently see the other car light up. In the middle is the other car from close by. The dots are
+At the top, the own car stays in the middle of the picture. The crosses on the ground show how it moves, and the green line where it will drive in the next three seconds: it finishes its
+left turn and speeds up. The radars that currently see the other car light up. In the middle is the other car from close by. The dots are
 where three filters believe its center is:
 
 <div class="five-radars" data-src="{{ '/assets/img/content/kalman-filter-five-radars/passing.json' | relative_url }}" style="max-width:760px; margin-bottom:1em;">
 <img src="{{ '/assets/img/content/kalman-filter-five-radars/passing.png' | relative_url }}" alt="Five seconds into the drive, the other car has just passed. The two back radars see it. The filter with all radars is on its center, the one with only the front radar is about 2 m off, and the one that believes every Doppler value is 12 m off" style="width:100%; max-width:760px;" />
 </div>
+<script src="{{ '/assets/js/own-motion.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/five-radars.js' | relative_url }}" defer></script>
 
 - **Up to 3 seconds**, only the front radar sees the car, and all three filters agree.
