@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 296" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="296" fill="#fff"/>
+<text xml:space="preserve" x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">Nine multiplications, 3 cycles each: waiting in line, or overlapped</text>
+<path d="M130.0,58 L130.0,252" stroke="#ddd" stroke-width="1"/>
+<text xml:space="preserve" x="130.0" y="52" font-size="10" text-anchor="middle" font-weight="normal" fill="#555">0</text>
+<path d="M194.5,58 L194.5,252" stroke="#ddd" stroke-width="1"/>
+<text xml:space="preserve" x="194.5" y="52" font-size="10" text-anchor="middle" font-weight="normal" fill="#555">3</text>
+<path d="M259.0,58 L259.0,252" stroke="#ddd" stroke-width="1"/>
+<text xml:space="preserve" x="259.0" y="52" font-size="10" text-anchor="middle" font-weight="normal" fill="#555">6</text>
+<path d="M323.5,58 L323.5,252" stroke="#ddd" stroke-width="1"/>
+<text xml:space="preserve" x="323.5" y="52" font-size="10" text-anchor="middle" font-weight="normal" fill="#555">9</text>
+<path d="M388.0,58 L388.0,252" stroke="#ddd" stroke-width="1"/>
+<text xml:space="preserve" x="388.0" y="52" font-size="10" text-anchor="middle" font-weight="normal" fill="#555">12</text>
+<path d="M452.5,58 L452.5,252" stroke="#ddd" stroke-width="1"/>
+<text xml:space="preserve" x="452.5" y="52" font-size="10" text-anchor="middle" font-weight="normal" fill="#555">15</text>
+<path d="M517.0,58 L517.0,252" stroke="#ddd" stroke-width="1"/>
+<text xml:space="preserve" x="517.0" y="52" font-size="10" text-anchor="middle" font-weight="normal" fill="#555">18</text>
+<path d="M581.5,58 L581.5,252" stroke="#ddd" stroke-width="1"/>
+<text xml:space="preserve" x="581.5" y="52" font-size="10" text-anchor="middle" font-weight="normal" fill="#555">21</text>
+<path d="M646.0,58 L646.0,252" stroke="#ddd" stroke-width="1"/>
+<text xml:space="preserve" x="646.0" y="52" font-size="10" text-anchor="middle" font-weight="normal" fill="#555">24</text>
+<path d="M710.5,58 L710.5,252" stroke="#ddd" stroke-width="1"/>
+<text xml:space="preserve" x="710.5" y="52" font-size="10" text-anchor="middle" font-weight="normal" fill="#555">27</text>
+<text xml:space="preserve" x="20" y="52" font-size="10" text-anchor="start" font-weight="normal" fill="#555">clock cycle</text>
+<text xml:space="preserve" x="20" y="82" font-size="12" text-anchor="start" font-weight="bold" fill="#222">chained</text>
+<text xml:space="preserve" x="20" y="98" font-size="10" text-anchor="start" font-weight="normal" fill="#555" font-family="Menlo, Consolas, monospace">y = y * y</text>
+<rect x="130.0" y="68" width="62.5" height="26" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text xml:space="preserve" x="162.25" y="85" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">y #1</text>
+<rect x="194.5" y="68" width="62.5" height="26" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text xml:space="preserve" x="226.75" y="85" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">y #2</text>
+<rect x="259.0" y="68" width="62.5" height="26" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text xml:space="preserve" x="291.25" y="85" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">y #3</text>
+<rect x="323.5" y="68" width="62.5" height="26" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text xml:space="preserve" x="355.75" y="85" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">y #4</text>
+<rect x="388.0" y="68" width="62.5" height="26" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text xml:space="preserve" x="420.25" y="85" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">y #5</text>
+<rect x="452.5" y="68" width="62.5" height="26" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text xml:space="preserve" x="484.75" y="85" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">y #6</text>
+<rect x="517.0" y="68" width="62.5" height="26" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text xml:space="preserve" x="549.25" y="85" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">y #7</text>
+<rect x="581.5" y="68" width="62.5" height="26" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text xml:space="preserve" x="613.75" y="85" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">y #8</text>
+<rect x="646.0" y="68" width="62.5" height="26" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text xml:space="preserve" x="678.25" y="85" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">y #9</text>
+<text xml:space="preserve" x="130" y="112" font-size="10" text-anchor="start" font-weight="normal" fill="#555">each one waits for the result before it: 27 cycles</text>
+<text xml:space="preserve" x="20" y="154" font-size="12" text-anchor="start" font-weight="bold" fill="#222">independent</text>
+<text xml:space="preserve" x="20" y="170" font-size="10" text-anchor="start" font-weight="normal" fill="#555" font-family="Menlo, Consolas, monospace">a, b, c</text>
+<rect x="130.0" y="138" width="62.5" height="24" rx="3" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text xml:space="preserve" x="162.25" y="154" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">a #1</text>
+<rect x="194.5" y="138" width="62.5" height="24" rx="3" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text xml:space="preserve" x="226.75" y="154" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">a #2</text>
+<rect x="259.0" y="138" width="62.5" height="24" rx="3" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text xml:space="preserve" x="291.25" y="154" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">a #3</text>
+<rect x="151.5" y="168" width="62.5" height="24" rx="3" fill="#fff9db" stroke="#e67700" stroke-width="1.5"/>
+<text xml:space="preserve" x="183.75" y="184" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">b #1</text>
+<rect x="216.0" y="168" width="62.5" height="24" rx="3" fill="#fff9db" stroke="#e67700" stroke-width="1.5"/>
+<text xml:space="preserve" x="248.25" y="184" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">b #2</text>
+<rect x="280.5" y="168" width="62.5" height="24" rx="3" fill="#fff9db" stroke="#e67700" stroke-width="1.5"/>
+<text xml:space="preserve" x="312.75" y="184" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">b #3</text>
+<rect x="173.0" y="198" width="62.5" height="24" rx="3" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5"/>
+<text xml:space="preserve" x="205.25" y="214" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">c #1</text>
+<rect x="237.5" y="198" width="62.5" height="24" rx="3" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5"/>
+<text xml:space="preserve" x="269.75" y="214" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">c #2</text>
+<rect x="302.0" y="198" width="62.5" height="24" rx="3" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.5"/>
+<text xml:space="preserve" x="334.25" y="214" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Menlo, Consolas, monospace">c #3</text>
+<text xml:space="preserve" x="388.0" y="172" font-size="10" text-anchor="start" font-weight="normal" fill="#555">a new one starts every cycle: 11 cycles for these nine,</text>
+<text xml:space="preserve" x="388.0" y="186" font-size="10" text-anchor="start" font-weight="normal" fill="#555">and one per cycle in a long run</text>
+<text xml:space="preserve" x="20" y="284" font-size="11" text-anchor="start" font-weight="bold" fill="#222">Measured: 0.92 ns per chained multiplication, 0.30 ns per independent one.</text>
+</svg>

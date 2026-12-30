@@ -15,8 +15,8 @@ trust them. For each rule, there's a measurement of what happens without it.
 
 The examples are in [cpp-under-the-hood](https://github.com/SungjaeJung1031/cpp-under-the-hood)
 under `performance/measuring/`, and the helpers are in `common/bench.hpp`. The timings on this page
-are from one run on a 2-vCPU Xeon VM. The CPU is labeled 2.1 GHz, its base speed, but it
-raises its clock under load: a chain of multiplications, 3 cycles each, measured about 3.2 GHz.
+are from one run on a 2-vCPU Xeon VM. The CPU is labeled 2.1 GHz but runs at
+about 3.3 GHz, [measured below](#how-fast-is-the-clock-really).
 
 ## The method
 
@@ -91,8 +91,8 @@ On the left the clock is read twice with nothing in between, like starting a sto
 it without running. The 24 ns is the cost of reading the clock.
 
 **How to notice it without the assembly.** Divide the time by the amount of work. 24 ns for 100,000
-additions is 0.00024 ns each. This CPU runs at about 3.2 GHz, so one clock cycle is about 0.31 ns,
-and the first row would mean about 1,300 additions in every cycle. No CPU core does that. The second
+additions is 0.00024 ns each. This CPU runs at about 3.3 GHz
+([measured below](#how-fast-is-the-clock-really)), so one clock cycle is about 0.30 ns, and the first row would mean about 1,300 additions in every cycle. No CPU core does that. The second
 row gives 0.30 ns each with GCC, about one addition per cycle, which is believable. Clang gets 0.06 ns
 because it adds eight `int`s per loop round with vector instructions.
 
@@ -158,6 +158,61 @@ GCC with and without optimization:
 Without optimization nothing is inlined, so the thing that post measures disappears, and the
 conclusion changes with it. Always measure the build you ship.
 
+## How fast is the clock, really?
+
+Rule 1 divided by the length of a clock cycle, so that number needs a source too. `lscpu` says
+2.10 GHz, but that's the CPU's base speed. When there's power and cooling to spare, it runs faster. The
+direct way to find out is `perf stat`, which counts cycles, but it needs hardware counters, and this VM
+doesn't provide them. So the speed here is measured indirectly: **time an instruction whose cost in cycles is
+already known**.
+
+`imul`, the integer multiplication, is a good one. On recent Intel cores it takes
+[3 cycles](https://uops.info/html-instr/IMUL_R64_R64.html) to produce its result (its **latency**), and a new
+one can start every cycle. The loop repeats `y = y * y`:
+
+```cpp
+unsigned long y = 3;
+best_ns(200, [&] {
+  for (int i = 0; i < 100'000; ++i)
+    asm volatile(
+        "imul %0, %0\n imul %0, %0\n imul %0, %0\n"    // %0 is y
+        "imul %0, %0\n imul %0, %0\n imul %0, %0\n"
+        "imul %0, %0\n imul %0, %0\n imul %0, %0\n"
+        : "+r"(y));                                     // y is read and written
+});
+```
+
+It's written in assembly so that the compiler can't simplify it. The value of `y` overflows and doesn't
+matter. What matters is that each multiplication needs the result of the one before it.
+
+<img src="{{ '/assets/img/content/measuring/clock.svg' | relative_url }}" alt="Chained: nine multiplications of y, each waiting for the previous result, take 27 cycles. Independent: three chains a, b and c overlap, a new multiplication starts every cycle, and nine take 11 cycles. Measured: 0.92 ns per chained multiplication and 0.30 ns per independent one" style="width:100%; max-width:760px;" />
+
+Without that dependency the CPU would work on several at once, and the time per instruction would no
+longer be the latency. The repository measures both, the second with three separate variables:
+
+*Time per multiplication, median of three program runs with GCC 13.*
+
+| | time each | in cycles |
+|---|---|---|
+| chained: `y = y * y` | 0.92 ns | 3 |
+| independent: `a`, `b`, `c` in turn | 0.30 ns | 1 |
+
+The rest is arithmetic:
+
+1. 3 cycles take 0.92 ns, so 1 cycle takes 0.92 / 3 = 0.307 ns.
+2. 1 / 0.307 ns = **about 3.3 GHz**. Six program runs, three with each compiler, gave 3.24 to 3.30.
+
+The second row checks the assumption. If a result takes 3 cycles and one can start every cycle, the
+independent version must be 3 times faster, and it is.
+
+How far to trust it: this is the speed of one core, on this machine, while this loop ran. The clock
+changes with the load and the temperature. That's fine for spotting an impossible number like 1,300
+additions per cycle, but not for counting cycles exactly.
+
+Choosing the instruction matters. The same test with a chain of additions of a constant
+"measured" 9.5 to 16 GHz. This CPU evidently doesn't spend a full cycle on each of those. By Rule 1's
+test, that number was too good to be true.
+
 ## What differs from post to post
 
 New posts use the method above. Tables in older posts differ in some details:
@@ -166,8 +221,8 @@ New posts use the method above. Tables in older posts differ in some details:
   everything `-O2` does, plus more aggressive loop optimization, vectorization and function cloning.
   That can make code faster, or only bigger. The thread pool tables were measured at `-O3`.
 - **Machines.** Cloud VMs with Intel Xeon CPUs. The posts up to December 17 that name their machine used
-  one with 4 vCPUs at 2.3 GHz. This page and the virtual functions post used one with 2 vCPUs at 2.1 GHz. Don't
-  compare nanoseconds between posts; compare rows within a table.
+  one with 4 vCPUs at 2.3 GHz. This page and the virtual functions post used one with 2 vCPUs, labeled
+  2.1 GHz. Don't compare nanoseconds between posts; compare rows within a table.
 - **Repeats.** The thread pool tables show the median of three runs, and the
   [false sharing]({{ '/blog/cpp-topics/alignas-false-sharing' | relative_url }}) table shows the range of
   three. Where a post states its own method, that's the one that applies.
@@ -202,6 +257,10 @@ divide. The clock itself costs more than 1 ns to read.
 **How do you stop the compiler from deleting the code you're measuring?** Use the result in a way it
 can't see through, such as `keep()` here or `benchmark::DoNotOptimize`, and check the assembly.
 
+**How can you find the real clock speed without hardware counters?** Time a long chain of an instruction
+with a known latency, where each one needs the previous result. Time per instruction divided by its
+latency is the length of a cycle.
+
 **Minimum, median or mean?** The minimum for the cost of a small piece of single-threaded code,
 because noise only adds time. The median and high percentiles when the variation matters. The mean is
 the most sensitive to outliers.
@@ -217,6 +276,8 @@ noticeable part of the real program's run time.
 
 - Time millions of calls and divide; repeat, and keep the fastest.
 - Use the result, or the compiler deletes the work: 24 ns instead of 30,334.
+- Divide the time by the amount of work. More operations per cycle than a CPU can do means a
+  broken measurement.
 - Never draw conclusions from `-O0`. It turned a 4x difference into 1.2x.
 - Trust ratios within a table, not nanoseconds across machines.
 - Profile first. A benchmark tells you what something costs, not whether it matters.
