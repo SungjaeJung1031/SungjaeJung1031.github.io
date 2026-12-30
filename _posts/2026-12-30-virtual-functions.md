@@ -39,9 +39,14 @@ For every class with virtual functions, the compiler writes one table of functio
 
 <img src="{{ '/assets/img/content/virtual-functions/vtable.svg' | relative_url }}" alt="Objects a and b of class Add both hold a vptr to the single vtable for Add, whose apply entry points to the code return x + k. Object m of class Mul points to the vtable for Mul, whose apply entry points to return x * k" style="width:100%; max-width:760px;" />
 
-The test checks both halves of that:
+The test checks both halves of that. `PlainAdd` is the same class without the virtual function:
 
 ```cpp
+struct PlainAdd {
+  int k;
+  int apply(int x) const { return x + k; }
+};
+
 static_assert(sizeof(PlainAdd) == 4);   // just the int
 static_assert(sizeof(Add) == 16);       // 8-byte vptr + int + padding
 
