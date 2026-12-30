@@ -35,11 +35,12 @@ items:
       plots of error against sample count, an interactive JavaScript demo of how it places its
       samples, and a note on when it pays off.
   - title: sensor-fusion
-    status: C++20 · in progress
+    status: C++20
     description: >-
       Kalman filters and tracking on real automotive radar data from the public nuScenes dataset. The
       first part follows the car ahead with a one-dimensional filter, the second tracks its position and
-      velocity with an Extended Kalman Filter, and the third combines five radars. Next: many cars at once.
+      velocity with an Extended Kalman Filter, the third combines five radars, and the last follows all moving cars at once and measures how well that
+      works.
     links:
       - name: Code
         url: https://github.com/SungjaeJung1031/sensor-fusion
@@ -49,6 +50,8 @@ items:
         url: /blog/scientific-computing/kalman-filter-radar
       - name: "Part 3: five radars"
         url: /blog/scientific-computing/kalman-filter-five-radars
+      - name: "Part 4: many cars"
+        url: /blog/scientific-computing/kalman-filter-many-cars
 ---
 
 Projects around modern C++, performance, and state estimation.

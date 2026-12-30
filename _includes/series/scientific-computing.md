@@ -16,7 +16,8 @@ step (memory layout, SIMD, multithreading) with before/after measurements for ea
      Doppler in an Extended Kalman Filter, and why the own turn matters
   3. [**Combining five radars**](/blog/scientific-computing/kalman-filter-five-radars): mounting places,
      different measurement times, and wrong Doppler values
-  4. **Many cars at once** (planned): which measurement belongs to which car, starting and ending tracks
+  4. [**Many cars at once**](/blog/scientific-computing/kalman-filter-many-cars): which measurement belongs to
+     which car, starting and ending tracks, and how to judge the result
 - **Sampling methods for Monte Carlo** (planned): naive random sampling, Latin hypercube sampling,
   quasi-Monte Carlo with low-discrepancy sequences, and importance sampling, compared on the same
   integrals, with interactive JavaScript demos that show how each method places its samples.

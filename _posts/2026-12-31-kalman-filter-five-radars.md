@@ -178,7 +178,7 @@ assumptions put it, and its Doppler value, marked as ambiguous, was off by 5.5 m
 139 of them were right, within 2 m or 2 m/s. At the end it was 10.8 m off. With the flag and no gate, the typical error for this car was 1.41 m.
 
 So the order matters: first use what the sensor knows about its own measurement, and then the gate for the rest. And if a track rejects many values in a row, it's more likely that
-the track is wrong than the world. A real tracker then starts over, which is a subject for the next part.
+the track is wrong than the world. A real tracker then starts over, which is a subject for [the next part](/blog/scientific-computing/kalman-filter-many-cars).
 
 ## Quick review
 
