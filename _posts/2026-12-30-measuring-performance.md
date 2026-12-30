@@ -15,7 +15,8 @@ trust them. For each rule, there's a measurement of what happens without it.
 
 The examples are in [cpp-under-the-hood](https://github.com/SungjaeJung1031/cpp-under-the-hood)
 under `performance/measuring/`, and the helpers are in `common/bench.hpp`. The timings on this page
-are from one run on a 2-vCPU Xeon VM at 2.1 GHz.
+are from one run on a 2-vCPU Xeon VM. The CPU is labeled 2.1 GHz, its base speed, but it
+raises its clock under load: a chain of multiplications, 3 cycles each, measured about 3.2 GHz.
 
 ## The method
 
@@ -62,13 +63,40 @@ best_ns(100, [&] { int total = sum(v); });                // result ignored
 best_ns(100, [&] { int total = sum(v); keep(total); });   // result kept
 ```
 
+*Time for one call of the lambda, fastest of 100. The first row is a broken measurement, not a fast sum.*
+
 | | GCC 13 | Clang 18 |
 |---|---|---|
-| result ignored | 24 ns | 31 ns |
-| result kept | 30,334 ns | 6,128 ns |
+| result ignored (the loop was deleted) | 24 ns | 31 ns |
+| result kept (the real sum) | 30,334 ns | 6,128 ns |
 
-The first row isn't a fast sum. The loop is gone, and what's left is the time it takes to read the
-clock. `keep()` prevents that:
+**Why the first row is wrong.** The first lambda stores the sum in `total`, and then nothing reads
+`total`: it isn't printed, returned or passed on. The compiler may remove any code that doesn't
+change what the program does, and taking less time doesn't count as a change. So at `-O2` it removes
+the whole loop. This is what GCC leaves between the two clock reads:
+
+```text
+result ignored                    result kept
+
+call steady_clock::now()          call steady_clock::now()
+                                  .L11:
+                                    addl (%rdx), %ecx     # total += *p
+                                    addq $4, %rdx         # ++p
+                                    cmpq %rsi, %rdx       # p == end?
+                                    jne  .L11             # 100,000 times
+call steady_clock::now()          call steady_clock::now()
+```
+
+On the left the clock is read twice with nothing in between, like starting a stopwatch and stopping
+it without running. The 24 ns is the cost of reading the clock.
+
+**How to notice it without the assembly.** Divide the time by the amount of work. 24 ns for 100,000
+additions is 0.00024 ns each. This CPU runs at about 3.2 GHz, so one clock cycle is about 0.31 ns,
+and the first row would mean about 1,300 additions in every cycle. No CPU core does that. The second
+row gives 0.30 ns each with GCC, about one addition per cycle, which is believable. Clang gets 0.06 ns
+because it adds eight `int`s per loop round with vector instructions.
+
+**The fix** is to give the compiler a reader for `total`:
 
 ```cpp
 template <class T>
@@ -77,10 +105,13 @@ void keep(const T& value) {
 }
 ```
 
-It produces no instructions of its own. It only tells the compiler "something here reads `value`",
-so the value has to be computed. Google Benchmark's `DoNotOptimize` does the same job.
+`keep()` is an empty piece of assembly that claims to look at `value`. The compiler doesn't check what
+the assembly does, so it has to assume that `value` is really read, and computes it first. At run time
+`keep()` costs almost nothing: at most, `total` is written to memory once. Google Benchmark's
+`DoNotOptimize` does the same job.
 
-A number that looks too good usually means the work was deleted. Check the assembly.
+A number that looks too good usually means the work was deleted. Do the division, then check the
+assembly.
 
 ## Rule 2: keep the fastest run, not the average
 
