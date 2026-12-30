@@ -132,7 +132,12 @@ conclusion changes with it. Always measure the build you ship.
 New posts use the method above. Tables in older posts differ in some details:
 
 - **Compilers and flags.** GCC 13 and Clang 18 at `-O2`, unless a post says otherwise. The thread pool
-  benchmarks use `-O3`.
+  benchmarks use `-O3`, and not for a special reason: that repository keeps CMake's default for
+  `CMAKE_BUILD_TYPE=Release`, which is `-O3 -DNDEBUG` with GCC and Clang. The other repositories set
+  `-O2` themselves. It makes no visible difference here. Rebuilt both ways and run three times on the 2-vCPU
+  VM, the lock-free pool took 814 to 895 µs per batch of empty tasks with `-O2` and 835 to 864 µs with
+  `-O3`. Most of that time goes to allocation, atomics and waking threads, which `-O3` can't make
+  faster.
 - **Machines.** Cloud VMs with Intel Xeon CPUs. The posts up to December 17 that name their machine used
   one with 4 vCPUs at 2.3 GHz. This page and the virtual functions post used one with 2 vCPUs at 2.1 GHz. Don't
   compare nanoseconds between posts; compare rows within a table.
@@ -149,8 +154,17 @@ New posts use the method above. Tables in older posts differ in some details:
   sometimes another ratio.
 - **They're small.** A loop that does one thing has the cache and the branch predictor to itself. In a
   real program they're shared, and the difference may be larger or vanish.
-- **They don't say what matters in your program.** A 15x slower call is irrelevant if it's 0.1% of the
-  run time. Profile first (`perf`, VTune), then measure the part that shows up.
+- **They don't tell you what to optimize.** A benchmark says how much faster one piece of code can get.
+  It doesn't say how much of your program's time is spent there. Take a program that runs for 10
+  seconds:
+
+  | what you improve | its share of the run time | speed-up of that part | time saved |
+  |---|---|---|---|
+  | a virtual call | 0.1% (10 ms) | 15x | 9 ms |
+  | a slow lookup | 50% (5 s) | 2x | 2.5 s |
+
+  The 15x result looks better in a table, and nobody would notice it. So profile the program first (with
+  `perf`, `gprofng` or VTune) to find where the time goes, then benchmark that part.
 
 ## Quick review
 
