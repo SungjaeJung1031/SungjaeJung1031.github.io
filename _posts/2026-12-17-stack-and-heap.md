@@ -17,6 +17,8 @@ and timings from a real process.
 The examples are in [cpp-under-the-hood](https://github.com/SungjaeJung1031/cpp-under-the-hood)
 under `memory/stack_heap/`. Numbers are from Linux x86-64 with glibc 2.39, GCC 13 and Clang 18.
 
+`CHECK(x)` is a small test macro: if `x` is false, the program reports it and exits with an error.
+
 ## Where things live
 
 <img src="{{ '/assets/img/content/stack-heap/memory-layout.svg' | relative_url }}" alt="Linux process address space from high to low addresses: the stack near 0x7fff... growing down, an unmapped gap, the mmap region near 0x7f39... for large malloc blocks and shared libraries, another gap, the heap near 0x55f6... growing up, then .bss, .data and .text near 0x55f6..." style="width:100%; max-width:760px;" />
@@ -64,6 +66,9 @@ same function is the same size, and a deeper call chain is always at lower addre
   return r;
 }
 
+// in main, with main_frame = main's own frame address
+const auto two    = depth_in_bytes(1, main_frame);    // 2 frames below main
+const auto eleven = depth_in_bytes(10, main_frame);   // 11 frames below main
 CHECK(eleven > two);                // deeper call chain -> lower addresses
 CHECK((eleven - two) % 9 == 0);     // 9 more frames, all the same size
 ```

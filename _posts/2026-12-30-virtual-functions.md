@@ -19,6 +19,8 @@ The examples are in [cpp-under-the-hood](https://github.com/SungjaeJung1031/cpp-
 under `performance/virtual_functions/`. Numbers are from GCC 13 and Clang 18 at -O2 on a 2-vCPU
 Xeon VM at 2.1 GHz.
 
+`CHECK(x)` is a small test macro: if `x` is false, the program reports it and exits with an error.
+
 ## What a vtable is
 
 ```cpp

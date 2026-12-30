@@ -19,11 +19,18 @@ under `memory/smart_pointers/`. As in the previous post, the test replaces the g
 `operator new` and `operator delete` with counting versions, so it can check how many allocations
 each pointer makes.
 
+`CHECK(x)` is a small test macro: if `x` is false, the program reports it and exits with an error.
+
 ## What they're made of
 
 <img src="{{ '/assets/img/content/smart-pointers/layout.svg' | relative_url }}" alt="unique_ptr is one 8-byte pointer to the Widget. shared_ptr created from new Widget is two pointers, 16 bytes, to the Widget and to a separately allocated control block holding the strong count, weak count and deleter: two allocations. make_shared puts the control block and the Widget in one allocation" style="width:100%; max-width:760px;" />
 
+`Widget` stands for any class here. In the test it holds a few integers and counts its live objects in
+`Widget::alive`:
+
 ```cpp
+auto lambda = [](Widget* w) { delete w; };
+
 // default deleter: 8 bytes
 static_assert(sizeof(std::unique_ptr<Widget>) == sizeof(Widget*));
 // stateless lambda deleter: still 8
@@ -56,9 +63,10 @@ The test counts them: one and two. `make_shared` saves an allocation (about 8 ns
 count next to the object, so touching both is one cache miss instead of two.
 
 It has one catch. The object and the control block share **one** block of memory, and the control
-block must live as long as any `weak_ptr` does. So:
+block must live as long as any `weak_ptr` does. So (`g_deletes` counts calls to `operator delete`):
 
 ```cpp
+const long frees_before = g_deletes;
 std::weak_ptr<Widget> w;
 {
   auto a = std::make_shared<Widget>();
@@ -117,11 +125,18 @@ Reference counting can't free a cycle. If A owns B and B owns A, each count stay
 every outside owner is gone:
 
 ```cpp
+struct Node {
+  static inline int alive = 0;           // live objects
+  std::shared_ptr<Node> strong_peer;
+  Node() { ++alive; }
+  ~Node() { --alive; }
+};
+
 auto a = std::make_shared<Node>();
 auto b = std::make_shared<Node>();
 a->strong_peer = b;
 b->strong_peer = a;
-// end of scope: both still alive, unreachable
+// after a and b go out of scope: both still alive, unreachable
 CHECK(Node::alive == 2);
 ```
 
@@ -160,6 +175,9 @@ The same cycle hides in callbacks. An object stores a callback, and the callback
 `shared_ptr` to the object:
 
 ```cpp
+struct Button { std::function<void()> on_click; };
+auto button = std::make_shared<Button>();
+
 button->on_click = [button] { /* ... */ };       // leak: the callback owns its owner
 
 std::weak_ptr<Button> weak = button;              // fix
@@ -178,6 +196,10 @@ An object that needs a `shared_ptr` to itself (to hand to a callback, for instan
 already owns the object:
 
 ```cpp
+struct Session : std::enable_shared_from_this<Session> {
+  std::shared_ptr<Session> self() { return shared_from_this(); }
+};
+
 auto s = std::make_shared<Session>();
 auto again = s->self();            // fine: a second owner of the same object
 

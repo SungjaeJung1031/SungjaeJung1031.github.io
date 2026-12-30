@@ -45,6 +45,8 @@ All the examples are in the
 `cpp20/ranges_views/`. Each claim on this page is a `CHECK` or `static_assert` there, and CI runs
 them with GCC and Clang, with and without AddressSanitizer.
 
+`CHECK(x)` is a small test macro: if `x` is false, the program reports it and exits with an error.
+
 ## The big picture: eager vs lazy
 
 With the same `v`, here's the classic eager way to get the squares of the even numbers:
@@ -171,6 +173,8 @@ iterator on a **temporary** range, you get a `std::ranges::dangling` instead of 
 using it doesn't compile:
 
 ```cpp
+std::vector<int> make_vector() { return {1, 2, 3}; }
+
 auto it = std::ranges::find(make_vector(), 3);
 static_assert(std::is_same_v<decltype(it), std::ranges::dangling>);
 // *it;   // compile error: std::ranges::dangling can't be dereferenced

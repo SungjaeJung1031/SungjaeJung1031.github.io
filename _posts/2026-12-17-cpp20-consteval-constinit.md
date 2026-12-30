@@ -19,6 +19,8 @@ order bug, and how to build lookup tables with ordinary code.
 The examples are in [cpp-std-examples](https://github.com/SungjaeJung1031/cpp-std-examples) under
 `cpp20/consteval_constinit/`. Every compile error quoted here was checked with GCC 13 and Clang 18.
 
+`CHECK(x)` is a small test macro: if `x` is false, the program reports it and exits with an error.
+
 ## The four keywords at a glance
 
 | Keyword | Guarantees | Variable still mutable? |
@@ -37,6 +39,7 @@ normal code otherwise. Same function, both worlds:
 
 ```cpp
 constexpr int square(int x) { return x * x; }
+int runtime_value();              // returns 3, but the compiler can't see that
 
 static_assert(square(4) == 16);   // evaluated by the compiler
 const int x = runtime_value();
@@ -62,6 +65,7 @@ consteval std::uint32_t fnv1a(std::string_view s) {
   return h;
 }
 
+// hash_of_input: the same hash of the user's input, computed at run time
 switch (hash_of_input) {
   case fnv1a("start"): ...   // case labels must be constants: consteval guarantees it
   case fnv1a("stop"):  ...

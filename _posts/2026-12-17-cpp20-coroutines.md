@@ -19,6 +19,8 @@ questions: what is the coroutine frame, who owns it, and when does the body actu
 The example is in [cpp-std-examples](https://github.com/SungjaeJung1031/cpp-std-examples) under
 `cpp20/coroutines/`.
 
+`CHECK(x)` is a small test macro: if `x` is false, the program reports it and exits with an error.
+
 ## A function that can stop in the middle
 
 A normal function runs from the first line to `return`, and its locals live on the stack for
@@ -128,6 +130,15 @@ A few choices worth explaining:
 The test checks this order directly with a coroutine that writes into a trace:
 
 ```cpp
+std::vector<std::string> trace;
+Generator<int> traced() {
+  trace.push_back("body starts");
+  co_yield 1;
+  trace.push_back("after 1");
+  co_yield 2;
+  trace.push_back("body ends");
+}
+
 auto g = traced();
 CHECK(trace.empty());                          // creating it ran nothing
 auto it = g.begin();
@@ -152,6 +163,8 @@ Generator<std::uint64_t> fibonacci() {
   }
 }
 
+auto is_even = [](std::uint64_t x) { return x % 2 == 0; };
+
 for (auto x : fibonacci() | views::take(10)) ...                 // 0 1 1 2 3 5 8 13 21 34
 for (auto x : fibonacci() | views::filter(is_even) | views::take(4)) ...  // 0 2 8 34
 ```
@@ -160,6 +173,8 @@ Where coroutines really pay off is state that would otherwise need a hand-writte
 A preorder tree walk is three lines instead of an iterator with an explicit stack:
 
 ```cpp
+struct Node { int value; std::vector<Node> children; };
+
 Generator<int> preorder(const Node& n) {
   co_yield n.value;
   for (const Node& c : n.children)

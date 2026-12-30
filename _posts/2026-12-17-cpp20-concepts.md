@@ -19,6 +19,8 @@ can do.
 The examples are in [cpp-std-examples](https://github.com/SungjaeJung1031/cpp-std-examples) under
 `cpp20/concepts/`.
 
+`CHECK(x)` is a small test macro: if `x` is false, the program reports it and exits with an error.
+
 ## Before concepts
 
 To say "this template only accepts integers" in C++17, you wrote:
@@ -114,6 +116,7 @@ template <class T>
 concept Hashable = requires(const T& t) {
   { std::hash<T>{}(t) } -> std::convertible_to<std::size_t>;
 };
+struct NoHash {};                          // no std::hash for it
 static_assert(Hashable<std::string>);
 static_assert(!Hashable<NoHash>);
 ```

@@ -79,12 +79,13 @@ threads have arrived and before any is released. That's the one single-threaded 
 step, which makes it the place for bookkeeping like swapping double buffers:
 
 ```cpp
+constexpr int kThreads = 4, kSteps = 3, kN = 1000;
 std::vector<int> cur(kN, 1), next(kN, 0);
 std::barrier sync{kThreads, [&]() noexcept {
   std::swap(cur, next);      // no other thread is running right now
 }};
 
-// in each of kThreads threads:
+// in thread number t (0 to kThreads - 1):
 for (int step = 0; step < kSteps; ++step) {
   for (int i = t; i < kN; i += kThreads) next[i] = cur[i] * 2;   // read cur, write next
   sync.arrive_and_wait();                                       // swap happens here

@@ -71,6 +71,11 @@ That's not allowed: a function parameter pack must be last, so nothing can follo
 well-known fix is to attach the location to the **format string** instead:
 
 ```cpp
+// "/home/me/app/main.cpp" -> "main.cpp"
+constexpr std::string_view basename(std::string_view path) {
+  return path.substr(path.find_last_of("/\\") + 1);
+}
+
 template <class... Args>
 struct FormatWithLocation {
   std::format_string<Args...> fmt;

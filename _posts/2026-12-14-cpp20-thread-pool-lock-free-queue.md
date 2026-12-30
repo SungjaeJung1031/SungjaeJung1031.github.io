@@ -70,6 +70,7 @@ class MpmcQueue {
   struct Cell {
     std::atomic<std::size_t> seq;
     alignas(T) std::byte storage[sizeof(T)];
+    T* ptr();                         // storage, seen as a T
   };
 
   const std::size_t mask_;            // capacity - 1 (capacity is a power of two)
@@ -175,6 +176,7 @@ report full. One number answers both "is it ready?" and "is this the right lap?"
 ### `try_push`
 
 ```cpp
+Cell* cell;
 std::size_t pos = enqueue_pos_.value.load(std::memory_order_relaxed);
 while (true) {
   cell = &cells_[pos & mask_];
@@ -215,6 +217,7 @@ position; it doesn't publish data. The `release` store in step 6 pairs with the 
 ### `try_pop`
 
 ```cpp
+Cell* cell;
 std::size_t pos = dequeue_pos_.value.load(std::memory_order_relaxed);
 while (true) {
   cell = &cells_[pos & mask_];
@@ -254,6 +257,9 @@ It's the mirror image of push:
 
 ```cpp
 class LockFreeThreadPool {
+  using Task = std::function<void()>;
+  static constexpr int kSpinTries = 64;
+
   MpmcQueue<Task> queue_;
   alignas(kCacheLine) std::atomic<std::uint32_t> epoch_{0};
   alignas(kCacheLine) std::atomic<int> sleepers_{0};

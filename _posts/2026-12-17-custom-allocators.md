@@ -17,6 +17,8 @@ The examples are in [cpp-under-the-hood](https://github.com/SungjaeJung1031/cpp-
 under `memory/custom_allocators/`. The test replaces the global `operator new` with a counting
 version, so it can prove claims like "this container never touched the heap".
 
+`CHECK(x)` is a small test macro: if `x` is false, the program reports it and exits with an error.
+
 ## An arena: allocation is a pointer bump
 
 <img src="{{ '/assets/img/content/allocators/arena.svg' | relative_url }}" alt="A 24-byte buffer: allocate(1,1) takes byte 0, allocate(8,8) skips 7 bytes of padding and takes bytes 8 to 15, allocate(4,4) takes 16 to 19, and the cur pointer is at 20. After reset(), cur is back at 0 and the whole buffer is free" style="width:100%; max-width:760px;" />
@@ -72,8 +74,11 @@ A pool hands out blocks of a single size. Free blocks form a linked list, and th
 stored **inside the free block itself**, so the pool needs no extra memory per block:
 
 ```cpp
+struct Node { Node* next; };   // what a free block holds
+Node* free_ = nullptr;         // head of the list of free blocks
+
 void* allocate() {
-  if (!free_) grow();          // carve a new chunk into blocks
+  if (!free_) grow();          // add a new chunk of free blocks
   Node* n = free_;
   free_ = n->next;             // pop
   return n;
@@ -88,9 +93,11 @@ void deallocate(void* p) noexcept {
 Both operations are O(1) with no branches beyond the empty check. Because every block is the same
 size, a freed block always fits the next request: step 4 of the fragmentation post, built in. And
 because the list is LIFO, the block you get back is usually the one just freed, which is still in
-cache. The test checks that blocks are packed back to back with no header:
+cache. The test checks that blocks are packed back to back with no header (`addr()` turns a pointer
+into an integer):
 
 ```cpp
+Pool<32> pool;                    // 32-byte blocks
 void* x = pool.allocate();
 void* y = pool.allocate();
 CHECK(addr(y) - addr(x) == 32);   // glibc would put 16 bytes of chunk overhead between them
@@ -123,10 +130,11 @@ struct ArenaAllocator {
 
 The converting constructor matters for node-based containers. A `std::list<int, ArenaAllocator<int>>`
 never allocates an `int`; it **rebinds** the allocator to its internal node type and allocates
-nodes. The test builds a vector and a list in a 4 KiB stack buffer and checks the global heap
-counter didn't move:
+nodes. The test builds a vector and a list in a 4 KiB stack buffer and checks that `g_heap_allocs`,
+the counter in the replaced `operator new`, didn't move:
 
 ```cpp
+const long heap_before = g_heap_allocs;
 alignas(std::max_align_t) std::byte buffer[4096];
 Arena arena(buffer, sizeof(buffer));
 std::vector<int, ArenaAllocator<int>> v{ArenaAllocator<int>(arena)};

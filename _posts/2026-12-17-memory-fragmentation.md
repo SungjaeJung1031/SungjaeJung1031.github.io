@@ -19,6 +19,8 @@ The examples are in [cpp-under-the-hood](https://github.com/SungjaeJung1031/cpp-
 under `memory/fragmentation/`. Numbers are from glibc 2.39 on Linux x86-64, read with
 `mallinfo2()` and `/proc/self/statm`.
 
+`CHECK(x)` is a small test macro: if `x` is false, the program reports it and exits with an error.
+
 ## Two kinds
 
 - **Internal fragmentation**: waste *inside* a block. You asked for 8 bytes and got 32.
@@ -30,9 +32,16 @@ under `memory/fragmentation/`. Numbers are from glibc 2.39 on Linux x86-64, read
 <img src="{{ '/assets/img/content/fragmentation/internal.svg' | relative_url }}" alt="Bytes used per malloc call: malloc(8), malloc(16) and malloc(24) each use 32 bytes (75, 50 and 25 percent waste), malloc(25) and malloc(33) use 48, malloc(64) uses 80 and malloc(100) uses 112" style="width:100%; max-width:760px;" />
 
 glibc gives every block an 8-byte header and rounds the chunk to a multiple of 16. The test
-allocates 100,000 blocks and divides the growth of `mallinfo2().uordblks` by the count:
+allocates 100,000 blocks and divides the growth of the heap by the count. Three small helpers read
+glibc's own statistics:
 
 ```cpp
+std::size_t heap_used() { return mallinfo2().uordblks; }   // bytes in live blocks
+std::size_t heap_free() { return mallinfo2().fordblks; }   // free bytes inside the heap
+std::size_t heap_size() { return mallinfo2().arena; }      // bytes taken from the OS
+
+constexpr int kN = 100'000;
+std::vector<void*> v(kN);
 const std::size_t before = heap_used();
 for (auto& p : v) p = std::malloc(8);
 CHECK(double(heap_used() - before) / kN == 32.0);   // 8 bytes asked, 32 used
@@ -50,13 +59,17 @@ same-sized objects with no per-object header (the next post).
 The test reproduces it in four steps:
 
 ```cpp
+std::vector<void*> blocks(kN), bigger(kN / 4), same(kN / 2);
+
 for (auto& p : blocks) p = std::malloc(512);              // 1. 53 MB heap
 for (int i = 0; i < kN; i += 2) std::free(blocks[i]);    // 2. free every other one
 CHECK(heap_free() > 25'000'000);                         //    ~26 MB free
 
+std::size_t size_before = heap_size();
 for (auto& p : bigger) p = std::malloc(1000);            // 3. ask for 25 MB
 CHECK(heap_size() - size_before > 24'000'000);           //    heap still grows ~25 MB
 
+std::size_t size_before_same = heap_size();
 for (auto& p : same) p = std::malloc(512);               // 4. same size as the holes
 CHECK(heap_size() <= size_before_same);                  //    fits, no growth
 ```

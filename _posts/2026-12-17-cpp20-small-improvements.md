@@ -17,6 +17,8 @@ everyday code reads, and several of them come up in code reviews as "why didn't 
 The example is in [cpp-std-examples](https://github.com/SungjaeJung1031/cpp-std-examples) under
 `cpp20/small_improvements/`. Every snippet below is a `CHECK` or `static_assert` there.
 
+`CHECK(x)` is a small test macro: if `x` is false, the program reports it and exits with an error.
+
 <img src="{{ '/assets/img/content/small-improvements/before-after.svg' | relative_url }}" alt="Before and after C++20: erase-remove becomes std::erase, find not equal end becomes contains, rfind at 0 becomes starts_with, make_unique of an aggregate needs no temporary, std::array with a spelled size becomes to_array, (a+b)/2 becomes midpoint, a hand-typed pi becomes std::numbers::pi" style="width:100%; max-width:760px;" />
 
 ## Containers and strings
@@ -109,6 +111,7 @@ plain structs, which have no constructor to forward to:
 ```cpp
 struct Point { int x, y; };
 auto p = std::make_unique<Point>(1, 2);  // C++17: error, no matching constructor
+std::vector<Point> pts;
 pts.emplace_back(3, 4);
 ```
 
@@ -128,7 +131,9 @@ dangles (C++23 extends the temporary's lifetime, C++20 doesn't).
 `switch`:
 
 ```cpp
-switch (c) {
+enum class Color { red, green, blue };
+
+switch (c) {   // c is a Color
   using enum Color;
   case red:   return "red";
   case green: return "green";
@@ -143,6 +148,10 @@ take no space. Before C++20 you got this only by inheriting from the empty type 
 optimization), which is why so much library code inherits from its allocator.
 
 ```cpp
+struct Empty {};
+struct WithEmpty   { Empty e; int value; };
+struct WithNoUnique { [[no_unique_address]] Empty e; int value; };
+
 static_assert(sizeof(WithEmpty) > sizeof(int));     // 8 on x86-64
 static_assert(sizeof(WithNoUnique) == sizeof(int)); // 4
 ```

@@ -67,6 +67,10 @@ A C++ 2D array (or a `vector` indexed as `i * N + j`) is stored **row after row*
 by row reads memory in order. Summing it column by column jumps a whole row (16 KiB) on every step.
 
 ```cpp
+constexpr int N = 4096;
+std::vector<int> m(N * N, 1);
+long sum = 0;
+
 for (int i = 0; i < N; ++i)          // 7.3 ms
   for (int j = 0; j < N; ++j) sum += m[i * N + j];
 
@@ -87,6 +91,8 @@ multiply, transpose), *blocking* (working on tiles that fit in cache) gets the s
 ## vector vs list
 
 ```cpp
+std::vector<int> keys = ...;   // 4 million ints in random order
+
 std::vector<int> vec(keys.begin(), keys.end());
 std::list<int>   in_order(keys.begin(), keys.end());
 std::list<int>   scattered(keys.begin(), keys.end());

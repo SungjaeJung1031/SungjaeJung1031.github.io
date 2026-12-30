@@ -24,6 +24,8 @@ The examples are in the
 [cpp-std-examples](https://github.com/SungjaeJung1031/cpp-std-examples) repository under
 `cpp20/bit_countr_one/`. Every value on this page is a `CHECK` there.
 
+`CHECK(x)` is a small test macro: if `x` is false, the program reports it and exits with an error.
+
 ## Counting from each end
 
 Four functions count consecutive equal bits, from the high end (`l` for left) or the low end

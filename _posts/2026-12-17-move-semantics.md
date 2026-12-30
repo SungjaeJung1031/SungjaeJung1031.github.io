@@ -16,7 +16,8 @@ surprising enough that it's worth counting every copy and move to check them.
 
 The examples are in [cpp-under-the-hood](https://github.com/SungjaeJung1031/cpp-under-the-hood)
 under `performance/move_semantics/`. The test uses a `Tracer` type that counts its own copies and
-moves, so each claim below is a `CHECK` on those counts. Timings are GCC 13 and Clang 18 at -O2.
+moves (`T` in the snippets below), so each claim is checked on
+those counts. Timings are GCC 13 and Clang 18 at -O2.
 
 ## Copy vs move
 
@@ -76,6 +77,7 @@ copied), and copies otherwise.
 <img src="{{ '/assets/img/content/move-semantics/vector-growth.svg' | relative_url }}" alt="When a full vector grows it allocates twice the space and transfers the old elements. With a noexcept move constructor it moves them; without noexcept it copies them so that the old buffer stays intact if something throws. Pushing a million 48-character strings: 27.4 ms with a noexcept move, 69.0 ms when the move isn't noexcept, 25.2 ms with reserve first" style="width:100%; max-width:760px;" />
 
 ```cpp
+template <bool kNoexcept>
 struct Str {
   std::string s;
   Str(Str&& o) noexcept(kNoexcept) : s(std::move(o.s)) {}   // the only difference

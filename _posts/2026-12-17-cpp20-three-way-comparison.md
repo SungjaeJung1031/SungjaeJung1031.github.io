@@ -19,6 +19,8 @@ one line.
 The examples are in [cpp-std-examples](https://github.com/SungjaeJung1031/cpp-std-examples) under
 `cpp20/three_way/`.
 
+`CHECK(x)` is a small test macro: if `x` is false, the program reports it and exits with an error.
+
 ## One defaulted line
 
 ```cpp
