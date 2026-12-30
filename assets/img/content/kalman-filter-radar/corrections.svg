@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 262" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="262" fill="#fff"/>
+<text xml:space="preserve" x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">Each measurement removes uncertainty in one direction</text>
+<text xml:space="preserve" x="100" y="54" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">start</text>
+<text xml:space="preserve" x="100" y="72" font-size="11" text-anchor="middle" font-weight="normal" fill="#555">position</text>
+<path d="M39.4,181.0 L160.6,111.0" stroke="#999" stroke-width="1" stroke-dasharray="4 4"/>
+<ellipse cx="100" cy="146" rx="56.4" ry="56.4" transform="rotate(-0.0 100 146)" fill="#2a78d6" fill-opacity="0.18" stroke="#2a78d6" stroke-width="1.6"/>
+<text xml:space="preserve" x="100" y="222" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">unknown within 1 m</text>
+<text xml:space="preserve" x="286" y="54" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">+ range</text>
+<text xml:space="preserve" x="286" y="72" font-size="11" text-anchor="middle" font-weight="normal" fill="#555">position</text>
+<path d="M225.4,181.0 L346.6,111.0" stroke="#999" stroke-width="1" stroke-dasharray="4 4"/>
+<ellipse cx="286" cy="146" rx="56.3" ry="13.7" transform="rotate(60.0 286 146)" fill="#2a78d6" fill-opacity="0.18" stroke="#2a78d6" stroke-width="1.6"/>
+<text xml:space="preserve" x="286" y="222" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">known along the line</text>
+<text xml:space="preserve" x="472" y="54" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">+ angle</text>
+<text xml:space="preserve" x="472" y="72" font-size="11" text-anchor="middle" font-weight="normal" fill="#555">position</text>
+<path d="M411.4,181.0 L532.6,111.0" stroke="#999" stroke-width="1" stroke-dasharray="4 4"/>
+<ellipse cx="472" cy="146" rx="13.7" ry="11.6" transform="rotate(-30.0 472 146)" fill="#2a78d6" fill-opacity="0.18" stroke="#2a78d6" stroke-width="1.6"/>
+<text xml:space="preserve" x="472" y="222" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">known across it too</text>
+<text xml:space="preserve" x="658" y="54" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">+ range rate</text>
+<text xml:space="preserve" x="658" y="72" font-size="11" text-anchor="middle" font-weight="normal" fill="#555">velocity</text>
+<path d="M597.4,181.0 L718.6,111.0" stroke="#999" stroke-width="1" stroke-dasharray="4 4"/>
+<ellipse cx="658" cy="146" rx="57.0" ry="1.2" transform="rotate(60.0 658 146)" fill="#008a17" fill-opacity="0.18" stroke="#008a17" stroke-width="1.6"/>
+<text xml:space="preserve" x="658" y="222" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">known along the line</text>
+<text xml:space="preserve" x="20" y="248" font-size="10" text-anchor="start" font-weight="normal" fill="#555">Dashed: the line of sight, 12 m to the car at 30°. Ellipses contain 95%. The velocity has its own scale: it starts unknown within 15 m/s.</text>
+</svg>

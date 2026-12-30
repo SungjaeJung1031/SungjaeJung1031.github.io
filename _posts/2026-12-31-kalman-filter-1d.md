@@ -44,7 +44,7 @@ single scan:
   the straight distance to it, in any direction, which is why the scale is drawn as circles.
 - **Green line**: where the own car will drive in the next three seconds, from its recorded position. The angle of the front
   wheels is computed from its speed and turn rate. The filter doesn't use any of this. A tracker that estimates positions
-  needs it, and a later part will use it.
+  needs it: [part 2](/blog/scientific-computing/kalman-filter-radar) does.
 - **Boxes**: the annotations.
 - **Blue arc**: where the filter of this post will place the car. It estimates only a distance, so it can't say in which
   direction.

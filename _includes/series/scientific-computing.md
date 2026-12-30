@@ -12,7 +12,8 @@ step (memory layout, SIMD, multithreading) with before/after measurements for ea
   ([code](https://github.com/SungjaeJung1031/sensor-fusion)):
   1. [**The Kalman filter in one dimension**](/blog/scientific-computing/kalman-filter-1d): the distance
      and speed of the car ahead, how to choose the noise values, and what a filter can't fix
-  2. **Tracking a car with one radar** (planned): range, angle and Doppler in an Extended Kalman Filter
+  2. [**Tracking a car with one radar**](/blog/scientific-computing/kalman-filter-radar): range, angle and
+     Doppler in an Extended Kalman Filter, and why the own turn matters
   3. **Combining five radars** (planned): coordinate frames, different measurement times, and the
      motion of your own car
   4. **Many cars at once** (planned): which measurement belongs to which car, starting and ending tracks
