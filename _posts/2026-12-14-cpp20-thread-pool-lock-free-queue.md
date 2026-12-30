@@ -206,6 +206,8 @@ return true;
    Return immediately and let the caller decide what to do.
 4. If `seq` is ahead, another producer already used this position. Reload and try the next one.
 5. We own the cell now, so no one else can touch it. Construct the element in place.
+   [`std::forward`](/blog/cpp-topics/cpp-techniques/value-categories#forwarding-references) moves `value` if the caller
+   passed a temporary or a `std::move`d object, and copies it otherwise.
 6. **Publish**: set `seq = pos + 1`, telling consumers "this cell is ready".
 
 The memory orderings matter. The CAS in step 2 is `relaxed` because it only decides *who* owns a

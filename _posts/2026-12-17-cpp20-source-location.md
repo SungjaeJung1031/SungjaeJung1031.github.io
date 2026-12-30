@@ -108,6 +108,9 @@ Three pieces make it work:
    parameter. They're deduced from the actual arguments only, and the first parameter is then
    converted to match.
 
+`Args&&... args` with [`std::forward`](/blog/cpp-topics/cpp-techniques/value-categories#forwarding-references) passes each
+argument on the way the caller gave it, without extra copies.
+
 This is the shape real logging libraries use when they support `source_location`.
 
 ## Pitfalls

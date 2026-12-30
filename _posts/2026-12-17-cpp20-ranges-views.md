@@ -139,7 +139,7 @@ for (int x : evens()) { ... }   // v is already destroyed
 
 <img src="{{ '/assets/img/content/views/view-dangling.svg' | relative_url }}" alt="Inside evens(), the filter_view's ref_view points at vector v on the stack. After evens() returns, v and its heap buffer are destroyed, but the returned view still points there. The fix moves v into an owning_view under the filter" style="width:100%; max-width:760px;" />
 
-`v | filter(...)` wraps an lvalue `v` in a `ref_view`, which is just a pointer to `v`. When
+`v | filter(...)` wraps an [lvalue](/blog/cpp-topics/cpp-techniques/value-categories) `v` (a named object) in a `ref_view`, which is just a pointer to `v`. When
 `evens()` returns, `v` is destroyed and the view points into a dead stack frame. The repository
 has this exact code in `traps/dangling_view.cpp` (built only with `-DCSE_BUILD_TRAPS=ON`).
 AddressSanitizer stops it on the first read:
@@ -152,7 +152,7 @@ READ of size 8 at 0x7ff081700068 thread T0
 
 Without a sanitizer it may print the right answer, which is the dangerous part.
 
-**The fix** is one `std::move`. An rvalue container piped into an adaptor is moved into an
+**The fix** is one `std::move`. An rvalue container (a temporary, or one passed through `std::move`) piped into an adaptor is moved into an
 `owning_view`, so the pipeline carries the vector with it:
 
 ```cpp
@@ -240,7 +240,8 @@ void print_all(auto&& r)      { for (const auto& x : r) std::cout << x; }   // w
 ```
 
 `filter`, `drop_while`, `split` and `chunk_by` (C++23) all behave this way. Take views by
-forwarding reference (`auto&&`) or by value. Views are cheap to copy.
+[forwarding reference](/blog/cpp-topics/cpp-techniques/value-categories#forwarding-references) (`auto&&`, which accepts
+both named views and temporaries) or by value. Views are cheap to copy.
 
 ## Quick review
 

@@ -102,7 +102,9 @@ auto submit(F&& f, Args&&... args) -> std::future<std::invoke_result_t<F, Args..
 2. **`std::packaged_task<R()>`** wraps the work and connects it to a `std::future`. If the task
    throws, the exception is stored and rethrown by `future.get()` on the caller's thread.
 3. **Pack expansion in a lambda capture** (`... a = std::forward<Args>(args)`) is new in C++20.
-   It moves the arguments into the task, so move-only arguments such as `std::unique_ptr` work.
+   [`std::forward`](/blog/cpp-topics/cpp-techniques/value-categories#forwarding-references) moves temporaries and
+   `std::move`d arguments into the task and copies the rest, so move-only arguments such as
+   `std::unique_ptr` work.
 4. The caller gets the `future` before the task is even queued, so there's no race on it.
 5. **Push under the lock.** The `{ }` block keeps the lock as short as possible: just the push.
    The `shared_ptr` is there only because `std::function` requires a copyable callable and

@@ -12,7 +12,8 @@ permalink: /blog/cpp-topics/performance/move-semantics
 The third post of the **performance fundamentals** series. Move semantics, added in
 C++11, raises three practical questions: *what does `std::move` do, why should a move
 constructor be `noexcept`, and when does returning a local copy it?* The short answers are
-surprising enough that it's worth counting every copy and move to check them.
+surprising enough that it's worth counting every copy and move to check them. If *lvalue* and
+*rvalue* are new words, [Value categories](/blog/cpp-topics/cpp-techniques/value-categories) explains them step by step.
 
 The examples are in [cpp-under-the-hood](https://github.com/SungjaeJung1031/cpp-under-the-hood)
 under `performance/move_semantics/`. The test uses a `Tracer` type that counts its own copies and
@@ -56,7 +57,10 @@ T d = std::move(c);     // const T&& can't bind to T&&: the copy constructor run
 The last case is a classic bug: `std::move` on a `const` object compiles without a warning and
 silently copies. The test checks it (`copies == 1, moves == 0`).
 
-The rvalue reference vocabulary in one table:
+An expression's **category** says whether it can be moved from. An **lvalue** refers to an object that
+can be used again, usually by name. A **prvalue** is a temporary value. An **xvalue** is an existing
+object marked as no longer needed. Prvalues and xvalues together are **rvalues**, and `T&&`, an
+**rvalue reference**, accepts only those ([more in Value categories](/blog/cpp-topics/cpp-techniques/value-categories)):
 
 | expression | category | binds to |
 |---|---|---|
@@ -66,7 +70,7 @@ The rvalue reference vocabulary in one table:
 
 A named rvalue reference is itself an lvalue. Inside `void f(T&& t)`, you must write
 `std::move(t)` again to pass it on as an rvalue (or `std::forward<U>(t)` in a template taking
-`U&&`).
+`U&&`, which [keeps the category the caller passed](/blog/cpp-topics/cpp-techniques/value-categories#forwarding-references)).
 
 ## Why the move constructor must be `noexcept`
 

@@ -72,10 +72,13 @@ C++23 / C++26 are planned next (`std::expected`, `std::ranges::to`, deducing `th
 Patterns and pitfalls from real codebases, each with a self-checking example.
 ([code](https://github.com/SungjaeJung1031/cpp-tricks))
 
-- **X-Macros**: one list that generates an enum, its string conversions, and lookup tables
-- **Template metaprogramming**: traits, SFINAE vs `if constexpr` vs concepts, type lists, CRTP
-- **Keywords that are easy to get wrong**: `constexpr`/`consteval`/`constinit`, `inline`,
-  `static`, `noexcept`, `volatile`, and more
+1. [**Value categories: lvalues, rvalues and forwarding**](/blog/cpp-topics/cpp-techniques/value-categories):
+   what may be moved from, why a `T&&` variable is an lvalue, and what `std::forward` does
+2. **Keywords that are easy to get wrong** (planned): `constexpr`/`consteval`/`constinit`, `inline`,
+   `static`, `noexcept`, `volatile`, and more
+3. **Template metaprogramming** (planned): traits, SFINAE vs `if constexpr` vs concepts, type lists,
+   CRTP
+4. **X-Macros** (planned): one list that generates an enum, its string conversions, and lookup tables
 
 {{ include.h | default: '##' }} [Performance fundamentals](/blog/topics/performance/)
 
