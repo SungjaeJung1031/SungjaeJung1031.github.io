@@ -13,8 +13,8 @@ permalink: /blog/cpp-topics/modern-cpp/coroutines
 The [`std::views` post](/blog/cpp-topics/modern-cpp/views) showed lazy sequences that the library
 builds for you. Coroutines let you write your own lazy sequence as a plain loop with `co_yield` in
 it. C++20 ships only the **language hooks**, not a ready-made generator type (that comes in
-C++23), so this post builds one. Seeing the parts is the best way to answer the usual interview
-questions: what is the coroutine frame, who owns it, and when does the body actually run?
+C++23), so this post builds one. Seeing the parts is the best way to understand
+how it works: what is the coroutine frame, who owns it, and when does the body actually run?
 
 The example is in [cpp-std-examples](https://github.com/SungjaeJung1031/cpp-std-examples) under
 `cpp20/coroutines/`.
@@ -271,5 +271,5 @@ it doesn't escape (HALO) and inline it. You can also give `promise_type` its own
   parameters dangerous.
 - C++23 adds `std::generator`; use it when available instead of your own.
 
-Next is the wrap-up group: a list of **small C++20 improvements** that come up in code reviews and
-interviews.
+Next is the wrap-up group: a list of **small C++20 improvements** that come up in everyday
+code.

@@ -12,8 +12,8 @@ permalink: /blog/cpp-topics/memory/fragmentation
 The [previous post](/blog/cpp-topics/memory/stack-and-heap) ended with a question: why does a
 process often keep its memory after freeing lots of objects? The answer is **fragmentation**:
 memory that is free, but not in a shape anyone can use. It's the reason long-running services
-(EDA tools, databases, game servers) slowly grow, and a common senior interview question:
-"what is fragmentation, and how would you fix it?"
+(EDA tools, databases, game servers) slowly grow. This
+post shows what fragmentation looks like and how to reduce it.
 
 The examples are in [cpp-under-the-hood](https://github.com/SungjaeJung1031/cpp-under-the-hood)
 under `memory/fragmentation/`. Numbers are from glibc 2.39 on Linux x86-64, read with

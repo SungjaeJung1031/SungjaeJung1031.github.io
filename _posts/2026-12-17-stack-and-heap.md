@@ -10,7 +10,7 @@ permalink: /blog/cpp-topics/memory/stack-and-heap
 ---
 
 The first post of the **memory management** series. "Stack is fast, heap is slow" is the usual
-answer in an interview. The follow-up questions are where it gets interesting: *why* is the stack
+short answer. The details behind it are more interesting: *why* is the stack
 fast, what exactly does `malloc` do, and how slow is slow? This post answers them with addresses
 and timings from a real process.
 

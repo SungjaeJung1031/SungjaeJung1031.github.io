@@ -49,7 +49,7 @@ std::erase_if(v, [](int x) { return x % 2 == 0; });  // v == {1, 3, 5}
 std::erase_if(ages, [](const auto& kv) { return kv.second > 40; });
 ```
 
-The classic interview bug, calling `v.erase(std::remove(...))` without the second `end()`
+The classic bug, calling `v.erase(std::remove(...))` without the second `end()`
 argument, which erases only one element, can't happen any more.
 
 **`std::to_array`** deduces both the element type and the size:

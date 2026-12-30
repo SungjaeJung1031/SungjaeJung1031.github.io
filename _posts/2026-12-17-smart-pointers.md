@@ -10,7 +10,7 @@ permalink: /blog/cpp-topics/memory/smart-pointers
 ---
 
 The fourth post of the **memory management** series. Smart pointers are the everyday way C++
-manages heap memory, and interviewers like them because the follow-up questions go deep fast:
+manages heap memory. They look simple, but a few details decide what they cost and how safe they are:
 *what's inside a `shared_ptr`, why `make_shared`, what does the reference count cost, and how do you
 leak memory with no raw `new` anywhere?*
 

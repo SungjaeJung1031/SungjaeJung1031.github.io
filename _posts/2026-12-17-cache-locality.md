@@ -9,8 +9,8 @@ blurb: "Cache lines, a load that costs 1.3 ns or 200 ns depending on where the d
 permalink: /blog/cpp-topics/performance/cache-locality
 ---
 
-The first post of the **performance fundamentals** series. Almost every performance interview
-question about data structures comes back to one fact: *memory is slow, caches are fast, and the
+The first post of the **performance fundamentals** series. Many performance
+questions about data structures come back to one fact: *memory is slow, caches are fast, and the
 CPU moves data in 64-byte lines.* "Why is `vector` faster than `list` even for inserts in the
 middle?", "Why does loop order matter for a matrix?", "What's data-oriented design?" are all this
 one idea. This post measures it.

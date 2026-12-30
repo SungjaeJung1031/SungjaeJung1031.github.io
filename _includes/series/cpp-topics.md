@@ -1,6 +1,6 @@
 {{ include.h | default: '##' }} [Concurrency](/blog/topics/concurrency/)
 
-**Concurrency basics** (planned), the questions every C++ interview asks:
+**Concurrency basics** (planned), the problems every multithreaded program has to handle:
 
 1. Race conditions and data races: what the memory model forbids, and catching them with
    ThreadSanitizer

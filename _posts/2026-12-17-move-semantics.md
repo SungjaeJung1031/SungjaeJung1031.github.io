@@ -9,8 +9,8 @@ blurb: "std::move is a cast, a move steals a buffer in 0.02 us where a copy take
 permalink: /blog/cpp-topics/performance/move-semantics
 ---
 
-The third post of the **performance fundamentals** series. Move semantics is the C++11 feature
-that every C++ interview reaches sooner or later: *what does `std::move` do, why should a move
+The third post of the **performance fundamentals** series. Move semantics, added in
+C++11, raises three practical questions: *what does `std::move` do, why should a move
 constructor be `noexcept`, and when does returning a local copy it?* The short answers are
 surprising enough that it's worth counting every copy and move to check them.
 
