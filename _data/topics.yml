@@ -40,3 +40,9 @@ probabilistic-models:
   series_url: /blog/scientific-computing/
   url: /blog/topics/probabilistic-models/
   description: "Hidden Markov Models, Kalman filters and other estimation methods."
+simulation-graphics:
+  name: Physical simulation & graphics
+  series: Scientific Computing
+  series_url: /blog/scientific-computing/
+  url: /blog/topics/simulation-graphics/
+  description: "Cloth made of points and springs, and how a mesh becomes a picture."

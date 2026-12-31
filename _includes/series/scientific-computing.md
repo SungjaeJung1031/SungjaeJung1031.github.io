@@ -32,3 +32,12 @@ step (memory layout, SIMD, multithreading) with before/after measurements for ea
      the samples, compared on the same integrals, and when the clever ones bring nothing
   2. [**Importance sampling**](/blog/scientific-computing/importance-sampling): the probability of rare events,
      how to find the right place to sample, and how it can be confidently wrong
+
+{{ include.h | default: '##' }} [Physical simulation & graphics](/blog/topics/simulation-graphics/)
+
+Two posts about the basics behind 3D cloth
+([code](https://github.com/SungjaeJung1031/cloth-simulation)):
+
+1. [**Cloth from points and springs**](/blog/scientific-computing/mass-spring-cloth): forces, time steps, why a
+   simulation explodes, and a cloth to play with
+2. **From mesh to pixels** (planned): reading a triangle mesh, and drawing it with a small renderer

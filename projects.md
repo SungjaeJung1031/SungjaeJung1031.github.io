@@ -26,6 +26,17 @@ items:
         url: https://github.com/SungjaeJung1031/hmm-lib
       - name: Blog post
         url: /blog/scientific-computing/hmm-lib
+  - title: cloth-simulation
+    status: C++20
+    description: >-
+      A piece of cloth made of points and springs. It falls on a ball, hangs in the wind, and explodes if the time
+      step is too large. With measurements of how large it may be, how far the cloth stretches and what a step costs,
+      and an interactive demo. A small renderer is planned next.
+    links:
+      - name: Code
+        url: https://github.com/SungjaeJung1031/cloth-simulation
+      - name: Blog post
+        url: /blog/scientific-computing/mass-spring-cloth
   - title: sampling-methods
     status: C++20
     description: >-

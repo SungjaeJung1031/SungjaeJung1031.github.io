@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 236" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="236" fill="#fff"/>
+<text xml:space="preserve" x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">One square of the net: calculated with springs, drawn as triangles</text>
+<path d="M150.0,62.0 L168.7,62.0 L173.2,66.0 L177.8,58.0 L182.3,66.0 L186.8,58.0 L191.4,66.0 L195.9,58.0 L200.5,66.0 L205.0,58.0 L209.5,66.0 L214.1,58.0 L218.6,66.0 L223.1,58.0 L227.7,66.0 L232.2,58.0 L236.8,66.0 L241.3,62.0 L260.0,62.0" fill="none" stroke="#2a78d6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M260.0,62.0 L260.0,80.7 L256.0,85.2 L264.0,89.8 L256.0,94.3 L264.0,98.8 L256.0,103.4 L264.0,107.9 L256.0,112.5 L264.0,117.0 L256.0,121.5 L264.0,126.1 L256.0,130.6 L264.0,135.1 L256.0,139.7 L264.0,144.2 L256.0,148.8 L260.0,153.3 L260.0,172.0" fill="none" stroke="#2a78d6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M150.0,172.0 L168.7,172.0 L173.2,176.0 L177.8,168.0 L182.3,176.0 L186.8,168.0 L191.4,176.0 L195.9,168.0 L200.5,176.0 L205.0,168.0 L209.5,176.0 L214.1,168.0 L218.6,176.0 L223.1,168.0 L227.7,176.0 L232.2,168.0 L236.8,176.0 L241.3,172.0 L260.0,172.0" fill="none" stroke="#2a78d6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M150.0,62.0 L150.0,80.7 L146.0,85.2 L154.0,89.8 L146.0,94.3 L154.0,98.8 L146.0,103.4 L154.0,107.9 L146.0,112.5 L154.0,117.0 L146.0,121.5 L154.0,126.1 L146.0,130.6 L154.0,135.1 L146.0,139.7 L154.0,144.2 L146.0,148.8 L150.0,153.3 L150.0,172.0" fill="none" stroke="#2a78d6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M150.0,62.0 L168.7,80.7 L169.2,86.8 L178.1,84.5 L175.8,93.4 L184.7,91.1 L182.4,100.0 L191.3,97.7 L189.0,106.6 L197.9,104.3 L195.6,113.2 L204.5,110.9 L202.2,119.8 L211.1,117.5 L208.8,126.4 L217.7,124.1 L215.4,133.0 L224.3,130.7 L222.0,139.6 L230.9,137.3 L228.6,146.2 L237.5,143.9 L235.2,152.8 L241.3,153.3 L260.0,172.0" fill="none" stroke="#eb6834" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M260.0,62.0 L241.3,80.7 L235.2,81.2 L237.5,90.1 L228.6,87.8 L230.9,96.7 L222.0,94.4 L224.3,103.3 L215.4,101.0 L217.7,109.9 L208.8,107.6 L211.1,116.5 L202.2,114.2 L204.5,123.1 L195.6,120.8 L197.9,129.7 L189.0,127.4 L191.3,136.3 L182.4,134.0 L184.7,142.9 L175.8,140.6 L178.1,149.5 L169.2,147.2 L168.7,153.3 L150.0,172.0" fill="none" stroke="#eb6834" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="150.0" cy="62.0" r="6" fill="#222"/>
+<circle cx="260.0" cy="62.0" r="6" fill="#222"/>
+<circle cx="260.0" cy="172.0" r="6" fill="#222"/>
+<circle cx="150.0" cy="172.0" r="6" fill="#222"/>
+<text xml:space="preserve" x="205" y="204" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">For the motion</text>
+<text xml:space="preserve" x="205" y="221" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#555">4 points and the springs between them</text>
+<path d="M490,62 L600,62 L490,172 z" fill="#bcd3f2" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+<path d="M600,62 L600,172 L490,172 z" fill="#8fb6ea" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="490.0" cy="62.0" r="6" fill="#222"/>
+<circle cx="600.0" cy="62.0" r="6" fill="#222"/>
+<circle cx="600.0" cy="172.0" r="6" fill="#222"/>
+<circle cx="490.0" cy="172.0" r="6" fill="#222"/>
+<text xml:space="preserve" x="545" y="204" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">For the picture</text>
+<text xml:space="preserve" x="545" y="221" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#555">the same 4 points and 2 triangles</text>
+<path d="M320,117 h100 m-9,-6 l9,6 l-9,6" fill="none" stroke="#777" stroke-width="1.6"/>
+<text xml:space="preserve" x="370" y="107" font-size="11" text-anchor="middle" font-weight="normal" fill="#555">same places</text>
+</svg>
