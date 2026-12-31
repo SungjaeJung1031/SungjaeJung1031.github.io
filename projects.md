@@ -53,6 +53,8 @@ items:
         url: /blog/scientific-computing/place-and-route
       - name: "Layout and parasitics"
         url: /blog/scientific-computing/parasitics
+      - name: "EMIR and the power supply"
+        url: /blog/scientific-computing/emir
   - title: cloth-simulation
     status: C++20
     description: >-

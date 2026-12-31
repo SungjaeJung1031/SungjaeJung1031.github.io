@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="250" fill="#fff"/>
+<text xml:space="preserve" x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">Electromigration: electrons push the atoms of the wire along</text>
+<text xml:space="preserve" x="20" y="94" font-size="13" text-anchor="start" font-weight="bold" fill="#222">new</text>
+<rect x="120" y="60" width="600" height="54" fill="#f2d5bd" stroke="#b9774a" stroke-width="1.5"/>
+<circle cx="150" cy="75" r="5" fill="#257de0"/><path d="M158,75 h34" stroke="#257de0" stroke-width="2" marker-end="url(#a)" fill="none"/>
+<circle cx="265" cy="99" r="5" fill="#257de0"/><path d="M273,99 h34" stroke="#257de0" stroke-width="2" marker-end="url(#a)" fill="none"/>
+<circle cx="380" cy="75" r="5" fill="#257de0"/><path d="M388,75 h34" stroke="#257de0" stroke-width="2" marker-end="url(#a)" fill="none"/>
+<circle cx="495" cy="99" r="5" fill="#257de0"/><path d="M503,99 h34" stroke="#257de0" stroke-width="2" marker-end="url(#a)" fill="none"/>
+<circle cx="610" cy="75" r="5" fill="#257de0"/><path d="M618,75 h34" stroke="#257de0" stroke-width="2" marker-end="url(#a)" fill="none"/>
+<text xml:space="preserve" x="20" y="184" font-size="13" text-anchor="start" font-weight="bold" fill="#222">after years</text>
+<path d="M120,150 H250 q12,30 34,40 q26,-6 30,-40 H560 q30,-26 60,0 H720 V204 H120 Z" fill="#f2d5bd" stroke="#b9774a" stroke-width="1.5"/>
+<text xml:space="preserve" x="284" y="222" font-size="12" text-anchor="middle" font-weight="normal" fill="#c0261c">a gap: more resistance, in the end a break</text>
+<text xml:space="preserve" x="590" y="222" font-size="12" text-anchor="middle" font-weight="normal" fill="#c0261c">a hill: can touch the next wire</text>
+<circle cx="164" cy="196" r="5" fill="#257de0"/><path d="M172,196 h34" stroke="#257de0" stroke-width="2" marker-end="url(#a)" fill="none"/>
+<circle cx="279" cy="196" r="5" fill="#257de0"/><path d="M287,196 h34" stroke="#257de0" stroke-width="2" marker-end="url(#a)" fill="none"/>
+<circle cx="394" cy="196" r="5" fill="#257de0"/><path d="M402,196 h34" stroke="#257de0" stroke-width="2" marker-end="url(#a)" fill="none"/>
+<circle cx="509" cy="196" r="5" fill="#257de0"/><path d="M517,196 h34" stroke="#257de0" stroke-width="2" marker-end="url(#a)" fill="none"/>
+<circle cx="624" cy="196" r="5" fill="#257de0"/><path d="M632,196 h34" stroke="#257de0" stroke-width="2" marker-end="url(#a)" fill="none"/>
+<text xml:space="preserve" x="120" y="136" font-size="12" text-anchor="start" font-weight="normal" fill="#222">blue: electrons. They hit the copper atoms and take some of them along.</text>
+</svg>

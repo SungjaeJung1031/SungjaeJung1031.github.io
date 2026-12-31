@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="330" fill="#fff"/>
+<text xml:space="preserve" x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">The supply grid of a chip is a net of resistors</text>
+<path d="M110,80 H155.0 l3,-6 l6,12 l6,-12 l6,12 l6,-12 l6,12 l4,-6 H240" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M240,80 H285.0 l3,-6 l6,12 l6,-12 l6,12 l6,-12 l6,12 l4,-6 H370" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M370,80 H415.0 l3,-6 l6,12 l6,-12 l6,12 l6,-12 l6,12 l4,-6 H500" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M110,170 H155.0 l3,-6 l6,12 l6,-12 l6,12 l6,-12 l6,12 l4,-6 H240" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M240,170 H285.0 l3,-6 l6,12 l6,-12 l6,12 l6,-12 l6,12 l4,-6 H370" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M370,170 H415.0 l3,-6 l6,12 l6,-12 l6,12 l6,-12 l6,12 l4,-6 H500" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M110,260 H155.0 l3,-6 l6,12 l6,-12 l6,12 l6,-12 l6,12 l4,-6 H240" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M240,260 H285.0 l3,-6 l6,12 l6,-12 l6,12 l6,-12 l6,12 l4,-6 H370" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M370,260 H415.0 l3,-6 l6,12 l6,-12 l6,12 l6,-12 l6,12 l4,-6 H500" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M110,80 V105.0 l-6,3 l12,6 l-12,6 l12,6 l-12,6 l12,6 l-6,4 V170" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M110,170 V195.0 l-6,3 l12,6 l-12,6 l12,6 l-12,6 l12,6 l-6,4 V260" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M240,80 V105.0 l-6,3 l12,6 l-12,6 l12,6 l-12,6 l12,6 l-6,4 V170" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M240,170 V195.0 l-6,3 l12,6 l-12,6 l12,6 l-12,6 l12,6 l-6,4 V260" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M370,80 V105.0 l-6,3 l12,6 l-12,6 l12,6 l-12,6 l12,6 l-6,4 V170" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M370,170 V195.0 l-6,3 l12,6 l-12,6 l12,6 l-12,6 l12,6 l-6,4 V260" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M500,80 V105.0 l-6,3 l12,6 l-12,6 l12,6 l-12,6 l12,6 l-6,4 V170" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M500,170 V195.0 l-6,3 l12,6 l-12,6 l12,6 l-12,6 l12,6 l-6,4 V260" fill="none" stroke="#222" stroke-width="1.7"/>
+<circle cx="110" cy="80" r="9" fill="#2b8a3e"/>
+<circle cx="240" cy="80" r="3.5" fill="#222"/>
+<path d="M240,80 l20,20" stroke="#d9480f" stroke-width="2" marker-end="url(#a)" fill="none"/>
+<circle cx="370" cy="80" r="3.5" fill="#222"/>
+<path d="M370,80 l20,20" stroke="#d9480f" stroke-width="2" marker-end="url(#a)" fill="none"/>
+<circle cx="500" cy="80" r="3.5" fill="#222"/>
+<path d="M500,80 l20,20" stroke="#d9480f" stroke-width="2" marker-end="url(#a)" fill="none"/>
+<circle cx="110" cy="170" r="3.5" fill="#222"/>
+<path d="M110,170 l20,20" stroke="#d9480f" stroke-width="2" marker-end="url(#a)" fill="none"/>
+<circle cx="240" cy="170" r="3.5" fill="#222"/>
+<path d="M240,170 l20,20" stroke="#d9480f" stroke-width="2" marker-end="url(#a)" fill="none"/>
+<circle cx="370" cy="170" r="3.5" fill="#222"/>
+<path d="M370,170 l20,20" stroke="#d9480f" stroke-width="2" marker-end="url(#a)" fill="none"/>
+<circle cx="500" cy="170" r="3.5" fill="#222"/>
+<path d="M500,170 l20,20" stroke="#d9480f" stroke-width="2" marker-end="url(#a)" fill="none"/>
+<circle cx="110" cy="260" r="3.5" fill="#222"/>
+<path d="M110,260 l20,20" stroke="#d9480f" stroke-width="2" marker-end="url(#a)" fill="none"/>
+<circle cx="240" cy="260" r="3.5" fill="#222"/>
+<path d="M240,260 l20,20" stroke="#d9480f" stroke-width="2" marker-end="url(#a)" fill="none"/>
+<circle cx="370" cy="260" r="3.5" fill="#222"/>
+<path d="M370,260 l20,20" stroke="#d9480f" stroke-width="2" marker-end="url(#a)" fill="none"/>
+<circle cx="500" cy="260" r="9" fill="#2b8a3e"/>
+<text xml:space="preserve" x="96" y="70" font-size="12" text-anchor="end" font-weight="bold" fill="#2b8a3e">pad: 1.2 V</text>
+<text xml:space="preserve" x="516" y="264" font-size="12" text-anchor="start" font-weight="bold" fill="#2b8a3e">pad: 1.2 V</text>
+<path d="M560,110 l20,20" stroke="#d9480f" stroke-width="2" marker-end="url(#a)"/>
+<text xml:space="preserve" x="592" y="118" font-size="12" text-anchor="start" font-weight="normal" fill="#222">the current that the</text>
+<text xml:space="preserve" x="592" y="134" font-size="12" text-anchor="start" font-weight="normal" fill="#222">gates here need</text>
+<path d="M548,170 H548.0 l3,-6 l6,12 l6,-12 l6,12 l6,-12 l6,12 l4,-6 H588" fill="none" stroke="#222" stroke-width="1.7"/>
+<rect x="540" y="156" width="56" height="28" fill="#fff"/>
+<path d="M548,170 h6 l3,-6 l6,12 l6,-12 l6,12 l4,-6 h6" fill="none" stroke="#222" stroke-width="1.7"/>
+<text xml:space="preserve" x="592" y="174" font-size="12" text-anchor="start" font-weight="normal" fill="#222">a piece of wire</text>
+<text xml:space="preserve" x="20" y="312" font-size="12" text-anchor="start" font-weight="normal" fill="#222">All current comes from the pads. The farther a gate is away, the more resistance is in between, and the less voltage is left.</text>
+</svg>

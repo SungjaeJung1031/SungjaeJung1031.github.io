@@ -138,7 +138,7 @@ The rest is about the row in the middle, and is built from scratch in C++:
 6. [**Mixed-signal:**](/blog/scientific-computing/mixed-signal) the digital and the analog side simulated together
 7. [**Place and route:**](/blog/scientific-computing/place-and-route) good places for the gates, ways for the wires, and what both do to the speed
 8. [**Layout and parasitics:**](/blog/scientific-computing/parasitics) the drawing of a chip, the resistance and capacitance that it brings, and how neighbors disturb each other
-9. **EMIR:** how much voltage is lost on the way to the gates (*IR drop*), and how currents slowly wear out the wires (*electromigration*)
+9. [**EMIR:**](/blog/scientific-computing/emir) how much voltage is lost on the way to the gates (*IR drop*), and how currents slowly wear out the wires (*electromigration*)
 10. **Heat:** a chip warms itself, and that changes how it works. This leads to the airflow over its cooler.
 
 In my ngspice run, three quarters of the time went into the formulas of the transistors, and only 7% into solving the matrix. That's for a tiny circuit. How this changes with size is one of the things to find out.
