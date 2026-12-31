@@ -26,14 +26,19 @@ items:
         url: https://github.com/SungjaeJung1031/hmm-lib
       - name: Blog post
         url: /blog/scientific-computing/hmm-lib
-  - title: Sampling methods
-    status: Planned
+  - title: sampling-methods
+    status: C++20
     description: >-
-      A side-by-side comparison of four ways to draw samples for Monte Carlo estimation: naive
-      (plain random) sampling, Latin hypercube sampling, quasi-Monte Carlo with low-discrepancy
-      sequences, and importance sampling. Each method gets the same test integrals, convergence
-      plots of error against sample count, an interactive JavaScript demo of how it places its
-      samples, and a note on when it pays off.
+      Four ways to draw samples for Monte Carlo estimation: plain random, Latin hypercube, quasi-Monte
+      Carlo with scrambled Sobol points, and importance sampling for rare events. The first three are compared
+      on the same integrals, with convergence plots, interactive demos and notes on when each one pays off.
+    links:
+      - name: Code
+        url: https://github.com/SungjaeJung1031/sampling-methods
+      - name: "Placing the samples"
+        url: /blog/scientific-computing/sampling-methods
+      - name: "Importance sampling"
+        url: /blog/scientific-computing/importance-sampling
   - title: sensor-fusion
     status: C++20
     description: >-

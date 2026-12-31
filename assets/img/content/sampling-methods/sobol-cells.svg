@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 306" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="306" fill="#fff"/>
+<text xml:space="preserve" x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">The same 16 Sobol points, cut in three ways: every cell holds exactly one</text>
+<path d="M33.8,44 v220" stroke="#b9bec6" stroke-width="1"/>
+<path d="M47.5,44 v220" stroke="#b9bec6" stroke-width="1"/>
+<path d="M61.2,44 v220" stroke="#b9bec6" stroke-width="1"/>
+<path d="M75.0,44 v220" stroke="#b9bec6" stroke-width="1"/>
+<path d="M88.8,44 v220" stroke="#b9bec6" stroke-width="1"/>
+<path d="M102.5,44 v220" stroke="#b9bec6" stroke-width="1"/>
+<path d="M116.2,44 v220" stroke="#b9bec6" stroke-width="1"/>
+<path d="M130.0,44 v220" stroke="#b9bec6" stroke-width="1"/>
+<path d="M143.8,44 v220" stroke="#b9bec6" stroke-width="1"/>
+<path d="M157.5,44 v220" stroke="#b9bec6" stroke-width="1"/>
+<path d="M171.2,44 v220" stroke="#b9bec6" stroke-width="1"/>
+<path d="M185.0,44 v220" stroke="#b9bec6" stroke-width="1"/>
+<path d="M198.8,44 v220" stroke="#b9bec6" stroke-width="1"/>
+<path d="M212.5,44 v220" stroke="#b9bec6" stroke-width="1"/>
+<path d="M226.2,44 v220" stroke="#b9bec6" stroke-width="1"/>
+<rect x="20" y="44" width="220" height="220" fill="none" stroke="#777" stroke-width="1.5"/>
+<circle cx="216.5" cy="205.9" r="4.5" fill="#eb6834"/>
+<circle cx="53.1" cy="45.6" r="4.5" fill="#eb6834"/>
+<circle cx="123.6" cy="211.4" r="4.5" fill="#eb6834"/>
+<circle cx="134.9" cy="130.2" r="4.5" fill="#eb6834"/>
+<circle cx="180.5" cy="252.4" r="4.5" fill="#eb6834"/>
+<circle cx="84.6" cy="116.6" r="4.5" fill="#eb6834"/>
+<circle cx="41.6" cy="177.0" r="4.5" fill="#eb6834"/>
+<circle cx="192.1" cy="80.5" r="4.5" fill="#eb6834"/>
+<circle cx="212.1" cy="232.6" r="4.5" fill="#eb6834"/>
+<circle cx="22.6" cy="147.5" r="4.5" fill="#eb6834"/>
+<circle cx="89.0" cy="184.8" r="4.5" fill="#eb6834"/>
+<circle cx="162.1" cy="65.7" r="4.5" fill="#eb6834"/>
+<circle cx="145.3" cy="158.9" r="4.5" fill="#eb6834"/>
+<circle cx="113.5" cy="89.8" r="4.5" fill="#eb6834"/>
+<circle cx="65.5" cy="240.0" r="4.5" fill="#eb6834"/>
+<circle cx="232.1" cy="105.4" r="4.5" fill="#eb6834"/>
+<text xml:space="preserve" x="130.0" y="284" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">16 columns</text>
+<path d="M325.0,44 v220" stroke="#b9bec6" stroke-width="1"/>
+<path d="M380.0,44 v220" stroke="#b9bec6" stroke-width="1"/>
+<path d="M435.0,44 v220" stroke="#b9bec6" stroke-width="1"/>
+<path d="M270,99.0 h220" stroke="#b9bec6" stroke-width="1"/>
+<path d="M270,154.0 h220" stroke="#b9bec6" stroke-width="1"/>
+<path d="M270,209.0 h220" stroke="#b9bec6" stroke-width="1"/>
+<rect x="270" y="44" width="220" height="220" fill="none" stroke="#777" stroke-width="1.5"/>
+<circle cx="466.5" cy="205.9" r="4.5" fill="#eb6834"/>
+<circle cx="303.1" cy="45.6" r="4.5" fill="#eb6834"/>
+<circle cx="373.6" cy="211.4" r="4.5" fill="#eb6834"/>
+<circle cx="384.9" cy="130.2" r="4.5" fill="#eb6834"/>
+<circle cx="430.5" cy="252.4" r="4.5" fill="#eb6834"/>
+<circle cx="334.6" cy="116.6" r="4.5" fill="#eb6834"/>
+<circle cx="291.6" cy="177.0" r="4.5" fill="#eb6834"/>
+<circle cx="442.1" cy="80.5" r="4.5" fill="#eb6834"/>
+<circle cx="462.1" cy="232.6" r="4.5" fill="#eb6834"/>
+<circle cx="272.6" cy="147.5" r="4.5" fill="#eb6834"/>
+<circle cx="339.0" cy="184.8" r="4.5" fill="#eb6834"/>
+<circle cx="412.1" cy="65.7" r="4.5" fill="#eb6834"/>
+<circle cx="395.3" cy="158.9" r="4.5" fill="#eb6834"/>
+<circle cx="363.5" cy="89.8" r="4.5" fill="#eb6834"/>
+<circle cx="315.5" cy="240.0" r="4.5" fill="#eb6834"/>
+<circle cx="482.1" cy="105.4" r="4.5" fill="#eb6834"/>
+<text xml:space="preserve" x="380.0" y="284" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">4 x 4 squares</text>
+<path d="M520,57.8 h220" stroke="#b9bec6" stroke-width="1"/>
+<path d="M520,71.5 h220" stroke="#b9bec6" stroke-width="1"/>
+<path d="M520,85.2 h220" stroke="#b9bec6" stroke-width="1"/>
+<path d="M520,99.0 h220" stroke="#b9bec6" stroke-width="1"/>
+<path d="M520,112.8 h220" stroke="#b9bec6" stroke-width="1"/>
+<path d="M520,126.5 h220" stroke="#b9bec6" stroke-width="1"/>
+<path d="M520,140.2 h220" stroke="#b9bec6" stroke-width="1"/>
+<path d="M520,154.0 h220" stroke="#b9bec6" stroke-width="1"/>
+<path d="M520,167.8 h220" stroke="#b9bec6" stroke-width="1"/>
+<path d="M520,181.5 h220" stroke="#b9bec6" stroke-width="1"/>
+<path d="M520,195.2 h220" stroke="#b9bec6" stroke-width="1"/>
+<path d="M520,209.0 h220" stroke="#b9bec6" stroke-width="1"/>
+<path d="M520,222.8 h220" stroke="#b9bec6" stroke-width="1"/>
+<path d="M520,236.5 h220" stroke="#b9bec6" stroke-width="1"/>
+<path d="M520,250.2 h220" stroke="#b9bec6" stroke-width="1"/>
+<rect x="520" y="44" width="220" height="220" fill="none" stroke="#777" stroke-width="1.5"/>
+<circle cx="716.5" cy="205.9" r="4.5" fill="#eb6834"/>
+<circle cx="553.1" cy="45.6" r="4.5" fill="#eb6834"/>
+<circle cx="623.6" cy="211.4" r="4.5" fill="#eb6834"/>
+<circle cx="634.9" cy="130.2" r="4.5" fill="#eb6834"/>
+<circle cx="680.5" cy="252.4" r="4.5" fill="#eb6834"/>
+<circle cx="584.6" cy="116.6" r="4.5" fill="#eb6834"/>
+<circle cx="541.6" cy="177.0" r="4.5" fill="#eb6834"/>
+<circle cx="692.1" cy="80.5" r="4.5" fill="#eb6834"/>
+<circle cx="712.1" cy="232.6" r="4.5" fill="#eb6834"/>
+<circle cx="522.6" cy="147.5" r="4.5" fill="#eb6834"/>
+<circle cx="589.0" cy="184.8" r="4.5" fill="#eb6834"/>
+<circle cx="662.1" cy="65.7" r="4.5" fill="#eb6834"/>
+<circle cx="645.3" cy="158.9" r="4.5" fill="#eb6834"/>
+<circle cx="613.5" cy="89.8" r="4.5" fill="#eb6834"/>
+<circle cx="565.5" cy="240.0" r="4.5" fill="#eb6834"/>
+<circle cx="732.1" cy="105.4" r="4.5" fill="#eb6834"/>
+<text xml:space="preserve" x="630.0" y="284" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">16 rows</text>
+</svg>

@@ -26,6 +26,9 @@ step (memory layout, SIMD, multithreading) with before/after measurements for ea
      distance and speed from the other, fewer ghosts, and a night scene where it backfires
   7. [**Better camera distances**](/blog/scientific-computing/better-camera-distances): the tilt of the road, the
      size of cars, optical flow and two cameras, and why a three times better distance hardly helps the tracker
-- **Sampling methods for Monte Carlo** (planned): naive random sampling, Latin hypercube sampling,
-  quasi-Monte Carlo with low-discrepancy sequences, and importance sampling, compared on the same
-  integrals, with interactive JavaScript demos that show how each method places its samples.
+- **Sampling methods for Monte Carlo**, two posts with interactive demos
+  ([code](https://github.com/SungjaeJung1031/sampling-methods)):
+  1. [**Random, Latin hypercube or Sobol**](/blog/scientific-computing/sampling-methods): three ways to place
+     the samples, compared on the same integrals, and when the clever ones bring nothing
+  2. [**Importance sampling**](/blog/scientific-computing/importance-sampling): the probability of rare events,
+     how to find the right place to sample, and how it can be confidently wrong
