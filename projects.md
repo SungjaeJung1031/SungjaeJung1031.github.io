@@ -31,7 +31,7 @@ items:
     description: >-
       Circuit simulation from the ground up. So far, one small adder goes from a line of Verilog to gates and
       transistors with open source tools, and is simulated on each level. A small circuit
-      simulator in C++ is growing step by step, beginning with the netlist.
+      simulator in C++ is growing step by step, from the netlist to the first voltages.
     links:
       - name: Code
         url: https://github.com/SungjaeJung1031/circuit-simulation
@@ -39,6 +39,8 @@ items:
         url: /blog/scientific-computing/chip-simulation
       - name: "Reading a netlist"
         url: /blog/scientific-computing/netlist-parsing
+      - name: "Stamping"
+        url: /blog/scientific-computing/stamping
   - title: cloth-simulation
     status: C++20
     description: >-

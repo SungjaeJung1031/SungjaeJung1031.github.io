@@ -131,7 +131,7 @@ A later post builds such a simulator. If even that is too slow, there's a furthe
 The rest is about the row in the middle, and is built from scratch in C++:
 
 1. Reading a [**netlist**](/blog/scientific-computing/netlist-parsing), the text that describes a circuit
-2. **Stamping:** how each part puts its numbers into one matrix
+2. [**Stamping:**](/blog/scientific-computing/stamping) how each part puts its numbers into one matrix
 3. The **simulation** itself: curved formulas, and steps in time
 4. **Mixed-signal:** a digital and an analog side together
 5. **Transistor models**, up to the ideas behind BSIM, the model family used by most of the industry

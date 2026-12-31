@@ -1,0 +1,126 @@
+// Puts the elements of a netlist into a matrix, one after the other, and solves it. Used by the post about stamping.
+// It needs netlist.js. Markup: <div class="stamping-demo"> with a static <img> inside as the fallback.
+(function () {
+  "use strict";
+  var model = window.NetlistModel, nice = model.nice, safe = model.safe, NEW = "#eb6834";
+  var EXAMPLES = {
+    "Divider": "a voltage divider\nV1 in 0 5\nR1 in out 1k\nR2 out 0 4k",
+    "Current source": "a current into two resistors\nI1 0 a 2m\nR1 a b 1k\nR2 b 0 2k\nR3 a 0 6k",
+    "Bridge": "a bridge of resistors\nV1 top 0 5\nR1 top left 1k\nR2 top right 2k\nR3 left 0 3k\nR4 right 0 6k\nR5 left right 10k",
+    "At rest": "a coil is a wire, a capacitor a gap\nV1 in 0 5\nL1 in a 1m\nR1 a out 1k\nC1 out 0 1u\nR2 out 0 4k",
+    "Impossible": "two sources disagree\nV1 a 0 5\nV2 a 0 3\nR1 a 0 1k"
+  };
+
+  // What each element adds: [row, column, sign, symbol, value]; column 0 of kind "b" is the right side.
+  function stamps(e, k) {
+    var out = [], up = e.name.toUpperCase();
+    function put(r, c, sign, text, v) { if (r && c) out.push({ r: r, c: c, sign: sign, text: text, value: sign * v }); }
+    function right(r, sign, text, v) { if (r) out.push({ r: r, b: true, sign: sign, text: text, value: sign * v }); }
+    if (e.kind === "r") { var g = 1 / e.value, t = "1/" + up; put(e.a, e.a, 1, t, g); put(e.b, e.b, 1, t, g); put(e.a, e.b, -1, t, g); put(e.b, e.a, -1, t, g); }
+    if (e.kind === "i") { right(e.a, -1, up, e.first); right(e.b, 1, up, e.first); }
+    if (e.kind === "v" || e.kind === "l") { put(e.a, k, 1, "1", 1); put(e.b, k, -1, "1", 1); put(k, e.a, 1, "1", 1); put(k, e.b, -1, "1", 1); right(k, 1, e.kind === "v" ? up : "0", e.kind === "v" ? e.first : 0); }
+    return out;
+  }
+  function explain(e, c) {
+    var A = c.nodes[e.a], B = c.nodes[e.b], up = "<strong>" + safe(e.name.toUpperCase()) + "</strong>", ground = !e.a || !e.b, one = e.a ? A : B;
+    if (e.kind === "r") return ground ? up + " lies between " + safe(one) + " and ground. The row and the column of ground don't exist, so only one of its four entries is left." : up + " lies between " + safe(A) + " and " + safe(B) + ". It adds 1/R twice on the diagonal, and takes it away at the two places where their rows and columns cross.";
+    if (e.kind === "i") return up + " sends a known current from " + safe(A) + " to " + safe(B) + ". Known values go to the right side.";
+    if (e.kind === "v") return up + " fixes a voltage, but nobody knows its current. So the current becomes a new unknown, with a column. And the voltage gives a new equation, a row.";
+    if (e.kind === "l") return up + " is a wire if nothing changes: a voltage source with 0 V.";
+    return up + " lets no current through if nothing changes. It adds nothing.";
+  }
+  function solve(A, b) {
+    var n = b.length; A = A.map(function (r) { return r.slice(); }); b = b.slice();
+    for (var k = 0; k < n; ++k) {
+      var p = k, i, j;
+      for (i = k + 1; i < n; ++i) if (Math.abs(A[i][k]) > Math.abs(A[p][k])) p = i;
+      if (Math.abs(A[p][k]) < 1e-13) return { failed: k };
+      var t = A[k]; A[k] = A[p]; A[p] = t; t = b[k]; b[k] = b[p]; b[p] = t;
+      for (i = k + 1; i < n; ++i) { var f = A[i][k] / A[k][k]; for (j = k; j < n; ++j) A[i][j] -= f * A[k][j]; b[i] -= f * b[k]; }
+    }
+    var x = [];
+    for (k = n - 1; k >= 0; --k) { var s = b[k]; for (j = k + 1; j < n; ++j) s -= A[k][j] * x[j]; x[k] = s / A[k][k]; }
+    return { x: x };
+  }
+
+  function setup(root) {
+    root.textContent = "";
+    function add(parent, tag, css) { var e = document.createElement(tag); if (css) e.style.cssText = css; parent.appendChild(e); return e; }
+    var CSS = "padding:4px 10px;font-size:14px;border:1px solid #999;border-radius:4px;background:#fff;color:#222;cursor:pointer;white-space:nowrap";
+    function button(row, text, action) { var b = add(row, "button", CSS); b.type = "button"; b.textContent = text; b.addEventListener("click", action); return b; }
+    var top = add(root, "div", "display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px"), marks = {}, active = "Divider";
+    Object.keys(EXAMPLES).forEach(function (n) { marks[n] = button(top, n, function () { touched = true; stop(); active = n; area.value = EXAMPLES[n]; begin(); }); });
+    var both = add(root, "div", "display:flex;flex-wrap:wrap;gap:10px;align-items:stretch");
+    var area = add(both, "textarea", "font:13px/19px Menlo,Consolas,monospace;flex:1 1 230px;min-width:0;height:196px;box-sizing:border-box;padding:8px;border:1px solid #cfd5dd;border-radius:4px;background:#f8fafc;color:#222;resize:none;white-space:pre;overflow:auto");
+    area.spellcheck = false; area.setAttribute("aria-label", "Netlist"); area.setAttribute("autocapitalize", "off");
+    var right = add(both, "div", "flex:2 1 300px;min-width:0;border:1px solid #cfd5dd;border-radius:4px;background:#fff;overflow-x:auto;display:flex;align-items:center;min-height:196px");
+    var low = add(root, "div", "display:flex;flex-wrap:wrap;gap:8px;margin:8px 0");
+    var next = button(low, "Next element", function () { touched = true; stop(); forward(); }), all = button(low, "All at once", function () { touched = true; stop(); while (at < parts.length) ++at; show(); });
+    button(low, "Start over", function () { touched = true; stop(); at = 0; show(); });
+    var swap = button(low, "Show numbers", function () { numbers = !numbers; show(); });
+    var say = add(root, "div", "font-size:14px;min-height:3em;margin:0 0 6px"), box = add(root, "div", "overflow-x:auto"), row = add(root, "div", "font-size:14px;margin:8px 0 0;min-height:3em");
+    say.setAttribute("aria-live", "polite");
+    var c = null, parts = [], names = [], branch = {}, at = 0, numbers = false, chosen = 0, timer = 0, touched = false, trouble = "";
+    area.addEventListener("input", function () { touched = true; stop(); active = null; begin(); });
+    window.addEventListener("resize", function () { show(); });
+
+    function begin() {
+      c = model.read(area.value); at = 0; chosen = 0; trouble = "";
+      var bad = c.issues.filter(function (m) { return !m.note; });
+      if (bad.length && active === null) trouble = "line " + bad[0].line + ": " + bad[0].what;
+      c.elements.forEach(function (e) { if (e.kind === "d") trouble = trouble || "line " + e.line + ": a diode isn't linear. That's for the next post."; if ((e.kind === "v" || e.kind === "i") && !/^[\d.-]/.test(e.label)) trouble = trouble || "line " + e.line + ": use a constant value here."; });
+      if (!c.elements.length) trouble = trouble || "There are no elements yet.";
+      names = c.nodes.slice(1).map(function (n) { return "v(" + n + ")"; }); branch = {};
+      c.elements.forEach(function (e) { if (e.kind === "v" || e.kind === "l") { names.push("i(" + e.name + ")"); branch[e.name] = names.length; } });
+      parts = trouble ? [] : c.elements;
+      if (names.length > 12) { trouble = "This demo shows up to 12 unknowns."; parts = []; }
+      show();
+    }
+    function forward() { if (at < parts.length) ++at; show(); }
+    function stop() { clearTimeout(timer); timer = 0; }
+    function play() { timer = setTimeout(function () { if (touched || at >= parts.length) return; forward(); play(); }, at ? 2600 : 900); }
+
+    function show() {
+      Object.keys(marks).forEach(function (n) { marks[n].style.background = n === active ? "#222" : "#fff"; marks[n].style.color = n === active ? "#fff" : "#222"; });
+      swap.textContent = numbers ? "Show symbols" : "Show numbers"; next.disabled = all.disabled = at >= parts.length; next.style.opacity = all.style.opacity = next.disabled ? 0.45 : 1;
+      if (trouble) { say.innerHTML = '<strong style="color:#c92a2a">' + safe(trouble) + "</strong>"; box.innerHTML = row.innerHTML = ""; right.innerHTML = c.elements.length ? model.drawing(c, right.clientWidth - 4) : ""; return; }
+      var n = names.length, A = [], b = [], T = [], S = [], fresh = {}, i, j;
+      for (i = 0; i < n; ++i) { A.push(names.map(function () { return 0; })); b.push(0); T.push(names.map(function () { return []; })); S.push([]); }
+      parts.slice(0, at).forEach(function (e, k) {
+        stamps(e, branch[e.name]).forEach(function (s) {
+          var cell = s.b ? S[s.r - 1] : T[s.r - 1][s.c - 1];
+          cell.push((s.sign < 0 ? "\u2212" : cell.length ? "+" : "") + (cell.length ? " " : "") + s.text);
+          if (s.b) b[s.r - 1] += s.value; else A[s.r - 1][s.c - 1] += s.value;
+          if (k === at - 1) fresh[s.r + "," + (s.b ? "b" : s.c)] = 1;
+        });
+      });
+      parts.forEach(function (e, k) { e.ink = k === at - 1 ? NEW : k >= at ? "#b8c0ca" : null; });
+      var done = at === parts.length, result = done ? solve(A, b) : null, x = result && result.x;
+      c.volts = x ? [0].concat(x.slice(0, c.nodes.length - 1)).map(function (v) { return Math.abs(v) < 1e-12 ? 0 : v; }) : null;
+      right.innerHTML = model.drawing(c, right.clientWidth - 4);
+      say.innerHTML = (at ? explain(parts[at - 1], c) : "The matrix is empty. Each element will add its part.") + (done ? x ? " <strong>Complete:</strong> solving gives the values in green." : ' <strong style="color:#c92a2a">There is no unique solution: nothing determines ' + safe(names[result.failed]) + ".</strong>" : "");
+      function value(v) { return v ? String(Number(v.toPrecision(3))) : "0"; }
+      function cell(texts, v, key) {
+        var used = texts.length, isNew = fresh[key];
+        return '<td style="padding:5px 9px;text-align:center;white-space:nowrap;border:1px solid #dde2e8;' + (isNew ? "background:#fde7dc;color:#a03c12;font-weight:bold" : used ? "background:#eef4fc" : "color:#c5cbd3") + '">' + (used ? numbers ? value(v) : safe(texts.join(" ")) : "0") + "</td>";
+      }
+      var html = '<table style="font-size:13px;margin:0;border-collapse:collapse;width:auto;display:table"><tbody><tr><td style="border:0"></td>' + names.map(function (m) { return '<th style="padding:4px 9px;text-align:center;border:0;background:none">' + safe(m) + "</th>"; }).join("") + '<td style="border:0;width:14px"></td><th style="border:0;background:none;text-align:center">unknown</th><td style="border:0"></td><th style="border:0;background:none;text-align:center">right side</th></tr>';
+      for (i = 0; i < n; ++i) {
+        html += '<tr data-row="' + i + '" style="cursor:pointer' + (i === chosen ? ";outline:2px solid #2a78d6;outline-offset:-1px" : "") + '"><th style="padding:4px 9px;white-space:nowrap;text-align:right;border:0;background:none">' + safe(i < c.nodes.length - 1 ? "node " + c.nodes[i + 1] : names[i].slice(2, -1).toUpperCase()) + "</th>";
+        for (j = 0; j < n; ++j) html += cell(T[i][j], A[i][j], i + 1 + "," + (j + 1));
+        html += '<td style="border:0;text-align:center;padding:0 4px">\u00b7</td><td style="border:1px solid #dde2e8;text-align:center;white-space:nowrap;padding:5px 9px;' + (x ? "color:#2b8a3e;font-weight:bold" : "color:#777") + '">' + (x ? nice(Math.abs(x[i]) < 1e-15 ? 0 : x[i]) + (i < c.nodes.length - 1 ? "V" : "A") : safe(names[i])) + '</td><td style="border:0;padding:0 6px">=</td>' + cell(S[i], b[i], i + 1 + ",b") + "</tr>";
+      }
+      box.innerHTML = html + "</tbody></table>";
+      box.querySelectorAll("tr[data-row]").forEach(function (t) { t.addEventListener("click", function () { touched = true; stop(); chosen = Number(t.getAttribute("data-row")); show(); }); });
+      var terms = [];
+      for (j = 0; j < n; ++j) if (T[chosen][j].length) { var t = T[chosen][j].join(" "), many = T[chosen][j].length > 1, neg = !many && t[0] === "\u2212"; terms.push((terms.length ? neg ? " \u2212 " : " + " : neg ? "\u2212" : "") + (many ? "(" + t + ")" : neg ? t.slice(1) : t) + " \u00b7 " + names[j]); }
+      row.innerHTML = "<strong>The marked row says:</strong> " + (terms.length ? safe(terms.join("").replace(/(^|[ (\u2212])1 \u00b7 /g, "$1")) + " = " + safe(S[chosen].join(" ") || "0") : "nothing yet") + "<br>" + (chosen < c.nodes.length - 1 ? "All currents that leave node " + safe(c.nodes[chosen + 1]) + " add up to what the current sources bring in." : "This is the voltage across " + safe(names[chosen].slice(2, -1).toUpperCase()) + ".") + " Click on another row to read it.";
+    }
+    root.stampingTest = { solve: function (t) { touched = true; stop(); active = null; area.value = t; begin(); at = parts.length; show(); return [trouble || say.textContent, c.volts, names]; } };
+    area.value = EXAMPLES[active]; begin();
+    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (still || !window.IntersectionObserver) { at = parts.length; show(); }
+    else new IntersectionObserver(function (e) { if (e[0].isIntersecting && !touched && !timer && at < parts.length) play(); else if (!e[0].isIntersecting) stop(); }, { threshold: 0.6 }).observe(both);
+  }
+  document.querySelectorAll(".stamping-demo").forEach(setup);
+})();

@@ -74,7 +74,7 @@
         names[name] = names[name] || l.n;
         if (kind === "d") { if (!models[w[3]]) throw new Mistake(l.n, "no model named '" + w[3] + "'", "A diode needs a line such as: .model " + w[3] + " d"); e.label = w[3]; }
         else if ("rcl".indexOf(kind) >= 0) { e.value = number(l.n, w[3]); if (!(e.value > 0)) throw new Mistake(l.n, "'" + w[0] + "' needs a value above 0", ""); if (/^[\d.]+M(?!eg|il)/i.test(w[3]) && new RegExp("\\s" + w[3].replace(/m.*/, "M")).test(raw[l.n - 1])) report(l.n, "'" + w[3].replace("m", "M") + "' is read as " + Number(e.value.toPrecision(6)), "M is milli, in upper case too. A million is MEG.", true); e.label = nice(e.value) + { r: "\u03a9", c: "F", l: "H" }[kind]; }
-        else { var k = 3, shape = "dc"; if (["dc", "sin", "pulse", "pwl"].indexOf(w[3]) >= 0) shape = w[k++]; var v = w.slice(k).map(function (x) { return number(l.n, x); }); if (!v.length) throw new Mistake(l.n, "wrong number of values for " + shape); e.label = shape === "dc" ? nice(v[0]) + (kind === "v" ? "V" : "A") : shape; e.shown = shape === "dc" ? String(v[0]) : shape + " " + v.join(", "); }
+        else { var k = 3, shape = "dc"; if (["dc", "sin", "pulse", "pwl"].indexOf(w[3]) >= 0) shape = w[k++]; var v = w.slice(k).map(function (x) { return number(l.n, x); }); if (!v.length) throw new Mistake(l.n, "wrong number of values for " + shape); e.label = shape === "dc" ? nice(v[0]) + (kind === "v" ? "V" : "A") : shape; e.first = v[0]; e.shown = shape === "dc" ? String(v[0]) : shape + " " + v.join(", "); }
         c.elements.push(e);
         }
       });
@@ -128,7 +128,7 @@
     function wire(d) { out += '<path d="' + d + '" fill="none" stroke="' + ink + '" stroke-width="1.6"/>'; }
     function text(x, y, s, a, b, c) { out += '<text x="' + x + '" y="' + y + '" text-anchor="' + (a || "middle") + '" font-size="12"' + (b ? ' font-weight="bold"' : "") + ' fill="' + (c || "#222") + '">' + safe(s) + "</text>"; }
     function part(e, x0, y0, x1, y1) {  // from (x0, y0) to (x1, y1), 40 long in the middle
-      ink = e.bad ? "#c92a2a" : "#222";
+      ink = e.bad ? "#c92a2a" : e.ink || "#222";
       var L = Math.hypot(x1 - x0, y1 - y0), a = Math.atan2(y1 - y0, x1 - x0) * 180 / Math.PI, h = L / 2, d;
       out += '<g data-line="' + e.line + '" transform="translate(' + x0 + "," + y0 + ") rotate(" + a + ')">';
       if (e.kind === "r") wire("M0,0 H" + (h - 20) + " l3.3,-7 l6.7,14 l6.7,-14 l6.6,14 l6.7,-14 l6.7,14 l3.3,-7 H" + L);
@@ -140,19 +140,19 @@
     }
     order.forEach(function (n) {
       var r = rail[n]; wire("M" + r[0] + "," + TOP + " H" + r[1]);
-      down[n].forEach(function (e, k) { var X = r[0] + k * G; if (e.b === 0) part(e, X, TOP, X, LOW); else part(e, X, LOW, X, TOP); text(X + 19, TOP + 60, e.name, "start", 1, e.bad && "#c92a2a"); text(X + 19, TOP + 75, e.label || "?", "start", 0, "#555"); });
+      down[n].forEach(function (e, k) { var X = r[0] + k * G; if (e.b === 0) part(e, X, TOP, X, LOW); else part(e, X, LOW, X, TOP); text(X + 19, TOP + 60, e.name, "start", 1, (e.bad && "#c92a2a") || e.ink); text(X + 19, TOP + 75, e.label || "?", "start", 0, "#555"); });
     });
     between.forEach(function (e) {
       var y = TOP - e.level * 58, a = e.turned ? e.x1 : e.x0, b = e.turned ? e.x0 : e.x1, m = (a + b) / 2;
       if (e.level) wire("M" + e.x0 + "," + TOP + " V" + y + " M" + e.x1 + "," + TOP + " V" + y);
-      part(e, a, y, b, y); text(m, y - 18, e.name, "middle", 1, e.bad && "#c92a2a"); text(m, y + 26, e.label || "?", "middle", 0, "#555");
+      part(e, a, y, b, y); text(m, y - 18, e.name, "middle", 1, (e.bad && "#c92a2a") || e.ink); text(m, y + 26, e.label || "?", "middle", 0, "#555");
     });
     var grounded = order.filter(function (n) { return down[n].length; });
     if (grounded.length) {
       var x0 = rail[grounded[0]][0], x1 = rail[grounded[grounded.length - 1]][1]; wire("M" + x0 + "," + LOW + " H" + x1);
       wire("M" + x0 + "," + LOW + " v10 m-12,0 h24 m-20,5 h16 m-12,5 h8"); text(x0 + 18, LOW + 20, "0", "start", 1, "#2a78d6");
     }
-    order.forEach(function (n) { out += '<circle cx="' + rail[n][0] + '" cy="' + TOP + '" r="4" fill="#2a78d6"/>'; var end = n === order[order.length - 1] && !down[n].length; text(rail[n][0] + (end ? 8 : -7), TOP + (end ? 4 : -8), c.nodes[n], end ? "start" : "end", 1, "#2a78d6"); });
+    order.forEach(function (n) { out += '<circle cx="' + rail[n][0] + '" cy="' + TOP + '" r="4" fill="#2a78d6"/>'; if (c.volts) text(rail[n][0] - 7, TOP + 41, nice(c.volts[n]) + "V", "end", 0, "#2b8a3e"); var end = n === order[order.length - 1] && !down[n].length; text(rail[n][0] + (end ? 8 : -7), TOP + (end ? 4 : -8), c.nodes[n], end ? "start" : "end", 1, "#2a78d6"); });
     return '<svg viewBox="' + -shift + " 0 " + W + " " + H + '" width="' + W + '" style="max-width:none;display:block;font-family:Helvetica,Arial,sans-serif" role="img" aria-label="The circuit as a drawing">' + out + "</svg>";
   }
 
@@ -187,5 +187,6 @@
     root.netlistTest = { set: function (t) { area.value = t; show(null); return say.textContent; }, read: read };
     area.value = EXAMPLES["Low-pass filter"]; show("Low-pass filter");
   }
+  window.NetlistModel = { read: read, drawing: drawing, nice: nice, safe: safe };  // for the post about stamping
   document.querySelectorAll(".netlist-demo").forEach(setup);
 })();
