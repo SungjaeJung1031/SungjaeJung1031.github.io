@@ -56,4 +56,6 @@ A circuit simulator from scratch, and the chips around it
    transistor too, and what a matrix without a solution means
 4. [**The simulation**](/blog/scientific-computing/transient-simulation): steps in time, how long they may be, and
    why large circuits take so long
-5. **Transistor models**, **mixed-signal**, **place and route**, **parasitics**, **EMIR** and **heat** (planned)
+5. [**Transistor models**](/blog/scientific-computing/transistor-models): one effect after the other, from the oldest
+   model to BSIM, with slopes that C++ calculates by itself
+6. **Mixed-signal**, **place and route**, **parasitics**, **EMIR** and **heat** (planned)

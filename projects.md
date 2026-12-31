@@ -43,6 +43,8 @@ items:
         url: /blog/scientific-computing/stamping
       - name: "The simulation"
         url: /blog/scientific-computing/transient-simulation
+      - name: "Transistor models"
+        url: /blog/scientific-computing/transistor-models
   - title: cloth-simulation
     status: C++20
     description: >-
