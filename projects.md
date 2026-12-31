@@ -63,7 +63,7 @@ items:
       - name: "Importance sampling"
         url: /blog/scientific-computing/importance-sampling
   - title: sensor-fusion
-    status: C++20
+    status: C++20, Python
     description: >-
       Kalman filters, tracking and camera detection on real automotive data from the public nuScenes
       dataset. It follows the car ahead with a one-dimensional filter, tracks its position and velocity with
