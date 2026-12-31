@@ -79,18 +79,19 @@
     area.spellcheck = false; area.setAttribute("aria-label", "Netlist"); area.setAttribute("autocapitalize", "off");
     var right = add(both, "div", "flex:2 1 300px;min-width:0;border:1px solid #cfd5dd;border-radius:4px;background:#fff;overflow-x:auto;display:flex;align-items:center;min-height:196px");
     var low = add(root, "div", "display:flex;flex-wrap:wrap;gap:8px;margin:8px 0");
+    var back = button(low, "Previous element", function () { touched = true; stop(); backward(); });
     var next = button(low, "Next element", function () { touched = true; stop(); forward(); }), all = button(low, "All at once", function () { touched = true; stop(); at = parts.length; show(); for (var i = 0; i < 200 && more(); ++i) again(); });
     button(low, "Start over", function () { touched = true; stop(); begin(); });
     var swap = button(low, "Show numbers", function () { numbers = !numbers; show(); });
     var repair = button(low, "Correct lines 3 and 4", function () { touched = true; stop(); area.value = area.value.replace("1k5", "1.5k").replace("R1 out", "R2 out"); begin(); });
     var say = add(root, "div", "font-size:14px;min-height:3em;margin:0 0 6px"), box = add(root, "div", "overflow-x:auto"), row = add(root, "div", "font-size:14px;margin:8px 0 0;min-height:3em");
     say.setAttribute("aria-live", "polite");
-    var c = null, parts = [], names = [], branch = {}, at = 0, guess = [], round = 1, answer = null, numbers = false, chosen = 0, timer = 0, last = "", touched = false, trouble = "";
+    var c = null, parts = [], names = [], branch = {}, at = 0, guess = [], round = 1, past = [], answer = null, numbers = false, chosen = 0, timer = 0, last = "", touched = false, trouble = "";
     area.addEventListener("input", function () { touched = true; stop(); active = null; begin(); });
     window.addEventListener("resize", function () { show(); });
 
     function begin() {
-      c = model.read(area.value); at = 0; chosen = 0; trouble = ""; round = 1; answer = null; numbers = false;
+      c = model.read(area.value); at = 0; chosen = 0; trouble = ""; round = 1; past = []; answer = null; numbers = false;
       var bad = c.issues.filter(function (m) { return !m.note && !m.later; });
       if (bad.length) trouble = bad.map(function (m) { return "line " + m.line + ": " + m.what; }).join("\n");
       c.elements.forEach(function (e) { if (e.kind === "m" && !e.bad && (e.model.p.gamma || (e.model.p.level || 1) !== 1)) trouble = trouble || "line " + e.line + ": this demo only knows vto, kp and lambda.";});
@@ -107,9 +108,15 @@
     function more() { return at === parts.length && parts.some(function (e) { return e.model; }) && answer && !settled(); }
     function settled() { return answer.every(function (v, i) { return Math.abs(v - guess[i]) <= 1e-7 + 1e-7 * Math.abs(v); }); }
     function again() {
+      past.push({ guess: guess, numbers: numbers, last: parts.map(function (e) { return e.last; }) });
       parts.forEach(function (e) { if (e.kind === "d") e.last = line(e, guess).v; });
       guess = answer.map(function (v, i) { return i < c.nodes.length ? Math.max(guess[i] - 30, Math.min(guess[i] + 30, v)) : v; });
       ++round; numbers = true; show();
+    }
+    function backward() {
+      if (past.length) { var p = past.pop(); guess = p.guess; numbers = p.numbers; --round; parts.forEach(function (e, i) { e.last = p.last[i]; }); }
+      else if (at) --at;
+      show();
     }
     function forward() { if (at < parts.length) { ++at; show(); } else if (more()) again(); }
     function stop() { clearTimeout(timer); timer = 0; }
@@ -117,8 +124,8 @@
 
     function show() {
       Object.keys(marks).forEach(function (n) { marks[n].style.background = n === active ? "#222" : "#fff"; marks[n].style.color = n === active ? "#fff" : "#222"; });
-      swap.textContent = numbers ? "Show symbols" : "Show numbers"; repair.style.display = /1k5/.test(area.value) && /R1 out/.test(area.value) ? "" : "none"; 
-      if (trouble) { say.innerHTML = '<strong style="color:#c92a2a">' + safe(trouble).replace(/\n/g, "<br>") + "</strong><br>There is no matrix yet: the text has to be right first."; next.disabled = all.disabled = true; next.style.opacity = all.style.opacity = 0.45; box.innerHTML = row.innerHTML = ""; right.innerHTML = c.elements.length ? model.drawing(c, right.clientWidth - 4) : ""; return; }
+      swap.textContent = numbers ? "Show symbols" : "Show numbers"; back.textContent = round > 1 ? "Previous round" : "Previous element"; back.disabled = !at; back.style.opacity = at ? 1 : 0.45; repair.style.display = /1k5/.test(area.value) && /R1 out/.test(area.value) ? "" : "none"; 
+      if (trouble) { say.innerHTML = '<strong style="color:#c92a2a">' + safe(trouble).replace(/\n/g, "<br>") + "</strong><br>There is no matrix yet: the text has to be right first."; next.textContent = "Next element"; next.disabled = all.disabled = true; next.style.opacity = all.style.opacity = 0.45; box.innerHTML = row.innerHTML = ""; right.innerHTML = c.elements.length ? model.drawing(c, right.clientWidth - 4) : ""; return; }
       var n = names.length, A = [], b = [], T = [], S = [], fresh = {}, i, j;
       for (i = 0; i < n; ++i) { A.push(names.map(function () { return 0; })); b.push(0); T.push(names.map(function () { return []; })); S.push([]); }
       parts.slice(0, at).forEach(function (e, k) {
