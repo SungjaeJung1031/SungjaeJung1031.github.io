@@ -1,0 +1,232 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="300" fill="#fff"/>
+<text xml:space="preserve" x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">Looking for a way around: the wave starts at A, and counts its steps</text>
+<rect x="20" y="44" width="30" height="30" fill="rgb(227,238,251)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="35.0" y="64" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">7</text>
+<rect x="50" y="44" width="30" height="30" fill="rgb(225,237,251)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="65.0" y="64" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">6</text>
+<rect x="80" y="44" width="30" height="30" fill="rgb(223,236,251)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="95.0" y="64" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">5</text>
+<rect x="110" y="44" width="30" height="30" fill="rgb(221,235,250)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="125.0" y="64" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">4</text>
+<rect x="140" y="44" width="30" height="30" fill="rgb(223,236,251)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="155.0" y="64" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">5</text>
+<rect x="170" y="44" width="30" height="30" fill="rgb(225,237,251)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="185.0" y="64" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">6</text>
+<rect x="200" y="44" width="30" height="30" fill="rgb(227,238,251)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="215.0" y="64" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">7</text>
+<rect x="230" y="44" width="30" height="30" fill="rgb(229,239,251)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="245.0" y="64" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">8</text>
+<rect x="260" y="44" width="30" height="30" fill="rgb(231,240,251)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="275.0" y="64" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">9</text>
+<rect x="290" y="44" width="30" height="30" fill="rgb(232,241,252)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="305.0" y="64" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">10</text>
+<rect x="320" y="44" width="30" height="30" fill="#495057" stroke="#cfd5dd"/>
+<rect x="350" y="44" width="30" height="30" fill="#fff" stroke="#cfd5dd"/>
+<rect x="380" y="44" width="30" height="30" fill="#fff" stroke="#cfd5dd"/>
+<rect x="410" y="44" width="30" height="30" fill="#fff" stroke="#cfd5dd"/>
+<rect x="440" y="44" width="30" height="30" fill="#fff" stroke="#cfd5dd"/>
+<rect x="20" y="74" width="30" height="30" fill="rgb(225,237,251)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="35.0" y="94" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">6</text>
+<rect x="50" y="74" width="30" height="30" fill="rgb(223,236,251)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="65.0" y="94" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">5</text>
+<rect x="80" y="74" width="30" height="30" fill="rgb(221,235,250)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="95.0" y="94" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">4</text>
+<rect x="110" y="74" width="30" height="30" fill="rgb(219,234,250)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="125.0" y="94" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">3</text>
+<rect x="140" y="74" width="30" height="30" fill="rgb(221,235,250)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="155.0" y="94" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">4</text>
+<rect x="170" y="74" width="30" height="30" fill="rgb(223,236,251)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="185.0" y="94" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">5</text>
+<rect x="200" y="74" width="30" height="30" fill="#495057" stroke="#cfd5dd"/>
+<rect x="230" y="74" width="30" height="30" fill="rgb(231,240,251)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="245.0" y="94" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">9</text>
+<rect x="260" y="74" width="30" height="30" fill="rgb(232,241,252)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="275.0" y="94" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">10</text>
+<rect x="290" y="74" width="30" height="30" fill="rgb(234,242,252)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="305.0" y="94" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">11</text>
+<rect x="320" y="74" width="30" height="30" fill="#495057" stroke="#cfd5dd"/>
+<rect x="350" y="74" width="30" height="30" fill="rgb(250,250,254)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="365.0" y="94" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">19</text>
+<rect x="380" y="74" width="30" height="30" fill="#fff" stroke="#cfd5dd"/>
+<rect x="410" y="74" width="30" height="30" fill="#fff" stroke="#cfd5dd"/>
+<rect x="440" y="74" width="30" height="30" fill="#fff" stroke="#cfd5dd"/>
+<rect x="20" y="104" width="30" height="30" fill="rgb(223,236,251)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="35.0" y="124" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">5</text>
+<rect x="50" y="104" width="30" height="30" fill="rgb(221,235,250)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="65.0" y="124" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">4</text>
+<rect x="80" y="104" width="30" height="30" fill="rgb(219,234,250)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="95.0" y="124" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">3</text>
+<rect x="110" y="104" width="30" height="30" fill="rgb(217,233,250)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="125.0" y="124" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">2</text>
+<rect x="140" y="104" width="30" height="30" fill="rgb(219,234,250)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="155.0" y="124" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">3</text>
+<rect x="170" y="104" width="30" height="30" fill="rgb(221,235,250)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="185.0" y="124" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">4</text>
+<rect x="200" y="104" width="30" height="30" fill="#495057" stroke="#cfd5dd"/>
+<rect x="230" y="104" width="30" height="30" fill="rgb(232,241,252)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="245.0" y="124" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">10</text>
+<rect x="260" y="104" width="30" height="30" fill="rgb(234,242,252)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="275.0" y="124" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">11</text>
+<rect x="290" y="104" width="30" height="30" fill="rgb(236,243,252)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="305.0" y="124" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">12</text>
+<rect x="320" y="104" width="30" height="30" fill="#495057" stroke="#cfd5dd"/>
+<rect x="350" y="104" width="30" height="30" fill="#fbd9c5" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="365.0" y="124" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">18</text>
+<rect x="380" y="104" width="30" height="30" fill="#fbd9c5" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="395.0" y="124" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">B</text>
+<rect x="410" y="104" width="30" height="30" fill="#fff" stroke="#cfd5dd"/>
+<rect x="440" y="104" width="30" height="30" fill="#fff" stroke="#cfd5dd"/>
+<rect x="20" y="134" width="30" height="30" fill="rgb(221,235,250)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="35.0" y="154" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">4</text>
+<rect x="50" y="134" width="30" height="30" fill="rgb(219,234,250)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="65.0" y="154" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">3</text>
+<rect x="80" y="134" width="30" height="30" fill="rgb(217,233,250)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="95.0" y="154" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">2</text>
+<rect x="110" y="134" width="30" height="30" fill="rgb(215,232,250)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="125.0" y="154" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">1</text>
+<rect x="140" y="134" width="30" height="30" fill="rgb(217,233,250)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="155.0" y="154" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">2</text>
+<rect x="170" y="134" width="30" height="30" fill="rgb(219,234,250)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="185.0" y="154" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">3</text>
+<rect x="200" y="134" width="30" height="30" fill="#495057" stroke="#cfd5dd"/>
+<rect x="230" y="134" width="30" height="30" fill="rgb(234,242,252)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="245.0" y="154" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">11</text>
+<rect x="260" y="134" width="30" height="30" fill="rgb(236,243,252)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="275.0" y="154" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">12</text>
+<rect x="290" y="134" width="30" height="30" fill="rgb(238,244,252)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="305.0" y="154" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">13</text>
+<rect x="320" y="134" width="30" height="30" fill="#495057" stroke="#cfd5dd"/>
+<rect x="350" y="134" width="30" height="30" fill="#fbd9c5" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="365.0" y="154" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">17</text>
+<rect x="380" y="134" width="30" height="30" fill="rgb(248,249,253)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="395.0" y="154" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">18</text>
+<rect x="410" y="134" width="30" height="30" fill="rgb(250,250,254)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="425.0" y="154" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">19</text>
+<rect x="440" y="134" width="30" height="30" fill="#fff" stroke="#cfd5dd"/>
+<rect x="20" y="164" width="30" height="30" fill="rgb(219,234,250)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="35.0" y="184" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">3</text>
+<rect x="50" y="164" width="30" height="30" fill="rgb(217,233,250)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="65.0" y="184" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">2</text>
+<rect x="80" y="164" width="30" height="30" fill="#fbd9c5" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="95.0" y="184" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">1</text>
+<rect x="110" y="164" width="30" height="30" fill="#fbd9c5" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="125.0" y="184" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">A</text>
+<rect x="140" y="164" width="30" height="30" fill="rgb(215,232,250)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="155.0" y="184" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">1</text>
+<rect x="170" y="164" width="30" height="30" fill="rgb(217,233,250)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="185.0" y="184" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">2</text>
+<rect x="200" y="164" width="30" height="30" fill="#495057" stroke="#cfd5dd"/>
+<rect x="230" y="164" width="30" height="30" fill="#fbd9c5" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="245.0" y="184" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">12</text>
+<rect x="260" y="164" width="30" height="30" fill="#fbd9c5" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="275.0" y="184" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">13</text>
+<rect x="290" y="164" width="30" height="30" fill="#fbd9c5" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="305.0" y="184" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">14</text>
+<rect x="320" y="164" width="30" height="30" fill="#fbd9c5" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="335.0" y="184" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">15</text>
+<rect x="350" y="164" width="30" height="30" fill="#fbd9c5" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="365.0" y="184" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">16</text>
+<rect x="380" y="164" width="30" height="30" fill="rgb(246,248,253)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="395.0" y="184" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">17</text>
+<rect x="410" y="164" width="30" height="30" fill="rgb(248,249,253)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="425.0" y="184" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">18</text>
+<rect x="440" y="164" width="30" height="30" fill="rgb(250,250,254)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="455.0" y="184" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">19</text>
+<rect x="20" y="194" width="30" height="30" fill="rgb(221,235,250)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="35.0" y="214" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">4</text>
+<rect x="50" y="194" width="30" height="30" fill="rgb(219,234,250)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="65.0" y="214" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">3</text>
+<rect x="80" y="194" width="30" height="30" fill="#fbd9c5" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="95.0" y="214" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">2</text>
+<rect x="110" y="194" width="30" height="30" fill="rgb(215,232,250)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="125.0" y="214" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">1</text>
+<rect x="140" y="194" width="30" height="30" fill="rgb(217,233,250)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="155.0" y="214" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">2</text>
+<rect x="170" y="194" width="30" height="30" fill="rgb(219,234,250)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="185.0" y="214" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">3</text>
+<rect x="200" y="194" width="30" height="30" fill="#495057" stroke="#cfd5dd"/>
+<rect x="230" y="194" width="30" height="30" fill="#fbd9c5" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="245.0" y="214" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">11</text>
+<rect x="260" y="194" width="30" height="30" fill="rgb(236,243,252)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="275.0" y="214" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">12</text>
+<rect x="290" y="194" width="30" height="30" fill="rgb(238,244,252)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="305.0" y="214" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">13</text>
+<rect x="320" y="194" width="30" height="30" fill="rgb(240,245,252)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="335.0" y="214" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">14</text>
+<rect x="350" y="194" width="30" height="30" fill="rgb(242,246,253)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="365.0" y="214" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">15</text>
+<rect x="380" y="194" width="30" height="30" fill="rgb(244,247,253)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="395.0" y="214" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">16</text>
+<rect x="410" y="194" width="30" height="30" fill="rgb(246,248,253)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="425.0" y="214" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">17</text>
+<rect x="440" y="194" width="30" height="30" fill="rgb(248,249,253)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="455.0" y="214" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">18</text>
+<rect x="20" y="224" width="30" height="30" fill="rgb(223,236,251)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="35.0" y="244" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">5</text>
+<rect x="50" y="224" width="30" height="30" fill="rgb(221,235,250)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="65.0" y="244" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">4</text>
+<rect x="80" y="224" width="30" height="30" fill="#fbd9c5" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="95.0" y="244" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">3</text>
+<rect x="110" y="224" width="30" height="30" fill="#495057" stroke="#cfd5dd"/>
+<rect x="140" y="224" width="30" height="30" fill="#495057" stroke="#cfd5dd"/>
+<rect x="170" y="224" width="30" height="30" fill="#495057" stroke="#cfd5dd"/>
+<rect x="200" y="224" width="30" height="30" fill="#495057" stroke="#cfd5dd"/>
+<rect x="230" y="224" width="30" height="30" fill="#fbd9c5" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="245.0" y="244" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">10</text>
+<rect x="260" y="224" width="30" height="30" fill="rgb(234,242,252)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="275.0" y="244" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">11</text>
+<rect x="290" y="224" width="30" height="30" fill="rgb(236,243,252)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="305.0" y="244" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">12</text>
+<rect x="320" y="224" width="30" height="30" fill="rgb(238,244,252)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="335.0" y="244" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">13</text>
+<rect x="350" y="224" width="30" height="30" fill="rgb(240,245,252)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="365.0" y="244" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">14</text>
+<rect x="380" y="224" width="30" height="30" fill="rgb(242,246,253)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="395.0" y="244" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">15</text>
+<rect x="410" y="224" width="30" height="30" fill="rgb(244,247,253)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="425.0" y="244" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">16</text>
+<rect x="440" y="224" width="30" height="30" fill="rgb(246,248,253)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="455.0" y="244" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">17</text>
+<rect x="20" y="254" width="30" height="30" fill="rgb(225,237,251)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="35.0" y="274" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">6</text>
+<rect x="50" y="254" width="30" height="30" fill="rgb(223,236,251)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="65.0" y="274" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">5</text>
+<rect x="80" y="254" width="30" height="30" fill="#fbd9c5" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="95.0" y="274" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">4</text>
+<rect x="110" y="254" width="30" height="30" fill="#fbd9c5" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="125.0" y="274" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">5</text>
+<rect x="140" y="254" width="30" height="30" fill="#fbd9c5" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="155.0" y="274" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">6</text>
+<rect x="170" y="254" width="30" height="30" fill="#fbd9c5" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="185.0" y="274" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">7</text>
+<rect x="200" y="254" width="30" height="30" fill="#fbd9c5" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="215.0" y="274" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">8</text>
+<rect x="230" y="254" width="30" height="30" fill="#fbd9c5" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="245.0" y="274" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">9</text>
+<rect x="260" y="254" width="30" height="30" fill="rgb(232,241,252)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="275.0" y="274" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">10</text>
+<rect x="290" y="254" width="30" height="30" fill="rgb(234,242,252)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="305.0" y="274" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">11</text>
+<rect x="320" y="254" width="30" height="30" fill="rgb(236,243,252)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="335.0" y="274" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">12</text>
+<rect x="350" y="254" width="30" height="30" fill="rgb(238,244,252)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="365.0" y="274" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">13</text>
+<rect x="380" y="254" width="30" height="30" fill="rgb(240,245,252)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="395.0" y="274" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">14</text>
+<rect x="410" y="254" width="30" height="30" fill="rgb(242,246,253)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="425.0" y="274" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">15</text>
+<rect x="440" y="254" width="30" height="30" fill="rgb(244,247,253)" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="455.0" y="274" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">16</text>
+<path d="M395.0,119.0 L365.0,119.0 L365.0,149.0 L365.0,179.0 L335.0,179.0 L305.0,179.0 L275.0,179.0 L245.0,179.0 L245.0,209.0 L245.0,239.0 L245.0,269.0 L215.0,269.0 L185.0,269.0 L155.0,269.0 L125.0,269.0 L95.0,269.0 L95.0,239.0 L95.0,209.0 L95.0,179.0 L125.0,179.0" fill="none" stroke="#f47230" stroke-width="5" opacity="0.45"/>
+<text xml:space="preserve" x="500" y="80" font-size="13" text-anchor="start" font-weight="normal" fill="#222">1. Every free neighbor of a square</text>
+<text xml:space="preserve" x="500" y="102" font-size="13" text-anchor="start" font-weight="normal" fill="#222">    gets its number plus 1.</text>
+<text xml:space="preserve" x="500" y="124" font-size="13" text-anchor="start" font-weight="normal" fill="#222">2. The wave flows around the</text>
+<text xml:space="preserve" x="500" y="146" font-size="13" text-anchor="start" font-weight="normal" fill="#222">    obstacles (dark), until it</text>
+<text xml:space="preserve" x="500" y="168" font-size="13" text-anchor="start" font-weight="normal" fill="#222">    reaches B.</text>
+<text xml:space="preserve" x="500" y="190" font-size="13" text-anchor="start" font-weight="normal" fill="#222">3. From B, go back to a smaller</text>
+<text xml:space="preserve" x="500" y="212" font-size="13" text-anchor="start" font-weight="normal" fill="#222">    number each time. That's a</text>
+<text xml:space="preserve" x="500" y="234" font-size="13" text-anchor="start" font-weight="normal" fill="#222">    shortest way.</text>
+<text xml:space="preserve" x="500" y="268" font-size="13" text-anchor="start" font-weight="bold" fill="#222">The way has 19 steps.</text>
+</svg>

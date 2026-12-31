@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="290" fill="#fff"/>
+<text xml:space="preserve" x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">Springs and resistors have the same solution</text>
+<text xml:space="preserve" x="20" y="56" font-size="12" text-anchor="start" font-weight="normal" fill="#222">On the chip: three springs hold two gates between two pads.  Where do they come to rest?</text>
+<path d="M112,96 L152.0,96 c4,-16 16,-16 12.8,0 c4,-16 16,-16 12.8,0 c4,-16 16,-16 12.8,0 c4,-16 16,-16 12.8,0 c4,-16 16,-16 12.8,0 L256,96" fill="none" stroke="#4a7ab5" stroke-width="1.8"/>
+<path d="M304,96 L343.0,96 c4,-16 16,-16 12.8,0 c4,-16 16,-16 12.8,0 c4,-16 16,-16 12.8,0 c4,-16 16,-16 12.8,0 c4,-16 16,-16 12.8,0 L446,96" fill="none" stroke="#4a7ab5" stroke-width="1.8"/>
+<path d="M494,96 L533.0,96 c4,-16 16,-16 12.8,0 c4,-16 16,-16 12.8,0 c4,-16 16,-16 12.8,0 c4,-16 16,-16 12.8,0 c4,-16 16,-16 12.8,0 L636,96" fill="none" stroke="#4a7ab5" stroke-width="1.8"/>
+<rect x="66" y="78" width="48.0" height="36" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text xml:space="preserve" x="90" y="100" font-size="11" text-anchor="middle" font-weight="bold" fill="#222">pad</text>
+<text xml:space="preserve" x="90" y="134" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">x = 0</text>
+<rect x="256" y="78" width="48.0" height="36" rx="3" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text xml:space="preserve" x="280" y="100" font-size="11" text-anchor="middle" font-weight="bold" fill="#222">gate 1</text>
+<text xml:space="preserve" x="280" y="134" font-size="12" text-anchor="middle" font-weight="bold" fill="#a03c12">x = 3</text>
+<rect x="446" y="78" width="48.0" height="36" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text xml:space="preserve" x="470" y="100" font-size="11" text-anchor="middle" font-weight="bold" fill="#222">gate 2</text>
+<text xml:space="preserve" x="470" y="134" font-size="12" text-anchor="middle" font-weight="bold" fill="#a03c12">x = 6</text>
+<rect x="636" y="78" width="48.0" height="36" rx="3" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+<text xml:space="preserve" x="660" y="100" font-size="11" text-anchor="middle" font-weight="bold" fill="#222">pad</text>
+<text xml:space="preserve" x="660" y="134" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">x = 9</text>
+<text xml:space="preserve" x="20" y="172" font-size="12" text-anchor="start" font-weight="normal" fill="#222">As a circuit: every spring is a resistor of 1 ohm, every pad a voltage source.</text>
+<path d="M90,206 L153.0,206 L157.0,199 L165.0,213 L173.0,199 L181.0,213 L189.0,199 L197.0,213 L205.0,199 L213.0,213 L217.0,206 L280,206" fill="none" stroke="#222" stroke-width="1.6"/>
+<path d="M280,206 L343.0,206 L347.0,199 L355.0,213 L363.0,199 L371.0,213 L379.0,199 L387.0,213 L395.0,199 L403.0,213 L407.0,206 L470,206" fill="none" stroke="#222" stroke-width="1.6"/>
+<path d="M470,206 L533.0,206 L537.0,199 L545.0,213 L553.0,199 L561.0,213 L569.0,199 L577.0,213 L585.0,199 L593.0,213 L597.0,206 L660,206" fill="none" stroke="#222" stroke-width="1.6"/>
+<path d="M90,206 V222 M90,250 V262 M78,262 H102 M83,266 H97 M87,270 H93" stroke="#222" stroke-width="1.6" fill="none"/><circle cx="90" cy="236" r="14" fill="#fff" stroke="#222" stroke-width="1.6"/>
+<text xml:space="preserve" x="90" y="232" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">+</text>
+<text xml:space="preserve" x="90" y="245" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">−</text>
+<text xml:space="preserve" x="68" y="240" font-size="12" text-anchor="end" font-weight="bold" fill="#222">0 V</text>
+<path d="M660,206 V222 M660,250 V262 M648,262 H672 M653,266 H667 M657,270 H663" stroke="#222" stroke-width="1.6" fill="none"/><circle cx="660" cy="236" r="14" fill="#fff" stroke="#222" stroke-width="1.6"/>
+<text xml:space="preserve" x="660" y="232" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">+</text>
+<text xml:space="preserve" x="660" y="245" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">−</text>
+<text xml:space="preserve" x="682" y="240" font-size="12" text-anchor="start" font-weight="bold" fill="#222">9 V</text>
+<circle cx="280" cy="206" r="3.6" fill="#222"/>
+<text xml:space="preserve" x="280" y="234" font-size="12" text-anchor="middle" font-weight="bold" fill="#a03c12">3 V</text>
+<circle cx="470" cy="206" r="3.6" fill="#222"/>
+<text xml:space="preserve" x="470" y="234" font-size="12" text-anchor="middle" font-weight="bold" fill="#a03c12">6 V</text>
+</svg>

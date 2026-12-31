@@ -61,4 +61,6 @@ A circuit simulator from scratch, and the chips around it
 6. [**What is a PLL?**](/blog/scientific-computing/pll): how a chip makes its clock, and a loop that corrects itself
 7. [**Mixed-signal simulation**](/blog/scientific-computing/mixed-signal): a digital and an analog simulator that agree
    on the time, and how a shaking supply gets into the clock
-8. **Place and route**, **parasitics**, **EMIR** and **heat** (planned)
+8. [**Place and route**](/blog/scientific-computing/place-and-route): how gates find their places, how wires find a way
+   around each other, and what a bad placement does to the speed
+9. **Parasitics**, **EMIR** and **heat** (planned)

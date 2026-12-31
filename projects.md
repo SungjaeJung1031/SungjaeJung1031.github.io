@@ -49,6 +49,8 @@ items:
         url: /blog/scientific-computing/pll
       - name: "Mixed-signal simulation"
         url: /blog/scientific-computing/mixed-signal
+      - name: "Place and route"
+        url: /blog/scientific-computing/place-and-route
   - title: cloth-simulation
     status: C++20
     description: >-
