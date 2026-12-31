@@ -58,6 +58,8 @@ items:
         url: /blog/scientific-computing/finding-cars-in-images
       - name: "Part 6: radar and cameras"
         url: /blog/scientific-computing/radar-camera-fusion
+      - name: "Part 7: better distances"
+        url: /blog/scientific-computing/better-camera-distances
 ---
 
 Projects around modern C++, performance, and state estimation.

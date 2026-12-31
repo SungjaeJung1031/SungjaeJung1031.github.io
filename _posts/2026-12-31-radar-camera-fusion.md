@@ -157,7 +157,7 @@ I leave the numbers as they are, because fixing it now with these scenes would m
 ## And the 79%?
 
 In the previous post, radar or camera found 79% of the cars. The fused tracker finds 64%. The difference is what "found" means. There, a box in a photo was enough. Here, a track must be within 3 m of the car, and a direction alone doesn't give a place. Most of the cars that only the camera sees stay out of reach until something
-measures their distance: a second camera next to the first, a lidar, or a network that was trained to estimate distances.
+measures their distance. The [next post](/blog/scientific-computing/better-camera-distances) tries several ways to do that.
 
 ## Quick review
 

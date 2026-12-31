@@ -24,6 +24,8 @@ step (memory layout, SIMD, multithreading) with before/after measurements for ea
      the C++ around it, how good it is by day and at night, and whether it sees what the radars missed
   6. [**Radar and cameras in one filter**](/blog/scientific-computing/radar-camera-fusion): direction from one,
      distance and speed from the other, fewer ghosts, and a night scene where it backfires
+  7. [**Better camera distances**](/blog/scientific-computing/better-camera-distances): the tilt of the road, the
+     size of cars, optical flow and two cameras, and why a three times better distance hardly helps the tracker
 - **Sampling methods for Monte Carlo** (planned): naive random sampling, Latin hypercube sampling,
   quasi-Monte Carlo with low-discrepancy sequences, and importance sampling, compared on the same
   integrals, with interactive JavaScript demos that show how each method places its samples.
