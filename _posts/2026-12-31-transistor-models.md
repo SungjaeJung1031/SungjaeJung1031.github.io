@@ -4,7 +4,7 @@ topic: circuit-simulation
 order: 5
 title: "Transistor models: from three numbers to BSIM"
 nav_title: "Transistor models"
-date: 2026-12-31 23:20:00 +0900
+date: 2026-12-31 23:05:00 +0900
 blurb: "A simulator is only as good as its transistors. One effect after the other, a small model gets closer to BSIM4: currents that never stop, a speed limit for electrons, and charges. With slopes that C++ calculates by itself."
 permalink: /blog/scientific-computing/transistor-models
 ---
