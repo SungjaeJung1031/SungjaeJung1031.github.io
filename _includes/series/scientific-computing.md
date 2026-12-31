@@ -58,4 +58,5 @@ A circuit simulator from scratch, and the chips around it
    why large circuits take so long
 5. [**Transistor models**](/blog/scientific-computing/transistor-models): one effect after the other, from the oldest
    model to BSIM, with slopes that C++ calculates by itself
-6. **Mixed-signal**, **place and route**, **parasitics**, **EMIR** and **heat** (planned)
+6. [**What is a PLL?**](/blog/scientific-computing/pll): how a chip makes its clock, and a loop that corrects itself
+7. **Mixed-signal** with this PLL, **place and route**, **parasitics**, **EMIR** and **heat** (planned)

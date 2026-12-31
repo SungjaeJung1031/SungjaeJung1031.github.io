@@ -45,6 +45,8 @@ items:
         url: /blog/scientific-computing/transient-simulation
       - name: "Transistor models"
         url: /blog/scientific-computing/transistor-models
+      - name: "What is a PLL?"
+        url: /blog/scientific-computing/pll
   - title: cloth-simulation
     status: C++20
     description: >-
