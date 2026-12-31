@@ -1,7 +1,7 @@
 ---
 layout: post
 topic: probabilistic-models
-order: 5
+order: 6
 title: "Tracking many cars at once: which return belongs to whom?"
 nav_title: "Many cars"
 date: 2026-12-31 08:15:00 +0900
@@ -12,7 +12,7 @@ permalink: /blog/scientific-computing/kalman-filter-many-cars
 The first three parts had help. The annotated boxes of the dataset decided which radar return belongs to which car. A tracker on the road doesn't
 have that. It gets hundreds of returns from guard rails, parked cars, signs and traffic, and must find the moving cars in them by itself.
 
-This last part builds that tracker. The [Extended Kalman Filter](/blog/scientific-computing/kalman-filter-radar) and the handling of
+This part builds that tracker. The [Extended Kalman Filter](/blog/scientific-computing/kalman-filter-radar) and the handling of
 [five radars](/blog/scientific-computing/kalman-filter-five-radars) stay as they are. New are the decisions around them.
 
 The code is in [sensor-fusion](https://github.com/SungjaeJung1031/sensor-fusion): `include/fusion/multi_tracker.hpp` is the tracker,
@@ -211,7 +211,9 @@ sensor fusion usually means.
 - Ask why things are missed before improving the algorithm. With enough data, 98% were tracked.
 - Tune on some scenes and report others: 82% became 65%.
 
-This is the end of the series: from [two numbers for one car](/blog/scientific-computing/kalman-filter-1d) to a tracker for all of them, with the same predict and update at its core.
+The next post looks for the missing cars [in the camera images](/blog/scientific-computing/finding-cars-in-images).
+
+This is the end of the radar part of the series: from [two numbers for one car](/blog/scientific-computing/kalman-filter-1d) to a tracker for all of them, with the same predict and update at its core.
 
 *The charts, the animation and the numbers are derived from the
 [nuScenes dataset](https://www.nuscenes.org) (H. Caesar et al., "nuScenes: A multimodal dataset for autonomous

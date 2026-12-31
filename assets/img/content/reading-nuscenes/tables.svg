@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 372" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="372" fill="#fff"/>
+<text xml:space="preserve" x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">The tables, and how a radar file finds its boxes</text>
+<rect x="20" y="52" width="150.0" height="64" rx="3" fill="#f3f4f6" stroke="#8a8f98" stroke-width="1.5"/>
+<text xml:space="preserve" x="95.0" y="72" font-size="13" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">scene</text>
+<text xml:space="preserve" x="95.0" y="90" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">20 s of driving</text>
+<text xml:space="preserve" x="95.0" y="107" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">10 in mini</text>
+<rect x="20" y="168" width="150.0" height="64" rx="3" fill="#f3f4f6" stroke="#8a8f98" stroke-width="1.5"/>
+<text xml:space="preserve" x="95.0" y="188" font-size="13" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">sample</text>
+<text xml:space="preserve" x="95.0" y="206" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">one moment, 2 per second</text>
+<text xml:space="preserve" x="95.0" y="223" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">404</text>
+<rect x="250" y="168" width="200.0" height="81" rx="3" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text xml:space="preserve" x="350.0" y="188" font-size="13" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">sample_data</text>
+<text xml:space="preserve" x="350.0" y="206" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">one file of one sensor</text>
+<text xml:space="preserve" x="350.0" y="223" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">path, time, is_key_frame</text>
+<text xml:space="preserve" x="350.0" y="240" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">31,206</text>
+<rect x="540" y="60" width="200.0" height="64" rx="3" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text xml:space="preserve" x="640.0" y="80" font-size="13" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">calibrated_sensor</text>
+<text xml:space="preserve" x="640.0" y="98" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">place of the sensor</text>
+<text xml:space="preserve" x="640.0" y="115" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">on the car</text>
+<rect x="540" y="168" width="200.0" height="64" rx="3" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.5"/>
+<text xml:space="preserve" x="640.0" y="188" font-size="13" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">ego_pose</text>
+<text xml:space="preserve" x="640.0" y="206" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">place of the car</text>
+<text xml:space="preserve" x="640.0" y="223" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">on the ground, per file</text>
+<rect x="20" y="288" width="200.0" height="64" rx="3" fill="#fff9db" stroke="#e67700" stroke-width="1.5"/>
+<text xml:space="preserve" x="120.0" y="308" font-size="13" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">sample_annotation</text>
+<text xml:space="preserve" x="120.0" y="326" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">one 3D box of one object</text>
+<text xml:space="preserve" x="120.0" y="343" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">18,538</text>
+<rect x="300" y="288" width="150.0" height="64" rx="3" fill="#fff9db" stroke="#e67700" stroke-width="1.5"/>
+<text xml:space="preserve" x="375.0" y="308" font-size="13" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">instance</text>
+<text xml:space="preserve" x="375.0" y="326" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">one object</text>
+<text xml:space="preserve" x="375.0" y="343" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">911</text>
+<rect x="540" y="288" width="200.0" height="64" rx="3" fill="#fff9db" stroke="#e67700" stroke-width="1.5"/>
+<text xml:space="preserve" x="640.0" y="308" font-size="13" text-anchor="middle" font-weight="bold" fill="#222" font-family="Menlo, Consolas, monospace">category</text>
+<text xml:space="preserve" x="640.0" y="326" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">car, truck, adult ...</text>
+<text xml:space="preserve" x="640.0" y="343" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">23</text>
+<path d="M95,168 L95,118" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M250,205 L172,205" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M450,190 L538,110" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M450,205 L538,205" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M95,288 L95,236" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M220,320 L298,320" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M450,320 L538,320" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<text xml:space="preserve" x="262" y="128" font-size="11" text-anchor="start" font-weight="normal" fill="#555">An arrow means: this row</text>
+<text xml:space="preserve" x="262" y="144" font-size="11" text-anchor="start" font-weight="normal" fill="#555">holds the token of that row.</text>
+</svg>

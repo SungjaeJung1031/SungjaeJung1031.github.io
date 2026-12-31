@@ -1,7 +1,7 @@
 ---
 layout: post
 topic: probabilistic-models
-order: 4
+order: 5
 title: "Combining five radars: mounting, timing and wrong Doppler values"
 nav_title: "Five radars"
 date: 2026-12-31 07:30:00 +0900

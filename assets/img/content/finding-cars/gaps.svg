@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 318" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="318" fill="#fff"/>
+<text xml:space="preserve" x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">Moving cars near us, by what the radars had seen of them</text>
+<text xml:space="preserve" x="228" y="77" font-size="12" text-anchor="end" font-weight="normal" fill="#222">6 or more usable scans</text>
+<rect x="240.0" y="62" width="473.7" height="22" fill="#2a78d6"/>
+<text xml:space="preserve" x="477.6" y="77" font-size="11.5" text-anchor="middle" font-weight="bold" fill="#fff">660</text>
+<rect x="715.2" y="62" width="2.8" height="22" fill="#eb6834"/>
+<rect x="719.5" y="62" width="5.0" height="22" fill="#d5d9df"/>
+<text xml:space="preserve" x="732.0000000000001" y="77" font-size="11" text-anchor="start" font-weight="normal" fill="#555">6 + 9</text>
+<text xml:space="preserve" x="228" y="117" font-size="12" text-anchor="end" font-weight="normal" fill="#222">1 to 5 usable scans</text>
+<rect x="240.0" y="102" width="61.1" height="22" fill="#2a78d6"/>
+<text xml:space="preserve" x="271.32" y="117" font-size="11.5" text-anchor="middle" font-weight="bold" fill="#fff">87</text>
+<rect x="302.6" y="102" width="48.9" height="22" fill="#eb6834"/>
+<text xml:space="preserve" x="327.84" y="117" font-size="11.5" text-anchor="middle" font-weight="bold" fill="#111">70</text>
+<rect x="353.0" y="102" width="46.0" height="22" fill="#d5d9df"/>
+<text xml:space="preserve" x="376.79999999999995" y="117" font-size="11.5" text-anchor="middle" font-weight="bold" fill="#111">66</text>
+<text xml:space="preserve" x="228" y="157" font-size="12" text-anchor="end" font-weight="normal" fill="#222">only ambiguous rates</text>
+<rect x="240.0" y="142" width="1.0" height="22" fill="#2a78d6"/>
+<rect x="241.4" y="142" width="51.1" height="22" fill="#eb6834"/>
+<text xml:space="preserve" x="267.71999999999997" y="157" font-size="11.5" text-anchor="middle" font-weight="bold" fill="#111">73</text>
+<rect x="294.0" y="142" width="63.3" height="22" fill="#d5d9df"/>
+<text xml:space="preserve" x="326.4" y="157" font-size="11.5" text-anchor="middle" font-weight="bold" fill="#111">90</text>
+<text xml:space="preserve" x="228" y="197" font-size="12" text-anchor="end" font-weight="normal" fill="#222">no returns</text>
+<rect x="240.0" y="182" width="2.1" height="22" fill="#eb6834"/>
+<rect x="243.6" y="182" width="30.2" height="22" fill="#d5d9df"/>
+<text xml:space="preserve" x="259.44" y="197" font-size="11.5" text-anchor="middle" font-weight="bold" fill="#111">44</text>
+<text xml:space="preserve" x="281.28" y="197" font-size="11" text-anchor="start" font-weight="normal" fill="#555">0 + 5 + 44</text>
+<text xml:space="preserve" x="228" y="237" font-size="12" text-anchor="end" font-weight="normal" fill="#222">only returns that seem to stand still</text>
+<rect x="240.0" y="222" width="1.0" height="22" fill="#2a78d6"/>
+<rect x="240.7" y="222" width="4.3" height="22" fill="#eb6834"/>
+<rect x="246.5" y="222" width="20.1" height="22" fill="#d5d9df"/>
+<text xml:space="preserve" x="274.08" y="237" font-size="11" text-anchor="start" font-weight="normal" fill="#555">1 + 8 + 30</text>
+<rect x="20" y="276" width="12" height="12" fill="#2a78d6"/>
+<text xml:space="preserve" x="38" y="286" font-size="12" text-anchor="start" font-weight="normal" fill="#222">tracked by radar: 750</text>
+<rect x="200" y="276" width="12" height="12" fill="#eb6834"/>
+<text xml:space="preserve" x="218" y="286" font-size="12" text-anchor="start" font-weight="normal" fill="#222">missed by radar, found by a camera: 162</text>
+<rect x="470" y="276" width="12" height="12" fill="#d5d9df"/>
+<text xml:space="preserve" x="488" y="286" font-size="12" text-anchor="start" font-weight="normal" fill="#222">missed by both: 239</text>
+<text xml:space="preserve" x="20" y="308" font-size="11" text-anchor="start" font-weight="normal" fill="#555">1,151 cases: every moving car within 60 m, twice per second, in the five new scenes.</text>
+</svg>

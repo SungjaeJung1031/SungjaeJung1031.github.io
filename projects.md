@@ -37,13 +37,15 @@ items:
   - title: sensor-fusion
     status: C++20
     description: >-
-      Kalman filters and tracking on real automotive radar data from the public nuScenes dataset. The
-      first part follows the car ahead with a one-dimensional filter, the second tracks its position and
-      velocity with an Extended Kalman Filter, the third combines five radars, and the last follows all moving cars at once and measures how well that
-      works.
+      Kalman filters, tracking and camera detection on real automotive data from the public nuScenes
+      dataset. It follows the car ahead with a one-dimensional filter, tracks its position and velocity with
+      an Extended Kalman Filter, combines five radars, follows all moving cars at once, and finds cars in
+      photos with a neural network. Each step measures how well it works.
     links:
       - name: Code
         url: https://github.com/SungjaeJung1031/sensor-fusion
+      - name: "Reading the data"
+        url: /blog/scientific-computing/reading-nuscenes
       - name: "Part 1: Kalman filter"
         url: /blog/scientific-computing/kalman-filter-1d
       - name: "Part 2: EKF"
@@ -52,6 +54,8 @@ items:
         url: /blog/scientific-computing/kalman-filter-five-radars
       - name: "Part 4: many cars"
         url: /blog/scientific-computing/kalman-filter-many-cars
+      - name: "Part 5: cars in images"
+        url: /blog/scientific-computing/finding-cars-in-images
 ---
 
 Projects around modern C++, performance, and state estimation.

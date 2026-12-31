@@ -8,8 +8,10 @@ step (memory layout, SIMD, multithreading) with before/after measurements for ea
 - [**Hidden Markov Models in log space**](/blog/scientific-computing/hmm-lib): the forward-backward
   algorithm, why naive probabilities underflow, and the log-sum-exp trick.
   ([code](https://github.com/SungjaeJung1031/hmm-lib))
-- **Sensor fusion on real radar data**, a series using the public nuScenes dataset
-  ([code](https://github.com/SungjaeJung1031/sensor-fusion)):
+- **Sensor fusion on real radar and camera data**, a series using the public nuScenes dataset
+  ([code](https://github.com/SungjaeJung1031/sensor-fusion)). Before it starts:
+  [**Reading a driving dataset**](/blog/scientific-computing/reading-nuscenes), from binary files to one map,
+  and a check that proves it right.
   1. [**The Kalman filter in one dimension**](/blog/scientific-computing/kalman-filter-1d): the distance
      and speed of the car ahead, how to choose the noise values, and what a filter can't fix
   2. [**Tracking a car with one radar**](/blog/scientific-computing/kalman-filter-radar): range, angle and
@@ -18,6 +20,8 @@ step (memory layout, SIMD, multithreading) with before/after measurements for ea
      different measurement times, and wrong Doppler values
   4. [**Many cars at once**](/blog/scientific-computing/kalman-filter-many-cars): which measurement belongs to
      which car, starting and ending tracks, and how to judge the result
+  5. [**Finding cars in camera images**](/blog/scientific-computing/finding-cars-in-images): a neural network and
+     the C++ around it, how good it is by day and at night, and whether it sees what the radars missed
 - **Sampling methods for Monte Carlo** (planned): naive random sampling, Latin hypercube sampling,
   quasi-Monte Carlo with low-discrepancy sequences, and importance sampling, compared on the same
   integrals, with interactive JavaScript demos that show how each method places its samples.

@@ -1,7 +1,7 @@
 ---
 layout: post
 topic: probabilistic-models
-order: 3
+order: 4
 title: "Tracking a car with one radar: the Extended Kalman Filter"
 nav_title: "Extended Kalman Filter"
 date: 2026-12-31 07:00:00 +0900

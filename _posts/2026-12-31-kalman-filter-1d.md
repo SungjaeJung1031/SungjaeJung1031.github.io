@@ -1,7 +1,7 @@
 ---
 layout: post
 topic: probabilistic-models
-order: 2
+order: 3
 title: "The Kalman filter on real radar data, in one dimension"
 nav_title: "Kalman filter in 1D"
 date: 2026-12-31 06:00:00 +0900
@@ -23,7 +23,7 @@ simulated drives and pass on GCC 13 and Clang 18.
 [nuScenes](https://www.nuscenes.org) is a public dataset recorded by a car with five radars, six cameras
 and a lidar. People marked every vehicle with a 3D box, twice per second, which gives a reference to
 compare with. I use one drive at night (`scene-1077`), 20 seconds long, and
-only the front radar. The recording car finishes a left turn behind another car, then follows it and speeds up from 6 to 15 m/s. It scans every 75 ms, 265 scans in total. Each one gives:
+only the front radar. How to get from its files to positions on a map is the topic of [a post of its own](/blog/scientific-computing/reading-nuscenes). The recording car finishes a left turn behind another car, then follows it and speeds up from 6 to 15 m/s. It scans every 75 ms, 265 scans in total. Each one gives:
 
 - the **range**: the distance to the car, in steps of 0.2 m
 - the **range rate**: how fast that distance changes, in m/s, measured from the **Doppler** shift of the
