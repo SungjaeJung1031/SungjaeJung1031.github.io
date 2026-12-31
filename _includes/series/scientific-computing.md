@@ -59,4 +59,6 @@ A circuit simulator from scratch, and the chips around it
 5. [**Transistor models**](/blog/scientific-computing/transistor-models): one effect after the other, from the oldest
    model to BSIM, with slopes that C++ calculates by itself
 6. [**What is a PLL?**](/blog/scientific-computing/pll): how a chip makes its clock, and a loop that corrects itself
-7. **Mixed-signal** with this PLL, **place and route**, **parasitics**, **EMIR** and **heat** (planned)
+7. [**Mixed-signal simulation**](/blog/scientific-computing/mixed-signal): a digital and an analog simulator that agree
+   on the time, and how a shaking supply gets into the clock
+8. **Place and route**, **parasitics**, **EMIR** and **heat** (planned)

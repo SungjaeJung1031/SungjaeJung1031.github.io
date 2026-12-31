@@ -47,6 +47,8 @@ items:
         url: /blog/scientific-computing/transistor-models
       - name: "What is a PLL?"
         url: /blog/scientific-computing/pll
+      - name: "Mixed-signal simulation"
+        url: /blog/scientific-computing/mixed-signal
   - title: cloth-simulation
     status: C++20
     description: >-

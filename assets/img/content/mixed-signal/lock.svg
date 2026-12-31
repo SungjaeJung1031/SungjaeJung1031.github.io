@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 268" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="268" fill="#fff"/>
+<text xml:space="preserve" x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">The PLL finds 1.28 GHz</text>
+<path d="M66,220.0 H706" stroke="#e7eaee"/>
+<text xml:space="preserve" x="60" y="224.0" font-size="11.5" text-anchor="end" font-weight="normal" fill="#555">1.1 GHz</text>
+<path d="M66,174.28571428571433 H706" stroke="#e7eaee"/>
+<text xml:space="preserve" x="60" y="178.28571428571433" font-size="11.5" text-anchor="end" font-weight="normal" fill="#555">1.2 GHz</text>
+<path d="M66,128.5714285714286 H706" stroke="#e7eaee"/>
+<text xml:space="preserve" x="60" y="132.5714285714286" font-size="11.5" text-anchor="end" font-weight="normal" fill="#555">1.3 GHz</text>
+<path d="M66,82.85714285714295 H706" stroke="#e7eaee"/>
+<text xml:space="preserve" x="60" y="86.85714285714295" font-size="11.5" text-anchor="end" font-weight="normal" fill="#555">1.4 GHz</text>
+<path d="M66,137.71428571428572 H706" stroke="#b5bcc5" stroke-width="5"/>
+<text xml:space="preserve" x="700" y="128.71428571428572" font-size="11.5" text-anchor="end" font-weight="normal" fill="#555">16 times the reference</text>
+<path d="M108.7,209.0L125.0,148.8L140.4,114.8L155.4,97.5L170.2,90.2L184.9,89.0L199.8,91.2L214.7,95.5L229.7,101.0L244.9,107.3L260.3,113.8L275.8,120.1L291.5,125.7L307.3,130.3L323.2,133.7L339.2,135.8L355.1,137.1L371.2,137.9L387.2,138.3L403.2,138.4L419.2,138.4L435.2,138.4L451.2,138.3L467.3,138.2L483.3,138.1L499.3,138.0L515.3,137.9L531.3,137.9L547.3,137.8L563.3,137.8L579.3,137.8L595.3,137.7L611.3,137.7L627.3,137.7L643.3,137.7L659.3,137.7L675.3,137.7L691.3,137.7" fill="none" stroke="#257de0" stroke-width="2"/>
+<circle cx="108.7" cy="209.0" r="3" fill="#257de0"/>
+<circle cx="125.0" cy="148.8" r="3" fill="#257de0"/>
+<circle cx="140.4" cy="114.8" r="3" fill="#257de0"/>
+<circle cx="155.4" cy="97.5" r="3" fill="#257de0"/>
+<circle cx="170.2" cy="90.2" r="3" fill="#257de0"/>
+<circle cx="184.9" cy="89.0" r="3" fill="#257de0"/>
+<circle cx="199.8" cy="91.2" r="3" fill="#257de0"/>
+<circle cx="214.7" cy="95.5" r="3" fill="#257de0"/>
+<circle cx="229.7" cy="101.0" r="3" fill="#257de0"/>
+<circle cx="244.9" cy="107.3" r="3" fill="#257de0"/>
+<circle cx="260.3" cy="113.8" r="3" fill="#257de0"/>
+<circle cx="275.8" cy="120.1" r="3" fill="#257de0"/>
+<circle cx="291.5" cy="125.7" r="3" fill="#257de0"/>
+<circle cx="307.3" cy="130.3" r="3" fill="#257de0"/>
+<circle cx="323.2" cy="133.7" r="3" fill="#257de0"/>
+<circle cx="339.2" cy="135.8" r="3" fill="#257de0"/>
+<circle cx="355.1" cy="137.1" r="3" fill="#257de0"/>
+<circle cx="371.2" cy="137.9" r="3" fill="#257de0"/>
+<circle cx="387.2" cy="138.3" r="3" fill="#257de0"/>
+<circle cx="403.2" cy="138.4" r="3" fill="#257de0"/>
+<circle cx="419.2" cy="138.4" r="3" fill="#257de0"/>
+<circle cx="435.2" cy="138.4" r="3" fill="#257de0"/>
+<circle cx="451.2" cy="138.3" r="3" fill="#257de0"/>
+<circle cx="467.3" cy="138.2" r="3" fill="#257de0"/>
+<circle cx="483.3" cy="138.1" r="3" fill="#257de0"/>
+<circle cx="499.3" cy="138.0" r="3" fill="#257de0"/>
+<circle cx="515.3" cy="137.9" r="3" fill="#257de0"/>
+<circle cx="531.3" cy="137.9" r="3" fill="#257de0"/>
+<circle cx="547.3" cy="137.8" r="3" fill="#257de0"/>
+<circle cx="563.3" cy="137.8" r="3" fill="#257de0"/>
+<circle cx="579.3" cy="137.8" r="3" fill="#257de0"/>
+<circle cx="595.3" cy="137.7" r="3" fill="#257de0"/>
+<circle cx="611.3" cy="137.7" r="3" fill="#257de0"/>
+<circle cx="627.3" cy="137.7" r="3" fill="#257de0"/>
+<circle cx="643.3" cy="137.7" r="3" fill="#257de0"/>
+<circle cx="659.3" cy="137.7" r="3" fill="#257de0"/>
+<circle cx="675.3" cy="137.7" r="3" fill="#257de0"/>
+<circle cx="691.3" cy="137.7" r="3" fill="#257de0"/>
+<text xml:space="preserve" x="66.0" y="238" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#555">0 ns</text>
+<text xml:space="preserve" x="194.0" y="238" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#555">100 ns</text>
+<text xml:space="preserve" x="322.0" y="238" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#555">200 ns</text>
+<text xml:space="preserve" x="450.0" y="238" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#555">300 ns</text>
+<text xml:space="preserve" x="578.0" y="238" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#555">400 ns</text>
+<text xml:space="preserve" x="706.0" y="238" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#555">500 ns</text>
+<text xml:space="preserve" x="386" y="258" font-size="12" text-anchor="middle" font-weight="normal" fill="#555">Each dot: the mean of 16 periods, between two edges of the divider</text>
+</svg>

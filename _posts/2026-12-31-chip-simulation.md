@@ -135,7 +135,7 @@ The rest is about the row in the middle, and is built from scratch in C++:
 3. The [**simulation**](/blog/scientific-computing/transient-simulation) itself: steps in time, and how long they may be
 4. [**Transistor models**](/blog/scientific-computing/transistor-models), up to the ideas behind BSIM, the model family used by most of the industry
 5. [**What is a PLL?**](/blog/scientific-computing/pll) A circuit that is digital and analog at once
-6. **Mixed-signal:** the digital and the analog side simulated together
+6. [**Mixed-signal:**](/blog/scientific-computing/mixed-signal) the digital and the analog side simulated together
 7. **Place and route**, and what the wires do to the speed
 8. **Parasitics:** the resistance and capacitance of the wires, how they are calculated, and how neighbors disturb each other
 9. **EMIR:** how much voltage is lost on the way to the gates (*IR drop*), and how currents slowly wear out the wires (*electromigration*)
