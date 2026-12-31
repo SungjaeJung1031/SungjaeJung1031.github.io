@@ -34,18 +34,19 @@ C1 out 0   10nF
 3. Node `0` is **ground**, the zero from which all voltages are measured.
 4. Lines with a dot are commands for the simulator. `.tran 1u 5m` means: go through 5 milliseconds.
 
-`SIN(2 1 1k)` is a voltage that swings around 2 V, by 1 V up and down, 1,000 times per second.
+`SIN(2 1 1k)` is a voltage that swings around 2 V, by 1 V up and down, 1,000 times per second. In the example **Subcircuit**, there is also a `PULSE(1 0 2u 10n 10n 9u 20u)`: it begins at 1 V, goes to 0 V after 2 µs, takes 10 ns to fall and 10 ns to rise again, stays down for 9 µs, and repeats every 20 µs.
 
 A transistor needs more than one number. This is the example **MOSFET** in the demo:
 
 ```text
 an amplifier with one transistor
-Vin in  0   2
+Vin in  0   SIN(2 0.1 1k)
 Vdd vdd 0   5
 Rd  vdd out 5k
 M1  out in  0 0 nch W=10u L=1u
 .model nch nmos (vto=1 kp=100u
 + lambda=0.02)
+.tran 5u 2m
 .end
 ```
 

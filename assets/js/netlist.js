@@ -5,10 +5,10 @@
   var EXAMPLES = {
     "Divider": "a voltage divider\nV1 in 0 5\nR1 in out 1k\nR2 out 0 4k\n.end",
     "Low-pass filter": "a low-pass filter\nV1 in 0 SIN(2 1 1k)\nR1 in out 4.7k\nC1 out 0 10nF\n.tran 1u 5m\n.end",
-    "Rectifier": "from alternating to direct voltage\nV1 ac 0 SIN(0 10 50)\nD1 ac out dio\nC1 out 0 100u\nR1 out 0 1k\n.model dio d (is=1e-14)\n.end",
-    "Subcircuit": "two equal pieces\n.subckt piece a b\nR1 a m 1k\nC1 m 0 1n\nR2 m b 1k\n.ends\nV1 in 0 1\nX1 in n1 piece\nX2 n1 out piece\nRload out 0 100k\n.end",
+    "Rectifier": "from alternating to direct voltage\nV1 ac 0 SIN(0 10 50)\nD1 ac out dio\nC1 out 0 100u\nR1 out 0 1k\n.model dio d (is=1e-14)\n.tran 100u 60m\n.end",
+    "Subcircuit": "two equal pieces\n.subckt piece a b\nR1 a m 1k\nC1 m 0 1n\nR2 m b 1k\n.ends\nV1 in 0 PULSE(1 0 2u 10n 10n 9u 20u)\nX1 in n1 piece\nX2 n1 out piece\nRload out 0 100k\n.tran 50n 20u\n.end",
     "Bridge": "a bridge of resistors\nV1 top 0 5\nR1 top left 1k\nR2 top right 2k\nR3 left 0 3k\nR4 right 0 6k\nR5 left right 10k\n.end",
-    "MOSFET": "an amplifier with one transistor\nVin in 0 2\nVdd vdd 0 5\nRd vdd out 5k\nM1 out in 0 0 nch W=10u L=1u\n.model nch nmos (vto=1 kp=100u\n+ lambda=0.02)\n.end",
+    "MOSFET": "an amplifier with one transistor\nVin in 0 SIN(2 0.1 1k)\nVdd vdd 0 5\nRd vdd out 5k\nM1 out in 0 0 nch W=10u L=1u\n.model nch nmos (vto=1 kp=100u\n+ lambda=0.02)\n.tran 5u 2m\n.end",
     "Three mistakes": "find out what is wrong\nV1 in 0 5\nR1 in out 1k5\nR1 out 0 2k\nC1 out nowhere 1M\n.end"
   };
   function Mistake(line, what, why) { this.line = line; this.what = what; this.why = why || ""; }
@@ -61,7 +61,7 @@
         }
         function one() {
         function at(k) { return node(w[k] === "0" || w[k] === "gnd" ? "0" : ports[w[k]] !== undefined ? ports[w[k]] : prefix + w[k]); }
-        if (kind === ".") return;
+        if (kind === ".") { if (w[0] === ".tran" && w.length > 2) c.tran = [number(l.n, w[1]), number(l.n, w[2])]; return; }
         if (kind === "x") {
           var s = subs[w[w.length - 1]], inner = {};
           if (!s) throw new Mistake(l.n, "no subcircuit named '" + w[w.length - 1] + "'", "The last word of an X line is the name of a .subckt.");
@@ -85,7 +85,8 @@
           var size = parameters(l.n, w, 6); e.ratio = (size.w || 1e-4) / (size.l || 1e-4); e.label = "W/L = " + Number(e.ratio.toPrecision(3)); e.shown = w[5] + ", " + e.label;
         } else if (kind === "d") { if (!models[w[3]]) throw new Mistake(l.n, "no model named '" + w[3] + "'", "A diode needs a line such as: .model " + w[3] + " d"); e.label = w[3]; e.model = models[w[3]]; }
         else if ("rcl".indexOf(kind) >= 0) { e.value = number(l.n, w[3]); if (!(e.value > 0)) throw new Mistake(l.n, "'" + w[0] + "' needs a value above 0", ""); if (/^[\d.]+M(?!eg|il)/i.test(w[3]) && new RegExp("\\s" + w[3].replace(/m.*/, "M")).test(raw[l.n - 1])) report(l.n, "'" + w[3].replace("m", "M") + "' is read as " + Number(e.value.toPrecision(6)), "M is milli, in upper case too. A million is MEG.", true); e.label = nice(e.value) + { r: "\u03a9", c: "F", l: "H" }[kind]; }
-        else { var k = 3, shape = "dc"; if (["dc", "sin", "pulse", "pwl"].indexOf(w[3]) >= 0) shape = w[k++]; var v = w.slice(k).map(function (x) { return number(l.n, x); }); if (!v.length) throw new Mistake(l.n, "wrong number of values for " + shape); e.label = shape === "dc" ? nice(v[0]) + (kind === "v" ? "V" : "A") : shape; e.first = v[0]; e.shown = shape === "dc" ? String(v[0]) : shape + " " + v.join(", "); }
+        else { var k = 3, shape = "dc"; if (["dc", "sin", "pulse", "pwl"].indexOf(w[3]) >= 0) shape = w[k++]; var v = w.slice(k).map(function (x) { return number(l.n, x); }); if (!v.length) throw new Mistake(l.n, "wrong number of values for " + shape); var U = kind === "v" ? "V" : "A"; e.shape = shape; e.numbers = v; e.first = shape === "pwl" ? v[1] || 0 : v[0];
+          e.label = shape === "dc" ? nice(v[0]) + U : shape === "sin" ? (v[0] ? v[0] + " \u00b1 " + (v[1] || 0) + " " : "\u00b1 " + nice(v[1] || 0)) + U : shape === "pulse" ? nice(v[0]) + U + " \u2192 " + nice(v[1] || 0) + U : shape; e.shown = shape === "dc" ? String(v[0]) : shape + " " + v.join(", "); }
         c.elements.push(e);
         }
       });
@@ -105,10 +106,10 @@
     c.issues.sort(function (p, q) { return p.line - q.line || (p.note ? 1 : 0) - (q.note ? 1 : 0); });
     return c;
   }
-  function nice(v) {
+  function nice(v, digits) {
     if (!v) return "0 ";
     var p = [["G", 1e9], ["M", 1e6], ["k", 1e3], ["", 1], ["m", 1e-3], ["\u00b5", 1e-6], ["n", 1e-9], ["p", 1e-12], ["f", 1e-15]];
-    for (var i = 0; i < p.length; ++i) if (Math.abs(v) >= p[i][1] * 0.9999999) return Number((v / p[i][1]).toPrecision(4)) + " " + p[i][0];
+    for (var i = 0; i < p.length; ++i) if (Math.abs(v) >= p[i][1] * 0.9999999) return Number((v / p[i][1]).toPrecision(digits || 4)) + " " + p[i][0];
     return v.toExponential(2) + " ";
   }
   function safe(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
@@ -125,7 +126,7 @@
     }
     if (first) visit(first.a || first.b || 1);
     for (i = 1; i < c.nodes.length; ++i) if (!seen[i]) visit(i);
-    var column = {}, down = {}, between = [], levels = [], G = 74, x = 46, rail = {}, out = "";
+    var column = {}, down = {}, between = [], levels = [], G = 74, x = 51, rail = {}, out = "";
     order.forEach(function (n, k) { column[n] = k; down[n] = []; });
     c.elements.forEach(function (e) { if (e.a === e.b) return; if (!e.a || !e.b) down[e.a || e.b].push(e); else between.push(e); });
     order.forEach(function (n) { var slots = Math.max(1, down[n].length); rail[n] = [x, x + (slots - 1) * G]; x = rail[n][1] + 104; });
