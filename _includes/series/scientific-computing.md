@@ -22,6 +22,8 @@ step (memory layout, SIMD, multithreading) with before/after measurements for ea
      which car, starting and ending tracks, and how to judge the result
   5. [**Finding cars in camera images**](/blog/scientific-computing/finding-cars-in-images): a neural network and
      the C++ around it, how good it is by day and at night, and whether it sees what the radars missed
+  6. [**Radar and cameras in one filter**](/blog/scientific-computing/radar-camera-fusion): direction from one,
+     distance and speed from the other, fewer ghosts, and a night scene where it backfires
 - **Sampling methods for Monte Carlo** (planned): naive random sampling, Latin hypercube sampling,
   quasi-Monte Carlo with low-discrepancy sequences, and importance sampling, compared on the same
   integrals, with interactive JavaScript demos that show how each method places its samples.

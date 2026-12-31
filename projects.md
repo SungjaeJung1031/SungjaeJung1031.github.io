@@ -39,8 +39,8 @@ items:
     description: >-
       Kalman filters, tracking and camera detection on real automotive data from the public nuScenes
       dataset. It follows the car ahead with a one-dimensional filter, tracks its position and velocity with
-      an Extended Kalman Filter, combines five radars, follows all moving cars at once, and finds cars in
-      photos with a neural network. Each step measures how well it works.
+      an Extended Kalman Filter, combines five radars, follows all moving cars at once, finds cars in
+      photos with a neural network, and combines radar and cameras. Each step measures how well it works.
     links:
       - name: Code
         url: https://github.com/SungjaeJung1031/sensor-fusion
@@ -56,6 +56,8 @@ items:
         url: /blog/scientific-computing/kalman-filter-many-cars
       - name: "Part 5: cars in images"
         url: /blog/scientific-computing/finding-cars-in-images
+      - name: "Part 6: radar and cameras"
+        url: /blog/scientific-computing/radar-camera-fusion
 ---
 
 Projects around modern C++, performance, and state estimation.

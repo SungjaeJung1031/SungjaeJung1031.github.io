@@ -212,8 +212,7 @@ Now to the question from the beginning. These are the 1,151 cases from the [prev
 
 Of the 239 cars that both miss, 138 weren't in any photo well enough to count: hidden behind others, or too small.
 
-But 79% is only a sum of two lists. It isn't a tracker yet. A box in a photo says in which **direction** a car is, very precisely, but not how far away. The radar knows the distance precisely, and the direction less well. Putting both into one filter is the next step, and
-[the filter for it](/blog/scientific-computing/kalman-filter-radar) already exists: an angle is one of the things it can be updated with.
+But 79% is only a sum of two lists. It isn't a tracker yet. A box in a photo says in which **direction** a car is, very precisely, but not how far away. The radar knows the distance precisely, and the direction less well. [The next post](/blog/scientific-computing/radar-camera-fusion) puts both into one filter.
 
 ## Quick review
 
