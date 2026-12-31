@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="420" fill="#fff"/>
+<text xml:space="preserve" x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">The whole way: to the gates through VDD, and back through VSS</text>
+<rect x="20" y="50" width="250" height="280" rx="8" fill="#f4f6f8"/>
+<text xml:space="preserve" x="145.0" y="70" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">board</text>
+<rect x="280" y="50" width="170" height="280" rx="8" fill="#f4f6f8"/>
+<text xml:space="preserve" x="365.0" y="70" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">package</text>
+<rect x="460" y="50" width="280" height="280" rx="8" fill="#f4f6f8"/>
+<text xml:space="preserve" x="600.0" y="70" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">chip</text>
+<path d="M60,110 H92" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M92,110 l3,-6 l6,12 l6,-12 l6,12 l6,-12 l6,12 l3,-6" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M128,110 H140" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M140,110 c0,-11 9,-11 9,0 c0,-11 9,-11 9,0 c0,-11 9,-11 9,0 c0,-11 9,-11 9,0" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M176,110 H306" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M306,110 c0,-11 9,-11 9,0 c0,-11 9,-11 9,0 c0,-11 9,-11 9,0 c0,-11 9,-11 9,0" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M342,110 H360" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M360,110 l3,-6 l6,12 l6,-12 l6,12 l6,-12 l6,12 l3,-6" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M396,110 H490" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M490,110 l3,-6 l6,12 l6,-12 l6,12 l6,-12 l6,12 l3,-6" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M526,110 H650" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M60,280 H92" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M92,280 l3,-6 l6,12 l6,-12 l6,12 l6,-12 l6,12 l3,-6" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M128,280 H140" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M140,280 c0,-11 9,-11 9,0 c0,-11 9,-11 9,0 c0,-11 9,-11 9,0 c0,-11 9,-11 9,0" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M176,280 H306" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M306,280 c0,-11 9,-11 9,0 c0,-11 9,-11 9,0 c0,-11 9,-11 9,0 c0,-11 9,-11 9,0" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M342,280 H360" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M360,280 l3,-6 l6,12 l6,-12 l6,12 l6,-12 l6,12 l3,-6" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M396,280 H490" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M490,280 l3,-6 l6,12 l6,-12 l6,12 l6,-12 l6,12 l3,-6" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M526,280 H650" fill="none" stroke="#222" stroke-width="1.7"/>
+<text xml:space="preserve" x="60" y="96" font-size="13" text-anchor="middle" font-weight="bold" fill="#c0261c">VDD</text>
+<text xml:space="preserve" x="60" y="306" font-size="13" text-anchor="middle" font-weight="bold" fill="#1b64be">VSS</text>
+<path d="M60,110 V180 M60,212 V280" fill="none" stroke="#222" stroke-width="1.7"/>
+<circle cx="60" cy="196" r="16" fill="#fff" stroke="#222" stroke-width="1.7"/>
+<text xml:space="preserve" x="60" y="193" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">+</text>
+<text xml:space="preserve" x="60" y="208" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">−</text>
+<text xml:space="preserve" x="82" y="200" font-size="12" text-anchor="start" font-weight="bold" fill="#222">1.2 V</text>
+<path d="M220,110 V190 M209,190 h22 M209,199 h22 M220,199 V280" fill="none" stroke="#222" stroke-width="1.7"/>
+<text xml:space="preserve" x="204" y="198" font-size="11" text-anchor="end" font-weight="normal" fill="#222">capacitor</text>
+<path d="M560,110 V190 M549,190 h22 M549,199 h22 M560,199 V280" fill="none" stroke="#222" stroke-width="1.7"/>
+<text xml:space="preserve" x="544" y="198" font-size="11" text-anchor="end" font-weight="normal" fill="#222">decoupling</text>
+<path d="M650,110 V178 M650,212 V280" fill="none" stroke="#d9480f" stroke-width="1.7"/>
+<rect x="622" y="178" width="56" height="34" rx="4" fill="#e7f0fb" stroke="#4a7ab5" stroke-width="1.5"/>
+<text xml:space="preserve" x="650" y="199" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">gates</text>
+<path d="M706,116 V274" stroke="#2b8a3e" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+<text xml:space="preserve" x="692" y="130" font-size="11" text-anchor="end" font-weight="bold" fill="#207a3a">what</text>
+<text xml:space="preserve" x="692" y="144" font-size="11" text-anchor="end" font-weight="bold" fill="#207a3a">counts</text>
+<path d="M400,96 h44" stroke="#d9480f" stroke-width="2" marker-end="url(#a)"/><path d="M444,300 h-44" stroke="#d9480f" stroke-width="2" marker-end="url(#a)"/>
+<text xml:space="preserve" x="20" y="356" font-size="12" text-anchor="start" font-weight="bold" fill="#222">With 57 mV lost on each side:</text>
+<text xml:space="preserve" x="20" y="378" font-size="12" text-anchor="start" font-weight="normal" fill="#c0261c">VDD at the gates: 1.2 V − 0.057 V = 1.143 V</text>
+<text xml:space="preserve" x="330" y="378" font-size="12" text-anchor="start" font-weight="normal" fill="#1b64be">VSS at the gates: 0 V + 0.057 V = 0.057 V</text>
+<text xml:space="preserve" x="20" y="402" font-size="13" text-anchor="start" font-weight="bold" fill="#207a3a">Between them: 1.143 V − 0.057 V = 1.086 V. The gates have lost 114 mV.</text>
+</svg>
