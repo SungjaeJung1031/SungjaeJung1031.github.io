@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 262" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="262" fill="#fff"/>
+<text xml:space="preserve" x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">Is the pixel inside, and what are its weights?</text>
+<path d="M185,150 L330,190 L180,60 z" fill="#f7c8ae" stroke="#fff" stroke-width="2"/>
+<path d="M70,220 L185,150 L180,60 z" fill="#bcd3f2" stroke="#fff" stroke-width="2"/>
+<path d="M70,220 L330,190 L185,150 z" fill="#c3dcc8" stroke="#fff" stroke-width="2"/>
+<circle cx="70.0" cy="220.0" r="6" fill="#222"/>
+<text xml:space="preserve" x="56" y="228" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">a</text>
+<circle cx="330.0" cy="190.0" r="6" fill="#222"/>
+<text xml:space="preserve" x="346" y="196" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">b</text>
+<circle cx="180.0" cy="60.0" r="6" fill="#222"/>
+<text xml:space="preserve" x="180" y="48" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">c</text>
+<rect x="180" y="145" width="10" height="10" fill="#222"/>
+<text xml:space="preserve" x="232" y="140" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#222">weight of a</text>
+<text xml:space="preserve" x="142" y="152" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#222">of b</text>
+<text xml:space="preserve" x="196" y="190" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#222">weight of c</text>
+<path d="M450,220 L640,205 L545,70 z" fill="#eceff3" stroke="#9aa3ae" stroke-width="1.5"/>
+<path d="M640,205 L545,70 L690,110 z" fill="#f7c8ae" fill-opacity="0.7" stroke="#c92a2a" stroke-width="1.2" stroke-dasharray="4 3"/>
+<circle cx="450.0" cy="220.0" r="6" fill="#222"/>
+<text xml:space="preserve" x="436" y="228" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">a</text>
+<circle cx="640.0" cy="205.0" r="6" fill="#222"/>
+<text xml:space="preserve" x="656" y="215" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">b</text>
+<circle cx="545.0" cy="70.0" r="6" fill="#222"/>
+<text xml:space="preserve" x="545" y="58" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">c</text>
+<rect x="685" y="105" width="10" height="10" fill="#c92a2a"/>
+<text xml:space="preserve" x="655" y="60" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#c92a2a">outside: this area is negative</text>
+</svg>

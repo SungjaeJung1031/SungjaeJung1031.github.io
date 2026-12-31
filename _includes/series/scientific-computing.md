@@ -40,4 +40,5 @@ Two posts about the basics behind 3D cloth
 
 1. [**Cloth from points and springs**](/blog/scientific-computing/mass-spring-cloth): forces, time steps, why a
    simulation explodes, and a cloth to play with
-2. **From mesh to pixels** (planned): reading a triangle mesh, and drawing it with a small renderer
+2. [**From mesh to pixels**](/blog/scientific-computing/mesh-to-pixels): reading a triangle mesh, and drawing it with
+   a small renderer, step by step up to light and shadow

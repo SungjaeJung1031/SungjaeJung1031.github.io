@@ -66,7 +66,7 @@ Points and springs have no surface, so there would be nothing to see but lines. 
 
 <img src="{{ '/assets/img/content/mass-spring-cloth/square.svg' | relative_url }}" alt="Left: four points, connected by springs along the sides and both diagonals. Right: the same four points, filled with two triangles" style="width:100%; max-width:760px;" />
 
-The triangles only show where the points are, and they have no influence on the motion. In space, a square with both diagonals can look like a tetrahedron, a solid body with four corners. But there's nothing solid here. The cloth is a single layer, and its four points lie next to each other. Tetrahedra are the right choice for things with an inside, like a block of rubber.
+The triangles only show where the points are, and they have no influence on the motion. In space, a square with both diagonals can look like a tetrahedron, a solid body with four corners. But there's nothing solid here. The cloth is a single layer, and its four points lie next to each other. Tetrahedra are the right choice for things with an inside, like a block of rubber. How triangles become a picture is the subject of the [next post](/blog/scientific-computing/mesh-to-pixels).
 
 My cloth is 1 m wide and has 31 × 31 points. It weighs 200 g, like a cotton fabric of that size. The springs have 50 N/m, and those against bending a tenth of that.
 

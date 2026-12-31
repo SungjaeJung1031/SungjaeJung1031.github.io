@@ -31,12 +31,14 @@ items:
     description: >-
       A piece of cloth made of points and springs. It falls on a ball, hangs in the wind, and explodes if the time
       step is too large. With measurements of how large it may be, how far the cloth stretches and what a step costs,
-      and an interactive demo. A small renderer is planned next.
+      and an interactive demo. A small renderer draws it, from the OBJ file to light and shadow.
     links:
       - name: Code
         url: https://github.com/SungjaeJung1031/cloth-simulation
-      - name: Blog post
+      - name: "The cloth"
         url: /blog/scientific-computing/mass-spring-cloth
+      - name: "The renderer"
+        url: /blog/scientific-computing/mesh-to-pixels
   - title: sampling-methods
     status: C++20
     description: >-

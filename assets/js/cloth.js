@@ -354,5 +354,6 @@
     window.addEventListener("resize", draw);
     show();
   }
+  window.ClothModel = { Simulation: Simulation, side: N, radius: R };  // for the post about drawing it
   document.querySelectorAll(".cloth-demo").forEach(setup);
 })();

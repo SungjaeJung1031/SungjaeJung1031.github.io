@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 214" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="214" fill="#fff"/>
+<text xml:space="preserve" x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">The same surface from the side, with two kinds of normals</text>
+<path d="M40.0,170.0 L92.0,141.0 L144.0,119.8 L196.0,112.0 L248.0,119.8 L300.0,141.0 L352.0,170.0" fill="none" stroke="#222" stroke-width="2.5"/>
+<path d="M48.8,165.1 l-14.6,-26.2" stroke="#eb6834" stroke-width="1.6"/>
+<path d="M66.0,155.5 l-14.6,-26.2" stroke="#eb6834" stroke-width="1.6"/>
+<path d="M83.2,145.9 l-14.6,-26.2" stroke="#eb6834" stroke-width="1.6"/>
+<path d="M100.8,137.4 l-11.3,-27.8" stroke="#eb6834" stroke-width="1.6"/>
+<path d="M118.0,130.4 l-11.3,-27.8" stroke="#eb6834" stroke-width="1.6"/>
+<path d="M135.2,123.4 l-11.3,-27.8" stroke="#eb6834" stroke-width="1.6"/>
+<path d="M152.8,118.4 l-4.4,-29.7" stroke="#eb6834" stroke-width="1.6"/>
+<path d="M170.0,115.9 l-4.4,-29.7" stroke="#eb6834" stroke-width="1.6"/>
+<path d="M187.2,113.3 l-4.4,-29.7" stroke="#eb6834" stroke-width="1.6"/>
+<path d="M204.8,113.3 l4.4,-29.7" stroke="#eb6834" stroke-width="1.6"/>
+<path d="M222.0,115.9 l4.4,-29.7" stroke="#eb6834" stroke-width="1.6"/>
+<path d="M239.2,118.4 l4.4,-29.7" stroke="#eb6834" stroke-width="1.6"/>
+<path d="M256.8,123.4 l11.3,-27.8" stroke="#eb6834" stroke-width="1.6"/>
+<path d="M274.0,130.4 l11.3,-27.8" stroke="#eb6834" stroke-width="1.6"/>
+<path d="M291.2,137.4 l11.3,-27.8" stroke="#eb6834" stroke-width="1.6"/>
+<path d="M308.8,145.9 l14.6,-26.2" stroke="#eb6834" stroke-width="1.6"/>
+<path d="M326.0,155.5 l14.6,-26.2" stroke="#eb6834" stroke-width="1.6"/>
+<path d="M343.2,165.1 l14.6,-26.2" stroke="#eb6834" stroke-width="1.6"/>
+<circle cx="40.0" cy="170.0" r="4" fill="#222"/>
+<circle cx="92.0" cy="141.0" r="4" fill="#222"/>
+<circle cx="144.0" cy="119.8" r="4" fill="#222"/>
+<circle cx="196.0" cy="112.0" r="4" fill="#222"/>
+<circle cx="248.0" cy="119.8" r="4" fill="#222"/>
+<circle cx="300.0" cy="141.0" r="4" fill="#222"/>
+<circle cx="352.0" cy="170.0" r="4" fill="#222"/>
+<path d="M410.0,170.0 L462.0,141.0 L514.0,119.8 L566.0,112.0 L618.0,119.8 L670.0,141.0 L722.0,170.0" fill="none" stroke="#222" stroke-width="2.5"/>
+<path d="M418.8,165.1 l-14.3,-26.3" stroke="#2a78d6" stroke-width="1.6"/>
+<path d="M436.0,155.5 l-13.8,-26.6" stroke="#2a78d6" stroke-width="1.6"/>
+<path d="M453.2,145.9 l-13.3,-26.9" stroke="#2a78d6" stroke-width="1.6"/>
+<path d="M470.8,137.4 l-12.1,-27.4" stroke="#2a78d6" stroke-width="1.6"/>
+<path d="M488.0,130.4 l-10.5,-28.0" stroke="#2a78d6" stroke-width="1.6"/>
+<path d="M505.2,123.4 l-8.8,-28.6" stroke="#2a78d6" stroke-width="1.6"/>
+<path d="M522.8,118.4 l-6.6,-29.1" stroke="#2a78d6" stroke-width="1.6"/>
+<path d="M540.0,115.9 l-4.0,-29.5" stroke="#2a78d6" stroke-width="1.6"/>
+<path d="M557.2,113.3 l-1.4,-29.8" stroke="#2a78d6" stroke-width="1.6"/>
+<path d="M574.8,113.3 l1.4,-29.8" stroke="#2a78d6" stroke-width="1.6"/>
+<path d="M592.0,115.9 l4.0,-29.5" stroke="#2a78d6" stroke-width="1.6"/>
+<path d="M609.2,118.4 l6.6,-29.1" stroke="#2a78d6" stroke-width="1.6"/>
+<path d="M626.8,123.4 l8.8,-28.6" stroke="#2a78d6" stroke-width="1.6"/>
+<path d="M644.0,130.4 l10.5,-28.0" stroke="#2a78d6" stroke-width="1.6"/>
+<path d="M661.2,137.4 l12.1,-27.4" stroke="#2a78d6" stroke-width="1.6"/>
+<path d="M678.8,145.9 l13.3,-26.9" stroke="#2a78d6" stroke-width="1.6"/>
+<path d="M696.0,155.5 l13.8,-26.6" stroke="#2a78d6" stroke-width="1.6"/>
+<path d="M713.2,165.1 l14.3,-26.3" stroke="#2a78d6" stroke-width="1.6"/>
+<circle cx="410.0" cy="170.0" r="4" fill="#222"/>
+<circle cx="462.0" cy="141.0" r="4" fill="#222"/>
+<circle cx="514.0" cy="119.8" r="4" fill="#222"/>
+<circle cx="566.0" cy="112.0" r="4" fill="#222"/>
+<circle cx="618.0" cy="119.8" r="4" fill="#222"/>
+<circle cx="670.0" cy="141.0" r="4" fill="#222"/>
+<circle cx="722.0" cy="170.0" r="4" fill="#222"/>
+<text xml:space="preserve" x="196" y="202" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">one for each triangle: edges show</text>
+<text xml:space="preserve" x="566" y="202" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">mixed from the points: looks round</text>
+</svg>
