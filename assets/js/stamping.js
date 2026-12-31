@@ -4,8 +4,7 @@
   "use strict";
   var model = window.NetlistModel, nice = model.nice, safe = model.safe, NEW = "#eb6834";
   var EXAMPLES = model.EXAMPLES, NOTES = {
-    "Low-pass filter": "At rest, no current flows into the capacitor. So nothing is lost in R1, and both nodes have the same voltage.",
-    "Rectifier": "The sine begins at 0 V, so at rest everything is 0. Replace SIN(0 10 50) by 5, and the diode has something to do."
+    "Rectifier": "Everything is 0. Replace SIN(0 10 50) by 5, and the diode has something to do."
   };
 
   // A curved element as a straight line at the voltages x. The same formulas as in the C++ version.
@@ -51,7 +50,7 @@
     function unit(v, u) { return Math.abs(v) < 2e-12 ? "0" : nice(v) + u; }
     if (e.kind === "d") { var l = line(e, x); return up + " isn't a straight line. It's replaced by one that fits at " + unit(l.v, "V") + ": a conductance g = " + unit(l.g, "A/V") + " and a current source I0."; }
     if (e.kind === "m") { var m = line(e, x); return up + " isn't a straight line. It's replaced by one that fits at a gate voltage of " + unit(m.vgs, "V") + " and a drain voltage of " + unit(m.vds, "V") + ". There, it's " + m.how + ": gm = " + unit(m.gm, "A/V") + ", gds = " + unit(m.gds, "A/V") + "."; }
-    return up + " lets no current through if nothing changes. It adds nothing.";
+    return up + " adds nothing here. Its current is C times the change of its voltage, and at rest nothing changes.";
   }
   function solve(A, b) {
     var n = b.length; A = A.map(function (r) { return r.slice(); }); b = b.slice();
@@ -150,6 +149,10 @@
       else if (empty >= 0) words += ' <strong style="color:#c92a2a">There is no unique solution.</strong> The row of node ' + safe(c.nodes[empty + 1]) + " is empty, and so is its column. Such a matrix is called <strong>singular</strong>. At rest, no current reaches this node, so its voltage could be anything. That's the third mistake.";
       else if (done) words += ' <strong style="color:#c92a2a">There is no unique solution: nothing determines ' + safe(names[result.failed]) + ".</strong> The matrix is singular.";
       if (empty >= 0 && active !== "Three mistakes" && !/nowhere/.test(area.value)) words = words.replace(" That's the third mistake.", "");
+      if (x && !going) {  // what the state at rest leaves out
+        var list = function (f) { return parts.filter(f).map(function (e) { return e.name.toUpperCase(); }).join(", "); }, caps = list(function (e) { return e.kind === "c"; }), waves = parts.filter(function (e) { return e.first !== undefined && !/^[\d.-]/.test(e.label); });
+        if (waves.length || caps) words += "<br><strong>At rest:</strong> " + waves.map(function (e) { return safe(e.name.toUpperCase()) + " doesn't move, but is held at its first value, " + nice(e.first) + (e.kind === "v" ? "V" : "A") + ". "; }).join("") + (caps ? (waves.length ? "So no" : "No") + " current flows through " + safe(caps) + ", and there's nothing to stamp for it." : "");
+      }
       say.innerHTML = words;
       function value(v) { return v ? String(Number(v.toPrecision(3))) : "0"; }
       function cell(texts, v, key) {
