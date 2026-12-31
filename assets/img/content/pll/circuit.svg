@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="400" fill="#fff"/>
+<text xml:space="preserve" x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">The same loop as a circuit, simplified</text>
+<rect x="14" y="40" width="182" height="238" rx="8" fill="#f2f7fe"/>
+<text xml:space="preserve" x="105.0" y="56" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#1b64be">detector</text>
+<rect x="204" y="40" width="118" height="238" rx="8" fill="#fef6f0"/>
+<text xml:space="preserve" x="263.0" y="56" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#a03c12">pump</text>
+<rect x="330" y="40" width="140" height="238" rx="8" fill="#fef6f0"/>
+<text xml:space="preserve" x="400.0" y="56" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#a03c12">filter</text>
+<rect x="478" y="40" width="268" height="238" rx="8" fill="#fef6f0"/>
+<text xml:space="preserve" x="612.0" y="56" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#a03c12">oscillator</text>
+<rect x="200" y="300" width="400" height="66" rx="8" fill="#f2f7fe"/>
+<text xml:space="preserve" x="400" y="360" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#1b64be">divider: each flip-flop halves the frequency, so four of them divide by 16</text>
+<rect x="76" y="78" width="52" height="46" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text xml:space="preserve" x="82" y="93" font-size="11" text-anchor="start" font-weight="normal" fill="#222">D</text>
+<text xml:space="preserve" x="122" y="93" font-size="11" text-anchor="end" font-weight="normal" fill="#222">Q</text>
+<path d="M76,107 l8,5 l-8,5" fill="none" stroke="#222" stroke-width="1.2" stroke-linejoin="round"/>
+<rect x="76" y="206" width="52" height="46" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text xml:space="preserve" x="82" y="221" font-size="11" text-anchor="start" font-weight="normal" fill="#222">D</text>
+<text xml:space="preserve" x="122" y="221" font-size="11" text-anchor="end" font-weight="normal" fill="#222">Q</text>
+<path d="M76,235 l8,5 l-8,5" fill="none" stroke="#222" stroke-width="1.2" stroke-linejoin="round"/>
+<text xml:space="preserve" x="56" y="95" font-size="12" text-anchor="end" font-weight="bold" fill="#222">1</text>
+<path d="M60,91 H76" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<text xml:space="preserve" x="56" y="223" font-size="12" text-anchor="end" font-weight="bold" fill="#222">1</text>
+<path d="M60,219 H76" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M22,112 H76" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<text xml:space="preserve" x="20" y="127" font-size="11" text-anchor="start" font-weight="bold" fill="#222">reference</text>
+<path d="M22,240 H76" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<text xml:space="preserve" x="20" y="256" font-size="11" text-anchor="start" font-weight="bold" fill="#1b64be">divided</text>
+<path d="M128,91 H236" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<text xml:space="preserve" x="172" y="85" font-size="12" text-anchor="middle" font-weight="bold" fill="#008a17">up</text>
+<path d="M128,219 H236" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<text xml:space="preserve" x="172" y="236" font-size="12" text-anchor="middle" font-weight="bold" fill="#c92a2a">down</text>
+<circle cx="152" cy="91" r="3" fill="#222"/>
+<circle cx="166" cy="219" r="3" fill="#222"/>
+<path d="M152,91 V150 H146 M166,219 V170 H146" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M146,144 H134 A16,16 0 0 0 134,176 H146 Z" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="133" y="164" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">&amp;</text>
+<path d="M118,160 H102 V124 M102,160 V206" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<circle cx="102" cy="160" r="3" fill="#222"/>
+<text xml:space="preserve" x="96" y="164" font-size="10.5" text-anchor="end" font-weight="normal" fill="#555">reset</text>
+<path d="M248,66 H276 M262,66 V72" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<text xml:space="preserve" x="280" y="70" font-size="10.5" text-anchor="start" font-weight="normal" fill="#555">supply</text>
+<circle cx="262" cy="84" r="12" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<path d="M262,77 v13 m-4,-4 l4,5 l4,-5" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M262,96 V104 M262,126 V188 M262,104 L273,124" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<circle cx="262" cy="104" r="3" fill="#222"/>
+<circle cx="262" cy="126" r="3" fill="#222"/>
+<path d="M236,91 V115 H266" fill="none" stroke="#008a17" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M262,188 L273,208 M262,210 V222" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<circle cx="262" cy="188" r="3" fill="#222"/>
+<circle cx="262" cy="210" r="3" fill="#222"/>
+<path d="M236,219 V199 H266" fill="none" stroke="#c92a2a" stroke-width="1.2" stroke-linejoin="round"/>
+<circle cx="262" cy="234" r="12" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<path d="M262,227 v13 m-4,-4 l4,5 l4,-5" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M262,246 V250" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M262,250 v8 M253,258 h18 M256.5,262 h11 M260,266 h4" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M262,157 H496" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<circle cx="262" cy="157" r="3" fill="#222"/>
+<text xml:space="preserve" x="400" y="148" font-size="11" text-anchor="middle" font-weight="normal" fill="#a03c12">control voltage</text>
+<circle cx="372" cy="157" r="3" fill="#222"/>
+<circle cx="432" cy="157" r="3" fill="#222"/>
+<path d="M372,157 V166 l-6,3 l12,6 l-12,6 l12,6 l-12,6 l6,3 V212 M360,212 h24 M360,218 h24 M372,218 V250" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M372,250 v8 M363,258 h18 M366.5,262 h11 M370,266 h4" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<text xml:space="preserve" x="358" y="184" font-size="12.5" text-anchor="end" font-weight="bold" fill="#222">R</text>
+<text xml:space="preserve" x="354" y="219" font-size="12.5" text-anchor="end" font-weight="bold" fill="#222">C1</text>
+<path d="M432,157 V200 M420,200 h24 M420,206 h24 M432,206 V250" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M432,250 v8 M423,258 h18 M426.5,262 h11 M430,266 h4" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<text xml:space="preserve" x="450" y="207" font-size="12.5" text-anchor="start" font-weight="bold" fill="#222">C2</text>
+<path d="M496,157 V96 H716" fill="none" stroke="#a03c12" stroke-width="2" stroke-linejoin="round"/>
+<text xml:space="preserve" x="612" y="88" font-size="11" text-anchor="middle" font-weight="normal" fill="#a03c12">the control voltage is their supply</text>
+<path d="M520,142 L542,157 L520,172 Z" fill="#fff" stroke="#222" stroke-width="1.5"/><circle cx="545.5" cy="157" r="3.5" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<path d="M528,96 V147" fill="none" stroke="#a03c12" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M562,142 L584,157 L562,172 Z" fill="#fff" stroke="#222" stroke-width="1.5"/><circle cx="587.5" cy="157" r="3.5" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<path d="M570,96 V147" fill="none" stroke="#a03c12" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M604,142 L626,157 L604,172 Z" fill="#fff" stroke="#222" stroke-width="1.5"/><circle cx="629.5" cy="157" r="3.5" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<path d="M612,96 V147" fill="none" stroke="#a03c12" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M646,142 L668,157 L646,172 Z" fill="#fff" stroke="#222" stroke-width="1.5"/><circle cx="671.5" cy="157" r="3.5" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<path d="M654,96 V147" fill="none" stroke="#a03c12" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M688,142 L710,157 L688,172 Z" fill="#fff" stroke="#222" stroke-width="1.5"/><circle cx="713.5" cy="157" r="3.5" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<path d="M696,96 V147" fill="none" stroke="#a03c12" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M549,157 H562" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M591,157 H604" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M633,157 H646" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M675,157 H688" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M717,157 H732 V214 H513 V157 H520" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<text xml:space="preserve" x="612" y="232" font-size="11" text-anchor="middle" font-weight="normal" fill="#555">5 inverters in a ring</text>
+<circle cx="732" cy="190" r="3" fill="#222"/>
+<path d="M732,190 H740 V327 H574" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<text xml:space="preserve" x="734" y="296" font-size="11.5" text-anchor="end" font-weight="bold" fill="#222">output: 160 MHz</text>
+<rect x="526" y="309" width="48" height="34" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text xml:space="preserve" x="550" y="331" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#222">÷ 2</text>
+<path d="M526,327 H484" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="436" y="309" width="48" height="34" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text xml:space="preserve" x="460" y="331" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#222">÷ 2</text>
+<path d="M436,327 H394" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="346" y="309" width="48" height="34" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text xml:space="preserve" x="370" y="331" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#222">÷ 2</text>
+<path d="M346,327 H304" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="256" y="309" width="48" height="34" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text xml:space="preserve" x="280" y="331" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#222">÷ 2</text>
+<path d="M256,327 H8 V240 H22" fill="none" stroke="#1b64be" stroke-width="1.5" stroke-linejoin="round"/>
+<text xml:space="preserve" x="100" y="320" font-size="11.5" text-anchor="middle" font-weight="bold" fill="#1b64be">10 MHz</text>
+</svg>
