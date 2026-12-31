@@ -53,7 +53,7 @@
       var f = frames[at], W = Math.max(300, plot.clientWidth), L = 62, R = 14, H = 292, o = "", i, d;
       function X(t) { return L + (W - L - R) * t / END; } function Y(v) { return 172 - 132 * v; }
       play.textContent = timer ? "Pause" : "Play"; back.disabled = !at; next.disabled = last.disabled = at === frames.length - 1; [back, next, last].forEach(function (b) { b.style.opacity = b.disabled ? 0.45 : 1; });
-      o += text(L, 18, "Analog: the voltage of the capacitor. Each dot is a step.", "start", "#a03c12", 1);
+      o += text(L, 18, "Analog: the capacitor, a dot per step", "start", "#a03c12", 1);
       [0, 0.5, 1].forEach(function (v) { o += '<path d="M' + L + "," + Y(v) + " H" + (W - R) + '" stroke="' + (v === 0.5 ? "#aeb6c0" : "#e7eaee") + '"' + (v === 0.5 ? ' stroke-dasharray="5 4"' : "") + "/>" + text(L - 6, Y(v) + 4, v === 0.5 ? "threshold" : v + " V", "end"); });
       f.queue.forEach(function (t) { if (t <= END) o += '<path d="M' + X(t) + ",34 V262" + '" stroke="#257de0" stroke-dasharray="3 3"/>' + text(Math.min(X(t), W - R - 40), 280, "planned", "middle", "#1b64be"); });
       d = ""; f.points.forEach(function (p, k) { if (!k) { d = "M" + X(p[0]) + "," + Y(p[1]); return; } d += "L" + X(p[0]).toFixed(1) + "," + Y(p[1]).toFixed(1); });
