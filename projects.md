@@ -51,6 +51,8 @@ items:
         url: /blog/scientific-computing/mixed-signal
       - name: "Place and route"
         url: /blog/scientific-computing/place-and-route
+      - name: "Layout and parasitics"
+        url: /blog/scientific-computing/parasitics
   - title: cloth-simulation
     status: C++20
     description: >-

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="300" fill="#fff"/>
+<text xml:space="preserve" x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">What a wire really is: resistors, and capacitors to the ground and to its neighbor</text>
+<path d="M40,90 H60 M60,75 V105 L86,90 Z" fill="#fff" stroke="#222" stroke-width="1.7"/><circle cx="90" cy="90" r="4" fill="#fff" stroke="#222" stroke-width="1.6"/>
+<text xml:space="preserve" x="40" y="64" font-size="13" text-anchor="start" font-weight="bold" fill="#222">neighbor</text>
+<path d="M94,90 H130" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M130,90 h14 l4,-7 l8,14 l8,-14 l8,14 l8,-14 l8,14 l4,-7 h14" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M206,90 H250" fill="none" stroke="#222" stroke-width="1.7"/><circle cx="230" cy="90" r="3" fill="#222"/>
+<path d="M250,90 h14 l4,-7 l8,14 l8,-14 l8,14 l8,-14 l8,14 l4,-7 h14" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M326,90 H370" fill="none" stroke="#222" stroke-width="1.7"/><circle cx="350" cy="90" r="3" fill="#222"/>
+<path d="M370,90 h14 l4,-7 l8,14 l8,-14 l8,14 l8,-14 l8,14 l4,-7 h14" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M446,90 H490" fill="none" stroke="#222" stroke-width="1.7"/><circle cx="470" cy="90" r="3" fill="#222"/>
+<path d="M490,90 h14 l4,-7 l8,14 l8,-14 l8,14 l8,-14 l8,14 l4,-7 h14" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M566,90 H610" fill="none" stroke="#222" stroke-width="1.7"/><circle cx="590" cy="90" r="3" fill="#222"/>
+<path d="M610,90 H630" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M630,90 H650 M650,75 V105 L676,90 Z" fill="#fff" stroke="#222" stroke-width="1.7"/><circle cx="680" cy="90" r="4" fill="#fff" stroke="#222" stroke-width="1.6"/>
+<path d="M684,90 H706" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M40,190 H60 M60,175 V205 L86,190 Z" fill="#fff" stroke="#222" stroke-width="1.7"/><circle cx="90" cy="190" r="4" fill="#fff" stroke="#222" stroke-width="1.6"/>
+<text xml:space="preserve" x="40" y="164" font-size="13" text-anchor="start" font-weight="bold" fill="#222">our wire</text>
+<path d="M94,190 H130" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M130,190 h14 l4,-7 l8,14 l8,-14 l8,14 l8,-14 l8,14 l4,-7 h14" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M206,190 H250" fill="none" stroke="#222" stroke-width="1.7"/><circle cx="230" cy="190" r="3" fill="#222"/>
+<path d="M250,190 h14 l4,-7 l8,14 l8,-14 l8,14 l8,-14 l8,14 l4,-7 h14" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M326,190 H370" fill="none" stroke="#222" stroke-width="1.7"/><circle cx="350" cy="190" r="3" fill="#222"/>
+<path d="M370,190 h14 l4,-7 l8,14 l8,-14 l8,14 l8,-14 l8,14 l4,-7 h14" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M446,190 H490" fill="none" stroke="#222" stroke-width="1.7"/><circle cx="470" cy="190" r="3" fill="#222"/>
+<path d="M490,190 h14 l4,-7 l8,14 l8,-14 l8,14 l8,-14 l8,14 l4,-7 h14" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M566,190 H610" fill="none" stroke="#222" stroke-width="1.7"/><circle cx="590" cy="190" r="3" fill="#222"/>
+<path d="M610,190 H630" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M630,190 H650 M650,175 V205 L676,190 Z" fill="#fff" stroke="#222" stroke-width="1.7"/><circle cx="680" cy="190" r="4" fill="#fff" stroke="#222" stroke-width="1.6"/>
+<path d="M684,190 H706" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M230,90 V136.0 M220,136.0 h20 M220,144.0 h20 M230,144.0 V190" fill="none" stroke="#d9480f" stroke-width="1.8"/>
+<path d="M230,190 V209.0 M220,209.0 h20 M220,217.0 h20 M230,217.0 V236" fill="none" stroke="#222" stroke-width="1.8"/>
+<path d="M221,236 h18 M225,240 h10 M228,244 h4" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M350,90 V136.0 M340,136.0 h20 M340,144.0 h20 M350,144.0 V190" fill="none" stroke="#d9480f" stroke-width="1.8"/>
+<path d="M350,190 V209.0 M340,209.0 h20 M340,217.0 h20 M350,217.0 V236" fill="none" stroke="#222" stroke-width="1.8"/>
+<path d="M341,236 h18 M345,240 h10 M348,244 h4" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M470,90 V136.0 M460,136.0 h20 M460,144.0 h20 M470,144.0 V190" fill="none" stroke="#d9480f" stroke-width="1.8"/>
+<path d="M470,190 V209.0 M460,209.0 h20 M460,217.0 h20 M470,217.0 V236" fill="none" stroke="#222" stroke-width="1.8"/>
+<path d="M461,236 h18 M465,240 h10 M468,244 h4" fill="none" stroke="#222" stroke-width="1.7"/>
+<path d="M590,90 V136.0 M580,136.0 h20 M580,144.0 h20 M590,144.0 V190" fill="none" stroke="#d9480f" stroke-width="1.8"/>
+<path d="M590,190 V209.0 M580,209.0 h20 M580,217.0 h20 M590,217.0 V236" fill="none" stroke="#222" stroke-width="1.8"/>
+<path d="M581,236 h18 M585,240 h10 M588,244 h4" fill="none" stroke="#222" stroke-width="1.7"/>
+<text xml:space="preserve" x="252" y="146" font-size="12" text-anchor="start" font-weight="bold" fill="#d9480f">coupling</text>
+<text xml:space="preserve" x="700" y="226" font-size="11" text-anchor="end" font-weight="normal" fill="#222">to the layers</text>
+<text xml:space="preserve" x="700" y="240" font-size="11" text-anchor="end" font-weight="normal" fill="#222">above and below</text>
+<text xml:space="preserve" x="168" y="176" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">R</text>
+<text xml:space="preserve" x="168" y="76" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">R</text>
+<text xml:space="preserve" x="20" y="280" font-size="12" text-anchor="start" font-weight="normal" fill="#222">If the neighbor switches, the orange capacitors push and pull on our wire. (Its own capacitors to the ground are left out.)</text>
+</svg>

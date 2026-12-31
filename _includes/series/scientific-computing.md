@@ -63,4 +63,6 @@ A circuit simulator from scratch, and the chips around it
    on the time, and how a shaking supply gets into the clock
 8. [**Place and route**](/blog/scientific-computing/place-and-route): how gates find their places, how wires find a way
    around each other, and what a bad placement does to the speed
-9. **Parasitics**, **EMIR** and **heat** (planned)
+9. [**Layout and parasitics**](/blog/scientific-computing/parasitics): finding the circuit in a drawing, the resistors and
+   capacitors that it adds, and wires that disturb each other
+10. **EMIR** and **heat** (planned)

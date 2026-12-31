@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="300" fill="#fff"/>
+<text xml:space="preserve" x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">An inverter as a circuit, and its n transistor from the side</text>
+<path d="M104,110 H122 M130,92 V128 M137,90 V130 M137,96 H164 V72 M137,124 H164 V148" fill="none" stroke="#222" stroke-width="1.7"/><circle cx="126" cy="110" r="4" fill="#fff" stroke="#222" stroke-width="1.6"/>
+<text xml:space="preserve" x="174" y="114" font-size="12" text-anchor="start" font-weight="normal" fill="#222">p transistor</text>
+<path d="M104,200 H130 M130,182 V218 M137,180 V220 M137,186 H164 V162 M137,214 H164 V238" fill="none" stroke="#222" stroke-width="1.7"/>
+<text xml:space="preserve" x="174" y="204" font-size="12" text-anchor="start" font-weight="normal" fill="#222">n transistor</text>
+<path d="M104,110 V200 M80,155 H104 M164,148 V162 M164,155 H220 M150,72 H178 M164,238 V246 M150,246 H178 M155,251 H173 M160,256 H168" fill="none" stroke="#222" stroke-width="1.7"/><circle cx="104" cy="155" r="3" fill="#222"/><circle cx="164" cy="155" r="3" fill="#222"/>
+<text xml:space="preserve" x="68" y="159" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">a</text>
+<text xml:space="preserve" x="230" y="159" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">y</text>
+<text xml:space="preserve" x="164" y="64" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">supply</text>
+<rect x="330" y="196" width="400" height="70" fill="#f6efe6" stroke="#b9ad9a"/>
+<text xml:space="preserve" x="530" y="250" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">silicon</text>
+<rect x="380" y="196" width="120" height="30" rx="6" fill="#9fd6a9" stroke="#3f8f52"/>
+<text xml:space="preserve" x="440" y="216" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">source</text>
+<rect x="560" y="196" width="120" height="30" rx="6" fill="#9fd6a9" stroke="#3f8f52"/>
+<text xml:space="preserve" x="620" y="216" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">drain</text>
+<rect x="498" y="191" width="64" height="5" fill="#d9b94a"/><rect x="498" y="157" width="64" height="34" fill="#e58a8a" stroke="#a94545"/>
+<text xml:space="preserve" x="530" y="178" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">poly</text>
+<rect x="425" y="116" width="30" height="80" fill="#333"/><rect x="393" y="82" width="94" height="34" fill="#8db8ec" stroke="#3f6fae"/>
+<text xml:space="preserve" x="440" y="104" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">metal</text>
+<rect x="605" y="116" width="30" height="80" fill="#333"/><rect x="573" y="82" width="94" height="34" fill="#8db8ec" stroke="#3f6fae"/>
+<text xml:space="preserve" x="620" y="104" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">metal</text>
+<text xml:space="preserve" x="412" y="150" font-size="11" text-anchor="end" font-weight="normal" fill="#222">contact</text>
+<path d="M478,140 L478,194 L496,194" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<text xml:space="preserve" x="530" y="128" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">very thin</text>
+<text xml:space="preserve" x="530" y="142" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">insulator</text>
+<text xml:space="preserve" x="20" y="288" font-size="12" text-anchor="start" font-weight="normal" fill="#222">From above, you see the same layers as rectangles. That is the layout. The drain is connected to y, the source to ground.</text>
+</svg>
