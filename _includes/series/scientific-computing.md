@@ -50,5 +50,7 @@ A circuit simulator from scratch, and the chips around it
 
 1. [**How a chip is simulated before it exists**](/blog/scientific-computing/chip-simulation): from Verilog to
    gates, transistors and wires, and what digital, circuit and mixed-signal simulators do
-2. **Reading a netlist**, **stamping**, **the simulation**, **mixed-signal**, **transistor models**,
+2. [**Reading a netlist**](/blog/scientific-computing/netlist-parsing): a parser in C++, with an editor that draws
+   the circuit while you type
+3. **Stamping**, **the simulation**, **mixed-signal**, **transistor models**,
    **place and route**, **parasitics**, **EMIR** and **heat** (planned)
