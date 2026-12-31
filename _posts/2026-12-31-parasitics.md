@@ -36,6 +36,15 @@ There is no layer for transistors. **Where poly crosses diffusion, there's a tra
 
 So the two most important numbers of a transistor are simply lengths in the drawing. The width of the poly is L. The width of the diffusion below it is W.
 
+A drawing is flat, but the chip isn't. This is the same inverter with its height. Drag to turn it. Then go through the buttons, and see where the parasitics are, and why:
+
+<div class="cell-3d" style="max-width:760px; margin-bottom:1em;">
+<img src="{{ '/assets/img/content/parasitics/cell.png' | relative_url }}" alt="The inverter in 3D: diffusion in the silicon, the poly gate across it, contacts, and metal on top" style="width:100%; height:auto;" />
+</div>
+<script src="{{ '/assets/js/chip-3d.js' | relative_url }}" defer></script>
+
+All of them have the same reason. **Two conductors with an insulator in between are a capacitor, and every conductor is a resistor.** Nobody has to draw them. (The heights are my own choice, to make it easy to see.)
+
 ## From rectangles back to a circuit
 
 A layout is drawn by people or by a [place and route](/blog/scientific-computing/place-and-route) tool. Both make mistakes. So another program looks at the finished drawing and finds the circuit in it, without knowing what it should be. That's called **extraction**.
@@ -165,21 +174,47 @@ They are called **repeaters**. At some point, their own delay eats up the gain. 
 
 ## When the neighbor switches
 
+We've seen that most of the capacitance of a wire is between it and its neighbors. Here are three wires side by side. The one in the middle is ours. The red capacitors are the ones between the wires, the gray one goes to the layer below. The color shows the voltage: gray is 0 V, orange is 1.2 V. Press the buttons:
+
+<div class="wires-3d" style="max-width:760px; margin-bottom:1em;">
+<img src="{{ '/assets/img/content/parasitics/wires.png' | relative_url }}" alt="Three wires side by side in 3D, with red capacitors between them, and a gray one to the layer below" style="width:100%; height:auto;" />
+</div>
+
+One rule explains all of it: **the charge on a capacitor depends on the difference between its two sides.** Charge has to flow only if this difference changes. So let's look at the difference while our wire goes from 0 V to 1.2 V:
+
+| the two neighbors | difference before | after | change |
+|---|---:|---:|---:|
+| rise, too | 0 V | 0 V | 0 V |
+| stay at 0 V | 0 V | 1.2 V | 1.2 V |
+| fall from 1.2 V to 0 V | −1.2 V | 1.2 V | 2.4 V |
+
+1. **They rise, too.** Both sides of the red capacitors go up together. The difference stays 0, and no charge is needed. Our inverter only has to charge the gray ones.
+2. **They stay.** The red capacitors are charged from 0 to 1.2 V, like any other one.
+3. **They fall.** The red capacitors were charged the other way around. They have to be emptied first, and then filled again. That's twice the charge.
+
+The charge comes through the inverter that drives our wire, and it can only deliver so much at a time. More charge means more time. For wires of 0.5 mm, the capacitors to the layers below and above have 37 fF, and those to the two neighbors 81 fF. For the inverter, this looks like:
+
+| the two neighbors | capacitance | simulated delay |
+|---|---:|---:|
+| rise, too | 37 + 0 = 37 fF | 42 ps |
+| stay at 0 V | 37 + 81 = 118 fF | 65 ps |
+| fall | 37 + 2 · 81 = 198 fF | 103 ps |
+
+The factor between the first and the last is 2.4. It's the same wire, and the same inverter.
+
+**And if our wire does nothing at all?** That's the last button. Our wire should stay at 0 V, and only the neighbors rise. A capacitor can't change its difference at once. So for a moment, it takes our wire with it, like a boat that is lifted by the wave of another one. Our own inverter holds against it, and pulls the wire back to 0 V. But until then, it gets up to 0.27 V:
+
+<img src="{{ '/assets/img/content/parasitics/crosstalk.svg' | relative_url }}" alt="Two charts. On the left, our wire rises in three different speeds, and reaches half of the voltage after 42, 65 and 103 picoseconds. On the right, it should stay at 0 volts, but goes up to 0.27 volts for a moment while the neighbors rise" style="width:100%; max-width:760px;" />
+
+Both effects are called **crosstalk**. With a supply of 1.2 V, 0.27 V still counts as a 0 for the next gate. With longer wires or a weaker inverter, it might not.
+
+In the simulator, there are no 3D wires, of course. Each wire is a chain of small resistors. The red and gray capacitors sit at every node between them:
+
 <div style="overflow-x:auto;">
 <img src="{{ '/assets/img/content/parasitics/coupling.svg' | relative_url }}" alt="Two wires as circuits. Each is a chain of resistors between two inverters. Capacitors connect one wire with the other at every point, and with the ground" style="width:100%; min-width:600px; max-width:760px;" />
 </div>
 
-A capacitor doesn't care about voltages, only about their difference. If both sides rise together, nothing has to be charged. If one rises and the other falls, the difference changes by twice the supply voltage. So the same wire can look like three different ones. Three wires of 0.5 mm, side by side, and the middle one rises:
-
-| the two neighbors | delay of the middle wire |
-|---|---:|
-| rise, too | 42 ps |
-| stay quiet | 65 ps |
-| fall | 103 ps |
-
-The factor is 2.4, and nothing about the wire itself is different. And even if the middle wire does nothing at all, it isn't left alone: when both neighbors rise, a wire at 0 V jumps to 0.27 V for a moment. That's **crosstalk**. With a supply of 1.2 V, the next gate still sees a 0. With longer wires or a weaker inverter, it might not.
-
-That's why timing analysis has to know who can switch at the same time as whom, and why sensitive signals, like a clock, get more distance or a grounded wire on both sides.
+That's why timing analysis has to know who can switch at the same time as whom. And that's why sensitive signals, like a clock, get more distance, or a grounded wire on both sides: a neighbor that never moves.
 
 ## Back into the simulator
 
