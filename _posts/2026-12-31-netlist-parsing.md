@@ -286,3 +286,8 @@ All voltages at all 464 points in time were the same, up to 0.00000000000001 V.
 - Refuse what's unclear, such as `1k5`, instead of guessing.
 - A search through a list is fast for 1,000 names, and hopeless for 100,000.
 - Compare with an independent program. It doesn't share your misunderstandings.
+
+## References
+
+- L. W. Nagel and D. O. Pederson, [SPICE (Simulation Program with Integrated Circuit Emphasis)](http://www2.eecs.berkeley.edu/Pubs/TechRpts/1973/22871.html), UC Berkeley, Memorandum ERL-M382, 1973. Where the format comes from.
+- H. Vogt, G. Atkinson, D. Warning and P. Nenzi, [Ngspice User's Manual](https://ngspice.sourceforge.io/docs/ngspice-html-manual/manual.xhtml). The format as it is read today, with all kinds of elements.

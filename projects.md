@@ -41,6 +41,8 @@ items:
         url: /blog/scientific-computing/netlist-parsing
       - name: "Stamping"
         url: /blog/scientific-computing/stamping
+      - name: "The simulation"
+        url: /blog/scientific-computing/transient-simulation
   - title: cloth-simulation
     status: C++20
     description: >-

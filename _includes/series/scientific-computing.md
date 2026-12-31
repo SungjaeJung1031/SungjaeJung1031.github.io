@@ -54,5 +54,6 @@ A circuit simulator from scratch, and the chips around it
    the circuit while you type
 3. [**Stamping**](/blog/scientific-computing/stamping): how each element writes its part into one matrix, a
    transistor too, and what a matrix without a solution means
-4. **the simulation**, **mixed-signal**, **transistor models**,
-   **place and route**, **parasitics**, **EMIR** and **heat** (planned)
+4. [**The simulation**](/blog/scientific-computing/transient-simulation): steps in time, how long they may be, and
+   why large circuits take so long
+5. **Transistor models**, **mixed-signal**, **place and route**, **parasitics**, **EMIR** and **heat** (planned)

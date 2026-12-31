@@ -132,9 +132,9 @@ The rest is about the row in the middle, and is built from scratch in C++:
 
 1. Reading a [**netlist**](/blog/scientific-computing/netlist-parsing), the text that describes a circuit
 2. [**Stamping:**](/blog/scientific-computing/stamping) how each part puts its numbers into one matrix
-3. The **simulation** itself: curved formulas, and steps in time
-4. **Mixed-signal:** a digital and an analog side together
-5. **Transistor models**, up to the ideas behind BSIM, the model family used by most of the industry
+3. The [**simulation**](/blog/scientific-computing/transient-simulation) itself: steps in time, and how long they may be
+4. **Transistor models**, up to the ideas behind BSIM, the model family used by most of the industry
+5. **Mixed-signal:** a digital and an analog side together
 6. **Place and route**, and what the wires do to the speed
 7. **Parasitics:** the resistance and capacitance of the wires, how they are calculated, and how neighbors disturb each other
 8. **EMIR:** how much voltage is lost on the way to the gates (*IR drop*), and how currents slowly wear out the wires (*electromigration*)
@@ -160,3 +160,9 @@ In my ngspice run, three quarters of the time went into the formulas of the tran
 - Its delays come from circuit simulation, and are only as good as that measurement.
 - After place and route, the wires count too, and the delays have to be updated.
 - Verilog is a language, SPICE a kind of simulator. Verilog-A and Verilog-AMS build the bridge.
+
+## References
+
+- L. W. Nagel and D. O. Pederson, [SPICE (Simulation Program with Integrated Circuit Emphasis)](http://www2.eecs.berkeley.edu/Pubs/TechRpts/1973/22871.html), UC Berkeley, Memorandum ERL-M382, 1973. The first SPICE.
+- L. W. Nagel, [SPICE2: A Computer Program to Simulate Semiconductor Circuits](http://www2.eecs.berkeley.edu/Pubs/TechRpts/1975/9602.html), UC Berkeley, Memorandum ERL-M520, 1975. The version that spread around the world.
+- H. Vogt, G. Atkinson, D. Warning and P. Nenzi, [Ngspice User's Manual](https://ngspice.sourceforge.io/docs/ngspice-html-manual/manual.xhtml). The program used here for the transistors.
