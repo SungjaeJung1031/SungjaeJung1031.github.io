@@ -39,7 +39,25 @@
       var l = add(side, "label", "display:block;margin:0 0 8px;font-weight:normal"), t = add(l, "span"), i = add(l, "input", "display:block;width:100%;max-width:240px"); i.type = "range"; i.min = c[2]; i.max = c[3]; i.step = c[4]; i.value = o[c[0]];
       function show() { t.textContent = c[1] + ": " + Number(i.value).toFixed(c[0] === "block" ? 2 : 1) + c[5]; } i.addEventListener("input", function () { o[c[0]] = Number(i.value); show(); update(); }); show();
     });
-    var say = add(side, "div", "margin-top:10px;min-height:7em"); say.setAttribute("aria-live", "polite");
+    var key = add(side, "canvas", "display:block;width:100%;max-width:300px;height:58px"), here = add(side, "div", "min-height:2.8em;color:#444"), spot = -1;
+    var say = add(side, "div", "margin-top:6px;min-height:7em"); say.setAttribute("aria-live", "polite");
+    canvas.addEventListener("pointermove", function (e) { var r = canvas.getBoundingClientRect(), q = r.width / N, x = Math.floor((e.clientX - r.left) / q), y = Math.floor((e.clientY - r.top) / q); spot = x >= 0 && y >= 0 && x < N && y < N ? y * N + x : -1; tell(); });
+    canvas.addEventListener("pointerleave", function () { spot = -1; tell(); });
+    function tell() {
+      if (!result) return;
+      if (spot < 0) { here.textContent = "Point at a place on the chip to read its value."; return; }
+      if (view === "Lost voltage") { here.textContent = "Here: " + (result.drop[spot] * 1000).toFixed(0) + " mV are lost, " + Math.max(0, 1.2 - result.drop[spot]).toFixed(3) + " V arrive."; return; }
+      var most = 0; for (var i = 0; i < A.length; ++i) if (A[i] === spot || B[i] === spot) most = Math.max(most, result.density[i]);
+      here.textContent = "Here: up to " + most.toFixed(1) + " mA/µm² in the wires.";
+    }
+    // The colors of the map, with numbers
+    function legend(top, limit, unit) {
+      var W = key.clientWidth || 280, R = window.devicePixelRatio || 1, g = key.getContext("2d"), i, w = W - 24; key.width = Math.round(W * R); key.height = Math.round(58 * R); g.setTransform(R, 0, 0, R, 0, 0); g.clearRect(0, 0, W, 58);
+      for (i = 0; i < w; ++i) { g.fillStyle = view === "Lost voltage" ? color(i / w) : i / w * top > limit ? "#c0001a" : color(0.12 + 0.55 * i / w * top / limit); g.fillRect(12 + i, 18, 1.5, 14); }
+      g.strokeStyle = "#999"; g.lineWidth = 1; g.strokeRect(12, 18, w, 14); g.font = "12px Helvetica, Arial, sans-serif"; g.fillStyle = "#222"; g.textAlign = "center";
+      g.textAlign = "left"; g.fillText("0", 9, 47); g.textAlign = "right"; g.fillText(top + " " + unit, W - 4, 47);
+      var x = 12 + w * limit / top; g.strokeStyle = "#111"; g.lineWidth = 2; g.beginPath(); g.moveTo(x, 14); g.lineTo(x, 36); g.stroke(); g.textAlign = x < 60 ? "left" : x > W - 60 ? "right" : "center"; g.fillText("limit: " + limit, x < 60 ? x - 3 : x > W - 60 ? x + 3 : x, 11);
+    }
     canvas.addEventListener("click", function (e) {
       var r = canvas.getBoundingClientRect(), q = r.width / N, x = Math.floor((e.clientX - r.left) / q), y = Math.floor((e.clientY - r.top) / q), near = -1, best = 2.1;
       if (x < 0 || y < 0 || x >= N || y >= N) return;
@@ -60,13 +78,14 @@
       canvas.width = canvas.height = Math.round(W * R); canvas.style.height = W + "px"; g.setTransform(R, 0, 0, R, 0, 0); g.fillStyle = "#fff"; g.fillRect(0, 0, W, W);
       views.forEach(function (b) { b.style.background = b.textContent === view ? "#dbe7f7" : "#fff"; });
       result.density.forEach(function (d) { if (d > LIMIT) ++over; });
-      if (view === "Lost voltage") { for (k = 0; k < N * N; ++k) { g.fillStyle = color(result.drop[k] / 0.12); g.fillRect(k % N * q, Math.floor(k / N) * q, q + 0.6, q + 0.6); } }
+      var top = [120, 300, 600, 1200, 3000, 6000].filter(function (t) { return t >= worst * 1000; })[0] || 12000; legend(view === "Lost voltage" ? top : 20, view === "Lost voltage" ? 60 : LIMIT, view === "Lost voltage" ? "mV lost" : "mA/µm² or more"); tell();
+      if (view === "Lost voltage") { for (k = 0; k < N * N; ++k) { g.fillStyle = color(result.drop[k] * 1000 / top); g.fillRect(k % N * q, Math.floor(k / N) * q, q + 0.6, q + 0.6); } }
       else for (i = 0; i < A.length; ++i) { var d = result.density[i]; g.strokeStyle = d > LIMIT ? "#c0001a" : color(0.12 + 0.55 * d / LIMIT); g.lineWidth = d > LIMIT ? Math.max(3, q * 0.45) : Math.max(1, q * 0.28); g.beginPath(); g.moveTo((A[i] % N + 0.5) * q, (Math.floor(A[i] / N) + 0.5) * q); g.lineTo((B[i] % N + 0.5) * q, (Math.floor(B[i] / N) + 0.5) * q); g.stroke(); }
       g.strokeStyle = "#1b3a63"; g.lineWidth = 1.5; g.setLineDash([5, 4]); g.strokeRect(22 * q, 14 * q, 13 * q, 13 * q); g.setLineDash([]); g.font = "bold 12px Helvetica, Arial, sans-serif"; g.lineWidth = 3; g.strokeStyle = "rgba(255,255,255,0.85)"; g.strokeText("block", 22 * q + 5, 14 * q + 15); g.fillStyle = "#1b3a63"; g.fillText("block", 22 * q + 5, 14 * q + 15);
       for (k = 0; k < N * N; ++k) if (pad[k]) { g.beginPath(); g.arc((k % N + 0.5) * q, (Math.floor(k / N) + 0.5) * q, Math.max(3.5, q * 0.5), 0, 7); g.fillStyle = "#2b8a3e"; g.fill(); g.strokeStyle = "#fff"; g.lineWidth = 1.2; g.stroke(); }
       g.strokeStyle = "#cfd5dd"; g.lineWidth = 1; g.strokeRect(0.5, 0.5, W - 1, W - 1);
       say.textContent = ""; function line(t, bad) { var e = add(say, "div", "margin-bottom:4px;color:" + (bad ? "#c0261c" : "#207a3a")); e.textContent = t; }
-      line((worst > 0.06 ? "✗ " : "✓ ") + "Largest loss: " + (worst * 1000).toFixed(0) + " mV, " + (worst / 0.012).toFixed(1) + "% of 1.2 V (allowed: 5%)", worst > 0.06);
+      line((worst > 0.06 ? "✗ " : "✓ ") + "Largest loss: " + (worst * 1000).toFixed(0) + " mV, " + (worst / 0.012).toFixed(1) + "% of 1.2 V (allowed: 5%)" + (worst > 1.2 ? ". More than there is: this chip can't work at all." : ""), worst > 0.06);
       line((over ? "✗ " : "✓ ") + "Highest density: " + most.toFixed(1) + " mA/µm², " + (over ? over + (over === 1 ? " wire" : " wires") + " above the limit of 10" : "no wire above the limit of 10"), over > 0);
     }
     LAYOUTS["Pads around the border"](pad); update();
