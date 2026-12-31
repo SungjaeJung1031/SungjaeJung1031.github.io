@@ -165,18 +165,39 @@ The adder of the last post has 42 gates, but only two kinds of them. So a part o
 
 ```text
 .subckt piece a b
-R1 a b 1k
-C1 b 0 1n
+R1 a m 1k
+C1 m 0 1n
+R2 m b 1k
 .ends
 X1 in n1  piece
 X2 n1 out piece
 ```
 
-`a` and `b` are the **ports**, the nodes that are visible from outside. For each `X`, the lines inside are placed once more. This is called **flattening**. The only difficulty are the names:
+`a` and `b` are the **ports**, the nodes that are visible from outside. `m` is a node inside. For each `X`, the lines inside are placed once more. This is called **flattening**. From the two `X` lines, my parser makes these six:
 
-- A port gets the name of the node that it's connected to. In `X2`, `a` is `n1`.
-- Every other node belongs to this copy alone, and gets the name of the copy in front: `x2.m`.
-- Except for `0`. Ground is the same everywhere.
+```text
+r_x1.r1 in   x1.m 1000
+c_x1.c1 x1.m 0    1e-09
+r_x1.r2 x1.m n1   1000
+r_x2.r1 n1   x2.m 1000
+c_x2.c1 x2.m 0    1e-09
+r_x2.r2 x2.m out  1000
+```
+
+There are no `X` and no `.subckt` any more, just resistors and capacitors. (In the list of elements, the first one is called `x1.r1`. When it's written as a netlist, it needs `r_` in front, because the first letter says what a part is.)
+
+All the work is in the names. This is what happened to them:
+
+| inside `piece` | in the first copy, `X1` | in the second copy, `X2` | the rule |
+|---|---|---|---|
+| `a` (port) | `in` | `n1` | a port takes the name of the node outside |
+| `b` (port) | `n1` | `out` | the same |
+| `m` | `x1.m` | `x2.m` | a node inside gets the name of the copy in front |
+| `0` | `0` | `0` | ground is the same everywhere |
+
+Both copies have an `m`, but they are two different places. If both were simply called `m`, the copies would be connected there, and the circuit would be another one. And `n1` appears in both, as it should: that's where the first piece ends and the second begins. Choose **Subcircuit** in the demo to see the result as a drawing.
+
+In code, the rules are only a few lines:
 
 ```cpp
 const auto node = [&](const std::string& name) {

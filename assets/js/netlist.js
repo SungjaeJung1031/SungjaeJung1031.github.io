@@ -5,7 +5,7 @@
   var EXAMPLES = {
     "Low-pass filter": "a low-pass filter\nV1 in 0 SIN(0 1 1k)\nR1 in out 4.7k\nC1 out 0 10nF\n.tran 1u 5m\n.end",
     "Rectifier": "from alternating to direct voltage\nV1 ac 0 SIN(0 10 50)\nD1 ac out dio\nC1 out 0 100u\nR1 out 0 1k\n.model dio d (is=1e-14)\n.end",
-    "Subcircuit": "three equal pieces\n.subckt piece a b\nR1 a b 1k\nC1 b 0 1n\n.ends\nV1 in 0 1\nX1 in n1 piece\nX2 n1 n2 piece\nX3 n2 out piece\nRload out 0 100k\n.end",
+    "Subcircuit": "two equal pieces\n.subckt piece a b\nR1 a m 1k\nC1 m 0 1n\nR2 m b 1k\n.ends\nV1 in 0 1\nX1 in n1 piece\nX2 n1 out piece\nRload out 0 100k\n.end",
     "Bridge": "a bridge of resistors\nV1 top 0 5\nR1 top left 1k\nR2 top right 2k\nR3 left 0 3k\nR4 right 0 6k\nR5 left right 10k\n.end",
     "Three mistakes": "find out what is wrong\nV1 in 0 5\nR1 in out 1k5\nR1 out 0 2k\nC1 out nowhere 1M\n.end"
   };
