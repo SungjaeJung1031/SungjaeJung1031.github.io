@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 262" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="262" fill="#fff"/>
+<text xml:space="preserve" x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">The low-pass filter: at rest, and in one time step</text>
+<text xml:space="preserve" x="62" y="50" font-size="13.5" text-anchor="start" font-weight="bold" fill="#222">DC (operating point)</text>
+<text xml:space="preserve" x="62" y="68" font-size="12" text-anchor="start" font-weight="normal" fill="#555">solved once</text>
+<text xml:space="preserve" x="84.0" y="95" font-size="11.5" text-anchor="middle" font-weight="bold" fill="#2a78d6">v(in)</text>
+<text xml:space="preserve" x="131.0" y="95" font-size="11.5" text-anchor="middle" font-weight="bold" fill="#2a78d6">v(out)</text>
+<text xml:space="preserve" x="175.0" y="95" font-size="11.5" text-anchor="middle" font-weight="bold" fill="#2a78d6">i(V1)</text>
+<text xml:space="preserve" x="236.0" y="95" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#555">right side</text>
+<text xml:space="preserve" x="55" y="125" font-size="11.5" text-anchor="end" font-weight="bold" fill="#2a78d6">node in</text>
+<text xml:space="preserve" x="202" y="125" font-size="12" text-anchor="middle" font-weight="normal" fill="#777">=</text>
+<rect x="62" y="104" width="44" height="34" fill="#eef4fc" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="84.0" y="125" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">1/R1</text>
+<rect x="106" y="104" width="50" height="34" fill="#eef4fc" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="131.0" y="125" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">−1/R1</text>
+<rect x="156" y="104" width="38" height="34" fill="#eef4fc" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="175.0" y="125" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">1</text>
+<rect x="210" y="104" width="52" height="34" fill="#fff" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="236.0" y="125" font-size="12" text-anchor="middle" font-weight="normal" fill="#b5bcc5">0</text>
+<text xml:space="preserve" x="55" y="159" font-size="11.5" text-anchor="end" font-weight="bold" fill="#2a78d6">node out</text>
+<text xml:space="preserve" x="202" y="159" font-size="12" text-anchor="middle" font-weight="normal" fill="#777">=</text>
+<rect x="62" y="138" width="44" height="34" fill="#eef4fc" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="84.0" y="159" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">−1/R1</text>
+<rect x="106" y="138" width="50" height="34" fill="#eef4fc" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="131.0" y="159" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">1/R1</text>
+<rect x="156" y="138" width="38" height="34" fill="#fff" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="175.0" y="159" font-size="12" text-anchor="middle" font-weight="normal" fill="#b5bcc5">0</text>
+<rect x="210" y="138" width="52" height="34" fill="#fff" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="236.0" y="159" font-size="12" text-anchor="middle" font-weight="normal" fill="#b5bcc5">0</text>
+<text xml:space="preserve" x="55" y="193" font-size="11.5" text-anchor="end" font-weight="bold" fill="#2a78d6">V1</text>
+<text xml:space="preserve" x="202" y="193" font-size="12" text-anchor="middle" font-weight="normal" fill="#777">=</text>
+<rect x="62" y="172" width="44" height="34" fill="#eef4fc" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="84.0" y="193" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">1</text>
+<rect x="106" y="172" width="50" height="34" fill="#fff" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="131.0" y="193" font-size="12" text-anchor="middle" font-weight="normal" fill="#b5bcc5">0</text>
+<rect x="156" y="172" width="38" height="34" fill="#fff" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="175.0" y="193" font-size="12" text-anchor="middle" font-weight="normal" fill="#b5bcc5">0</text>
+<rect x="210" y="172" width="52" height="34" fill="#eef4fc" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="236.0" y="193" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">2 V</text>
+<text xml:space="preserve" x="376" y="50" font-size="13.5" text-anchor="start" font-weight="bold" fill="#222">Transient (tran)</text>
+<text xml:space="preserve" x="376" y="68" font-size="12" text-anchor="start" font-weight="normal" fill="#555">solved again for each step</text>
+<text xml:space="preserve" x="398.0" y="95" font-size="11.5" text-anchor="middle" font-weight="bold" fill="#2a78d6">v(in)</text>
+<text xml:space="preserve" x="464.0" y="95" font-size="11.5" text-anchor="middle" font-weight="bold" fill="#2a78d6">v(out)</text>
+<text xml:space="preserve" x="527.0" y="95" font-size="11.5" text-anchor="middle" font-weight="bold" fill="#2a78d6">i(V1)</text>
+<text xml:space="preserve" x="631.0" y="95" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#555">right side</text>
+<text xml:space="preserve" x="369" y="125" font-size="11.5" text-anchor="end" font-weight="bold" fill="#2a78d6">node in</text>
+<text xml:space="preserve" x="554" y="125" font-size="12" text-anchor="middle" font-weight="normal" fill="#777">=</text>
+<rect x="376" y="104" width="44" height="34" fill="#eef4fc" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="398.0" y="125" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">1/R1</text>
+<rect x="420" y="104" width="88" height="34" fill="#eef4fc" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="464.0" y="125" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">−1/R1</text>
+<rect x="508" y="104" width="38" height="34" fill="#eef4fc" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="527.0" y="125" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">1</text>
+<rect x="562" y="104" width="138" height="34" fill="#fff" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="631.0" y="125" font-size="12" text-anchor="middle" font-weight="normal" fill="#b5bcc5">0</text>
+<text xml:space="preserve" x="369" y="159" font-size="11.5" text-anchor="end" font-weight="bold" fill="#2a78d6">node out</text>
+<text xml:space="preserve" x="554" y="159" font-size="12" text-anchor="middle" font-weight="normal" fill="#777">=</text>
+<rect x="376" y="138" width="44" height="34" fill="#eef4fc" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="398.0" y="159" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">−1/R1</text>
+<rect x="420" y="138" width="88" height="34" fill="#fde7dc" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="464.0" y="159" font-size="12" text-anchor="middle" font-weight="bold" fill="#a03c12">1/R1 + C1/h</text>
+<rect x="508" y="138" width="38" height="34" fill="#fff" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="527.0" y="159" font-size="12" text-anchor="middle" font-weight="normal" fill="#b5bcc5">0</text>
+<rect x="562" y="138" width="138" height="34" fill="#fde7dc" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="631.0" y="159" font-size="12" text-anchor="middle" font-weight="bold" fill="#a03c12">C1/h · v(out) before</text>
+<text xml:space="preserve" x="369" y="193" font-size="11.5" text-anchor="end" font-weight="bold" fill="#2a78d6">V1</text>
+<text xml:space="preserve" x="554" y="193" font-size="12" text-anchor="middle" font-weight="normal" fill="#777">=</text>
+<rect x="376" y="172" width="44" height="34" fill="#eef4fc" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="398.0" y="193" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">1</text>
+<rect x="420" y="172" width="88" height="34" fill="#fff" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="464.0" y="193" font-size="12" text-anchor="middle" font-weight="normal" fill="#b5bcc5">0</text>
+<rect x="508" y="172" width="38" height="34" fill="#fff" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="527.0" y="193" font-size="12" text-anchor="middle" font-weight="normal" fill="#b5bcc5">0</text>
+<rect x="562" y="172" width="138" height="34" fill="#fde7dc" stroke="#cfd5dd"/>
+<text xml:space="preserve" x="631.0" y="193" font-size="12" text-anchor="middle" font-weight="bold" fill="#a03c12">V1 at this time</text>
+<text xml:space="preserve" x="62" y="236" font-size="12" text-anchor="start" font-weight="normal" fill="#555">C1 is missing: no change, no current.</text>
+<text xml:space="preserve" x="376" y="236" font-size="12" text-anchor="start" font-weight="normal" fill="#a03c12">Orange: what is new. h is the length of a step.</text>
+</svg>

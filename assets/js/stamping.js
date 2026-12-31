@@ -151,7 +151,7 @@
       if (empty >= 0 && active !== "Three mistakes" && !/nowhere/.test(area.value)) words = words.replace(" That's the third mistake.", "");
       if (x && !going) {  // what the state at rest leaves out
         var list = function (f) { return parts.filter(f).map(function (e) { return e.name.toUpperCase(); }).join(", "); }, caps = list(function (e) { return e.kind === "c"; }), waves = parts.filter(function (e) { return e.first !== undefined && !/^[\d.-]/.test(e.label); });
-        if (waves.length || caps) words += "<br><strong>At rest:</strong> " + waves.map(function (e) { return safe(e.name.toUpperCase()) + " doesn't move, but is held at its first value, " + nice(e.first) + (e.kind === "v" ? "V" : "A") + ". "; }).join("") + (caps ? (waves.length ? "So no" : "No") + " current flows through " + safe(caps) + ", and there's nothing to stamp for it." : "");
+        if (waves.length || caps) words += "<br><strong>At rest (DC):</strong> " + waves.map(function (e) { return safe(e.name.toUpperCase()) + " doesn't move, but is held at its first value, " + nice(e.first) + (e.kind === "v" ? "V" : "A") + ". "; }).join("") + (caps ? (waves.length ? "So no" : "No") + " current flows through " + safe(caps) + ", and there's nothing to stamp for it." : "");
       }
       say.innerHTML = words;
       function value(v) { return v ? String(Number(v.toPrecision(3))) : "0"; }
