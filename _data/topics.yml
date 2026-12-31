@@ -46,3 +46,9 @@ simulation-graphics:
   series_url: /blog/scientific-computing/
   url: /blog/topics/simulation-graphics/
   description: "Cloth made of points and springs, and how a mesh becomes a picture."
+circuit-simulation:
+  name: Circuit simulation
+  series: Scientific Computing
+  series_url: /blog/scientific-computing/
+  url: /blog/topics/circuit-simulation/
+  description: "How a chip is simulated before it exists: netlists, matrices, transistor models, wires and heat."

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 372" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="760" height="372" fill="#fff"/>
+<text xml:space="preserve" x="20" y="24" font-size="15" text-anchor="start" font-weight="bold" fill="#222">From an idea to a chip, and what is simulated on the way</text>
+<defs><marker id="h" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#666"/></marker></defs>
+<rect x="10" y="120" width="126" height="78" rx="6" fill="#f3f6fa" stroke="#9fb0c6" stroke-width="1.4"/>
+<text xml:space="preserve" x="73.0" y="142" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">Verilog</text>
+<text xml:space="preserve" x="73.0" y="160" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">what the</text>
+<text xml:space="preserve" x="73.0" y="175" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">circuit does</text>
+<rect x="161" y="120" width="126" height="78" rx="6" fill="#f3f6fa" stroke="#9fb0c6" stroke-width="1.4"/>
+<text xml:space="preserve" x="224.0" y="142" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">Gates</text>
+<text xml:space="preserve" x="224.0" y="160" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">which cells,</text>
+<text xml:space="preserve" x="224.0" y="175" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">how connected</text>
+<rect x="312" y="120" width="126" height="78" rx="6" fill="#f3f6fa" stroke="#9fb0c6" stroke-width="1.4"/>
+<text xml:space="preserve" x="375.0" y="142" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">Place and route</text>
+<text xml:space="preserve" x="375.0" y="160" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">where they lie,</text>
+<text xml:space="preserve" x="375.0" y="175" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">where wires run</text>
+<rect x="463" y="120" width="126" height="78" rx="6" fill="#f3f6fa" stroke="#9fb0c6" stroke-width="1.4"/>
+<text xml:space="preserve" x="526.0" y="142" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">Layout</text>
+<text xml:space="preserve" x="526.0" y="160" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">all shapes</text>
+<text xml:space="preserve" x="526.0" y="175" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">on the silicon</text>
+<rect x="614" y="120" width="126" height="78" rx="6" fill="#f3f6fa" stroke="#9fb0c6" stroke-width="1.4"/>
+<text xml:space="preserve" x="677.0" y="142" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">Factory</text>
+<text xml:space="preserve" x="677.0" y="160" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">months, and a</text>
+<text xml:space="preserve" x="677.0" y="175" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">lot of money</text>
+<path d="M138,159 H158" fill="none" stroke="#666" stroke-width="1.7"  marker-end="url(#h)"/>
+<path d="M289,159 H309" fill="none" stroke="#666" stroke-width="1.7"  marker-end="url(#h)"/>
+<path d="M440,159 H460" fill="none" stroke="#666" stroke-width="1.7"  marker-end="url(#h)"/>
+<path d="M591,159 H611" fill="none" stroke="#666" stroke-width="1.7"  marker-end="url(#h)"/>
+<text xml:space="preserve" x="148.5" y="112" font-size="11" text-anchor="middle" font-weight="normal" fill="#666">synthesis</text>
+<rect x="161" y="38" width="277" height="50" rx="6" fill="#fff6e9" stroke="#e0b36a" stroke-width="1.4"/>
+<text xml:space="preserve" x="299.5" y="60" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">IP: finished parts</text>
+<text xml:space="preserve" x="299.5" y="78" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">cells, memories, processors, converters</text>
+<path d="M221,90 V117" fill="none" stroke="#666" stroke-width="1.7"  marker-end="url(#h)"/>
+<path d="M378,90 V117" fill="none" stroke="#666" stroke-width="1.7"  marker-end="url(#h)"/>
+<rect x="10" y="250" width="277" height="56" rx="6" fill="#fdeee6" stroke="#eb9a72" stroke-width="1.4"/>
+<text xml:space="preserve" x="148.5" y="272" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">Digital simulation</text>
+<text xml:space="preserve" x="148.5" y="290" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">is the function right?</text>
+<rect x="312" y="250" width="277" height="56" rx="6" fill="#e8f1fc" stroke="#7fade6" stroke-width="1.4"/>
+<text xml:space="preserve" x="450.5" y="272" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">Circuit simulation</text>
+<text xml:space="preserve" x="450.5" y="290" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">is it fast enough? what do the voltages do?</text>
+<path d="M73.0,200 V247" fill="none" stroke="#666" stroke-width="1.7"  marker-end="url(#h)"/>
+<path d="M224.0,200 V247" fill="none" stroke="#666" stroke-width="1.7"  marker-end="url(#h)"/>
+<path d="M375.0,200 V247" fill="none" stroke="#666" stroke-width="1.7"  marker-end="url(#h)"/>
+<path d="M526.0,200 V247" fill="none" stroke="#666" stroke-width="1.7"  marker-end="url(#h)"/>
+<path d="M332,308 V338 H73.0 V309" fill="none" stroke="#c92a2a" stroke-width="1.7"  marker-end="url(#h)"/>
+<text xml:space="preserve" x="221.0" y="355" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#c92a2a">the delays of cells and wires go back</text>
+</svg>

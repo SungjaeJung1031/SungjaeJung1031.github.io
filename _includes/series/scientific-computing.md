@@ -42,3 +42,13 @@ Two posts about the basics behind 3D cloth
    simulation explodes, and a cloth to play with
 2. [**From mesh to pixels**](/blog/scientific-computing/mesh-to-pixels): reading a triangle mesh, and drawing it with
    a small renderer, step by step up to light and shadow
+
+{{ include.h | default: '##' }} [Circuit simulation](/blog/topics/circuit-simulation/)
+
+A circuit simulator from scratch, and the chips around it
+([code](https://github.com/SungjaeJung1031/circuit-simulation)):
+
+1. [**How a chip is simulated before it exists**](/blog/scientific-computing/chip-simulation): from Verilog to
+   gates, transistors and wires, and what digital, circuit and mixed-signal simulators do
+2. **Reading a netlist**, **stamping**, **the simulation**, **mixed-signal**, **transistor models**,
+   **place and route**, **parasitics**, **EMIR** and **heat** (planned)

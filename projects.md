@@ -26,6 +26,16 @@ items:
         url: https://github.com/SungjaeJung1031/hmm-lib
       - name: Blog post
         url: /blog/scientific-computing/hmm-lib
+  - title: circuit-simulation
+    status: In progress
+    description: >-
+      Circuit simulation from the ground up. So far, one small adder goes from a line of Verilog to gates and
+      transistors with open source tools, and is simulated on each level. A small circuit simulator in C++ follows.
+    links:
+      - name: Code
+        url: https://github.com/SungjaeJung1031/circuit-simulation
+      - name: "The map"
+        url: /blog/scientific-computing/chip-simulation
   - title: cloth-simulation
     status: C++20
     description: >-
