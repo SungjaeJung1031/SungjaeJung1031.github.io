@@ -16,13 +16,13 @@ A circuit simulator doesn't start with a drawing. It starts with a text, the **n
 </div>
 <script src="{{ '/assets/js/netlist.js' | relative_url }}" defer></script>
 
-This post builds the program that reads such a text. It's the first part of a small circuit simulator in C++20, and the code is in [circuit-simulation](https://github.com/SungjaeJung1031/circuit-simulation). (The demo above is the same parser in JavaScript, without transistors.) The [last post](/blog/scientific-computing/chip-simulation) shows where circuit simulation belongs in the making of a chip.
+This post builds the program that reads such a text. It's the first part of a small circuit simulator in C++20, and the code is in [circuit-simulation](https://github.com/SungjaeJung1031/circuit-simulation). (The demo above is the same parser in JavaScript.) The [last post](/blog/scientific-computing/chip-simulation) shows where circuit simulation belongs in the making of a chip.
 
 ## The format
 
 ```text
 a low-pass filter
-V1 in  0   SIN(0 1 1k)
+V1 in  0   SIN(2 1 1k)
 R1 in  out 4.7k
 C1 out 0   10nF
 .tran 1u 5m
@@ -33,6 +33,27 @@ C1 out 0   10nF
 2. Then come the **nodes**. A node is a place where parts are connected, all of it at the same voltage. The names are free. If two parts name the same node, they are connected. That's all there is to wiring.
 3. Node `0` is **ground**, the zero from which all voltages are measured.
 4. Lines with a dot are commands for the simulator. `.tran 1u 5m` means: go through 5 milliseconds.
+
+`SIN(2 1 1k)` is a voltage that swings around 2 V, by 1 V up and down, 1,000 times per second.
+
+A transistor needs more than one number. This is the example **MOSFET** in the demo:
+
+```text
+an amplifier with one transistor
+Vin in  0   2
+Vdd vdd 0   5
+Rd  vdd out 5k
+M1  out in  0 0 nch W=10u L=1u
+.model nch nmos (vto=1 kp=100u
++ lambda=0.02)
+.end
+```
+
+1. `M1` has four nodes, always in this order: **drain**, **gate**, **source** and **body**. The voltage at the gate controls the current from drain to source. The body is the silicon below, here connected to ground.
+2. `nch` is a name for a kind of transistor. The line `.model nch` describes it once, and any number of transistors can use it. `nmos` conducts if the gate is high, `pmos` if it's low.
+3. `W` and `L`, the width and length, belong to this one transistor. Twice as wide means twice the current.
+4. `vto` is the gate voltage at which it begins to conduct. `kp` says how strongly, and `lambda` how much the drain voltage still adds.
+5. The line with `+` belongs to the one before.
 
 That looks easy. But the format has kept some habits from its early years:
 
@@ -60,7 +81,7 @@ struct Line {
 };
 ```
 
-Then each line is cut into words. Brackets and commas only separate, so `SIN(0 1 1k)` and `SIN 0 1 1k` are the same:
+Then each line is cut into words. Brackets and commas only separate, so `SIN(2 1 1k)` and `SIN 2 1 1k` are the same:
 
 ```cpp
 std::vector<std::string> words(std::string_view text) {
@@ -222,7 +243,7 @@ line 5: 's' has 2 ports, not 1
 line 2: .subckt without .ends
 ```
 
-Then there are circuits that are written correctly, but can't be simulated. Take a node between two capacitors. No direct current can flow there, so its voltage could be anything. In the matrix, this will show up later as a division by zero, with no hint at the reason. It's better to find it now.
+Then there are circuits that are written correctly, but can't be simulated. Take a node between two capacitors. No direct current can flow there, so its voltage could be anything. In the matrix, its row will be empty, and the equations have no unique solution. The [next post](/blog/scientific-computing/stamping) shows that with the third mistake of the demo. It's better to find it now.
 
 The question is: which nodes are connected to ground by parts that let a direct current through? A **union-find** answers it. At first, each node is a group of its own. Each such part joins two groups:
 
